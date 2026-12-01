@@ -263,150 +263,6 @@
     .tab-actions { margin-left:0; width:100%; justify-content:flex-start; }
   }
 
-  /* ---- v1.8 dual results ---- */
-  .res-top { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:16px; }
-  .res-stat { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 18px; box-shadow:var(--shadow); min-width:150px; }
-  .res-stat .n { font-family:'Oswald',sans-serif; font-size:30px; font-weight:600; line-height:1; }
-  .res-stat .l { font-size:11px; text-transform:uppercase; letter-spacing:.6px; color:var(--ink-soft); font-weight:600; margin-top:6px; }
-  .res-list { display:flex; flex-direction:column; gap:10px; }
-  .res-card { display:flex; align-items:center; gap:14px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 16px; box-shadow:var(--shadow); cursor:pointer; text-align:left; width:100%; color:var(--ink); font-family:'Inter',sans-serif; }
-  .res-card:hover { border-color:var(--ink-soft); }
-  .res-badge { flex:none; width:74px; text-align:center; border-radius:9px; padding:8px 4px; font-family:'Oswald',sans-serif; color:#fff; background:#8a96a3; }
-  .res-badge b { display:block; font-size:18px; line-height:1; } .res-badge span { font-size:13px; }
-  .res-badge.W { background:var(--present); } .res-badge.L { background:var(--absent); } .res-badge.T { background:#c9a227; }
-  .res-card .rc-main { flex:1; min-width:0; }
-  .res-card .rc-opp { font-weight:700; font-size:15.5px; }
-  .res-card .rc-sub { font-size:12.5px; color:var(--ink-soft); margin-top:2px; }
-  .res-empty { background:var(--card); border:1px dashed var(--line); border-radius:12px; padding:28px; text-align:center; color:var(--ink-soft); font-size:14px; }
-  .res-back { margin-bottom:12px; }
-  .res-head { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; box-shadow:var(--shadow); margin-bottom:14px; }
-  .res-head .rh-fields { display:grid; grid-template-columns:2fr 1fr 1fr; gap:10px; }
-  .res-head .field { margin-bottom:0; }
-  .res-score { display:flex; align-items:center; justify-content:center; gap:18px; margin-top:14px; padding-top:14px; border-top:1px solid var(--line); flex-wrap:wrap; }
-  .res-score .side { text-align:center; min-width:90px; }
-  .res-score .side .t { font-size:11px; text-transform:uppercase; letter-spacing:.6px; color:var(--ink-soft); font-weight:600; max-width:160px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .res-score .side .v { font-family:'Oswald',sans-serif; font-size:40px; font-weight:600; line-height:1.05; }
-  .res-score .dash { font-family:'Oswald',sans-serif; font-size:28px; color:var(--ink-soft); }
-  .res-score .out { flex-basis:100%; text-align:center; font-size:12.5px; color:var(--ink-soft); }
-  .res-score .out b.W { color:var(--present); } .res-score .out b.L { color:var(--absent); } .res-score .out b.T { color:#c9a227; }
-  .res-sec { background:var(--card); border:1px solid var(--line); border-radius:12px; box-shadow:var(--shadow); margin-bottom:14px; overflow:hidden; }
-  .res-sec h3 { font-family:'Oswald',sans-serif; font-size:15px; letter-spacing:.4px; text-transform:uppercase; margin:0; padding:12px 16px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; gap:10px; }
-  .res-sec h3 small { font-family:'Inter',sans-serif; font-size:12px; font-weight:500; text-transform:none; letter-spacing:0; color:var(--ink-soft); }
-  .bout { display:grid; grid-template-columns:58px minmax(140px,1.2fr) auto 1.6fr 52px; gap:10px; align-items:center; padding:10px 16px; border-bottom:1px solid var(--line); }
-  .bout:last-child { border-bottom:none; }
-  .bout.jv { grid-template-columns:78px minmax(140px,1.2fr) auto 1.6fr 52px; }
-  .b-cls { font-family:'Oswald',sans-serif; font-size:19px; font-weight:600; }
-  .b-cls select { width:100%; padding:6px; }
-  .b-who select { width:100%; padding:7px 8px; }
-  .b-res { display:flex; gap:4px; }
-  .b-res button, .b-how button { border:1px solid var(--line); background:var(--canvas); color:var(--ink); border-radius:7px; font-weight:700; cursor:pointer; font-family:'Inter',sans-serif; }
-  .b-res button { width:38px; height:34px; font-size:13px; }
-  .b-res button:disabled { opacity:.35; cursor:default; }
-  .b-res button.dff { width:auto; padding:0 7px; font-size:10.5px; font-weight:600; color:var(--ink-soft); }
-  .b-res button.on.W { background:var(--present); border-color:var(--present); color:#fff; }
-  .b-res button.on.L { background:var(--absent); border-color:var(--absent); color:#fff; }
-  .b-res button.on.dff { background:#8a96a3; border-color:#8a96a3; color:#fff; }
-  .b-detail { display:flex; flex-direction:column; gap:6px; min-width:0; }
-  .b-how { display:flex; flex-wrap:wrap; gap:4px; }
-  .b-how button { padding:5px 8px; font-size:11.5px; font-weight:600; }
-  .b-how button.on { background:var(--mat); border-color:var(--mat); color:#f5f2ec; }
-  .b-inputs { display:flex; gap:6px; }
-  .b-inputs input { min-width:0; padding:6px 8px; font-size:12.5px; border:1px solid var(--line); border-radius:7px; background:var(--canvas); color:var(--ink); }
-  .b-inputs input.sc { width:92px; flex:none; }
-  .b-inputs input.op { flex:1; }
-  .b-pts { text-align:right; font-family:'Oswald',sans-serif; font-size:15px; font-weight:600; }
-  .b-pts.us { color:var(--present); } .b-pts.them { color:var(--absent); }
-  .b-pts small { display:block; font-family:'Inter',sans-serif; font-size:9.5px; font-weight:600; color:var(--ink-soft); text-transform:uppercase; }
-  .b-hint { font-size:11.5px; color:var(--ink-soft); }
-  .b-del { background:none; border:none; color:var(--ink-soft); font-size:18px; cursor:pointer; padding:0 4px; }
-  .res-foot { display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:6px; }
-  .res-rules { background:var(--flag-bg); color:var(--flag); border-radius:10px; padding:14px 16px; font-size:13.5px; line-height:1.5; }
-  .res-rules pre { background:var(--card); color:var(--ink); border-radius:7px; padding:10px; font-size:12px; overflow-x:auto; margin:8px 0 0; }
-  .rec-box { background:var(--canvas); border:1px solid var(--line); border-radius:9px; padding:13px 15px; margin-bottom:20px; }
-  .rec-nums { display:flex; gap:22px; flex-wrap:wrap; align-items:flex-end; }
-  .rec-nums .rn { font-family:'Oswald',sans-serif; font-size:30px; font-weight:600; line-height:1; }
-  .rec-nums .rl { font-size:10.5px; text-transform:uppercase; letter-spacing:.6px; color:var(--ink-soft); font-weight:600; margin-top:4px; }
-  .rec-break { font-size:12.5px; color:var(--ink-soft); margin-top:9px; line-height:1.5; }
-  .rec-break b { color:var(--ink); font-weight:600; }
-  .rec-list { margin-top:12px; border-top:1px solid var(--line); }
-  .rec-row { display:grid; grid-template-columns:56px 1fr auto; gap:10px; padding:7px 2px; border-bottom:1px solid var(--line); font-size:13px; cursor:pointer; align-items:center; }
-  .rec-row:last-child { border-bottom:none; }
-  .rec-row:hover { background:var(--card); }
-  .rec-row .rd { color:var(--ink-soft); font-size:12px; }
-  .rec-row .rr { font-weight:600; text-align:right; white-space:nowrap; }
-  .rec-row .rr.W { color:var(--present); } .rec-row .rr.L { color:var(--absent); }
-  .rec-row .ro { font-size:11.5px; color:var(--ink-soft); }
-  .lvl { display:inline-block; font-size:9.5px; font-weight:700; padding:1px 5px; border-radius:4px; background:var(--line); color:var(--ink-soft); margin-left:5px; vertical-align:1px; }
-  @media (max-width:720px){
-    .res-head .rh-fields { grid-template-columns:1fr 1fr; } .res-head .rh-fields .field:first-child { grid-column:1 / -1; }
-    .bout, .bout.jv { grid-template-columns:52px 1fr 46px; grid-template-areas:"cls who pts" "res res res" "det det det"; row-gap:8px; padding:12px; }
-    .bout .b-cls { grid-area:cls; } .bout .b-who { grid-area:who; } .bout .b-res { grid-area:res; } .bout .b-detail { grid-area:det; } .bout .b-pts { grid-area:pts; }
-    .b-res button { width:auto; flex:1; height:38px; }
-    .bout.jv .b-cls select { padding:5px 2px; font-size:13px; }
-  }
-
-  /* ---- v1.7 dashboard ---- */
-  .dash-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin-bottom:16px; }
-  .dash-card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; box-shadow:var(--shadow); }
-  .dash-card .dn { font-family:'Oswald',sans-serif; font-size:30px; font-weight:600; line-height:1; }
-  .dash-card .dl { font-size:11px; text-transform:uppercase; letter-spacing:.6px; color:var(--ink-soft); font-weight:600; margin-top:6px; }
-  .dash-card .ds { font-size:12.5px; color:var(--ink-soft); margin-top:5px; }
-  .dash-card .up { color:var(--present); font-weight:600; } .dash-card .down { color:var(--absent); font-weight:600; }
-  .dash-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
-  .dash-sec { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; box-shadow:var(--shadow); min-width:0; }
-  .dash-sec.wide { grid-column:1 / -1; }
-  .dash-sec h3 { font-family:'Oswald',sans-serif; font-size:16px; letter-spacing:.4px; text-transform:uppercase; margin:0 0 4px; }
-  .dash-sec .dsub { font-size:12.5px; color:var(--ink-soft); margin-bottom:12px; }
-  .dash-sec .dempty { font-size:13px; color:var(--ink-soft); padding:10px 0; }
-  .dash-list { display:flex; flex-direction:column; }
-  .dash-li { display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--line); cursor:pointer; }
-  .dash-li:last-child { border-bottom:none; }
-  .dash-li .avatar { width:30px; height:30px; font-size:12px; flex:none; }
-  .dash-li .dm { flex:1; min-width:0; }
-  .dash-li .dnm { font-weight:600; font-size:14px; }
-  .dash-li .dss { font-size:12px; color:var(--ink-soft); line-height:1.35; }
-  .dash-li .dv { font-family:'Oswald',sans-serif; font-size:17px; font-weight:600; text-align:right; white-space:nowrap; }
-  .dash-li .dv small { display:block; font-family:'Inter',sans-serif; font-size:10.5px; font-weight:500; color:var(--ink-soft); }
-  .dv.good { color:var(--present); } .dv.warn { color:var(--flag); } .dv.bad { color:var(--absent); }
-  .dash-bars { width:100%; height:auto; display:block; }
-  .dist-bar { display:flex; height:30px; border-radius:8px; overflow:hidden; margin:6px 0 10px; background:var(--line); }
-  .dist-bar div { display:flex; align-items:center; justify-content:center; color:#fff; font-size:12px; font-weight:700; min-width:0; }
-  .dist-legend { display:flex; flex-wrap:wrap; gap:8px 16px; font-size:12.5px; }
-  .dist-legend i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; vertical-align:-1px; }
-  .dash-sel { display:flex; gap:10px; align-items:center; margin-bottom:10px; flex-wrap:wrap; }
-  .dash-sel select { padding:7px 10px; }
-  .seg { display:inline-flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
-  .seg button { background:transparent; border:none; padding:6px 12px; font-size:12.5px; cursor:pointer; color:var(--ink-soft); font-weight:600; }
-  .seg button.on { background:var(--mat); color:#f5f2ec; }
-  .ready-row { display:flex; justify-content:space-between; gap:12px; padding:8px 0; border-bottom:1px solid var(--line); font-size:13.5px; }
-  .ready-row:last-child { border-bottom:none; }
-  .ready-row b { font-family:'Oswald',sans-serif; font-weight:600; font-size:15px; white-space:nowrap; }
-  .ready-row .rr { color:var(--ink-soft); font-size:12.5px; }
-  .dash-load { padding:40px 20px; text-align:center; color:var(--ink-soft); }
-  .ab-tools { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; margin:4px 0 14px; }
-  .ab-tools label { font-size:11px; text-transform:uppercase; letter-spacing:.6px; color:var(--ink-soft); font-weight:600; margin-right:6px; }
-  .ab-tools select { padding:6px 9px; }
-  .ab-list { display:flex; flex-direction:column; gap:2px; }
-  .ab-row { display:grid; grid-template-columns:minmax(120px,190px) 1fr 74px; gap:12px; align-items:center; padding:6px 4px; border-radius:7px; cursor:pointer; }
-  .ab-row:hover { background:var(--canvas); }
-  .ab-name { min-width:0; }
-  .ab-name b { display:block; font-size:13.5px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .ab-name small { font-size:11px; color:var(--ink-soft); }
-  .ab-track { position:relative; height:20px; background:var(--line); border-radius:5px; overflow:visible; }
-  .ab-fill { height:100%; border-radius:5px; }
-  .ab-stack { display:flex; height:100%; border-radius:5px; overflow:hidden; }
-  .ab-stack div { height:100%; }
-  .ab-avg { position:absolute; top:-4px; bottom:-4px; width:2px; background:var(--ink); opacity:.55; }
-  .ab-val { text-align:right; font-family:'Oswald',sans-serif; font-size:16px; font-weight:600; line-height:1.05; }
-  .ab-val small { display:block; font-family:'Inter',sans-serif; font-size:10.5px; color:var(--ink-soft); font-weight:500; }
-  .ab-none { font-size:12px; color:var(--ink-soft); font-style:italic; }
-  .ab-legend { display:flex; flex-wrap:wrap; gap:8px 16px; font-size:12px; color:var(--ink-soft); margin-top:12px; }
-  .ab-legend i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; vertical-align:-1px; }
-  @media (max-width:560px){ .ab-row { grid-template-columns:96px 1fr 58px; gap:8px; } .ab-name b { font-size:12.5px; } .ab-val { font-size:14px; } }
-  .dash-sec .pchart { max-width:640px; display:block; }
-  @media (max-width:820px){ .dash-grid { grid-template-columns:1fr; } }
-  @media (max-width:560px){ .dash-cards { grid-template-columns:1fr 1fr; gap:10px; } .dash-card { padding:12px 13px; } .dash-card .dn { font-size:25px; } .dash-sec { padding:14px; } }
-
   /* ---- v1.6 lineup features ---- */
   .lu-chip.st-ok   { border-left:4px solid var(--present); }
   .lu-chip.st-near { border-left:4px solid var(--flag); }
@@ -503,6 +359,12 @@
   .help-toc { display:flex; flex-wrap:wrap; gap:6px; margin:4px 0 6px; }
   .help-toc button { border:1px solid var(--line); background:var(--canvas); color:var(--ink); border-radius:999px; padding:5px 11px; font-size:12px; cursor:pointer; }
   .changelog li b { font-family:'Oswald',sans-serif; letter-spacing:.3px; }
+
+  /* ---- v1.6.1 labeled records ---- */
+  .idxbar { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; background:var(--card); border:1px solid var(--line); border-left:4px solid var(--singlet); border-radius:9px; padding:10px 14px; font-size:13px; margin:0 0 12px; box-shadow:var(--shadow); }
+  .idxbar .ghost-btn { padding:7px 12px; }
+  .pfast { margin-top:14px; font-size:12px; color:var(--flag); background:var(--flag-bg); border-radius:8px; padding:9px 12px; line-height:1.45; }
+  .pfast a { color:inherit; font-weight:700; }
 
   /* ---- Missing weigh-in reminder ---- */
   .weigh.missing { border-color:var(--flag); box-shadow:0 0 0 2px color-mix(in srgb,var(--flag) 22%,transparent); }
@@ -675,8 +537,6 @@
     <button class="tab active" id="tabDay">Daily</button>
     <button class="tab" id="tabWeek">Weekly Summary</button>
     <button class="tab" id="tabLineup">Lineup</button>
-    <button class="tab" id="tabRes">Results</button>
-    <button class="tab" id="tabDash">Dashboard</button>
     <div class="viewbadge hidden" id="viewBadge">
       <svg class="lockico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
       View only — sign in to edit
@@ -705,6 +565,7 @@
         <button class="add-btn" id="addBtn">+ Add Wrestler</button>
       </div>
     </div>
+    <div class="idxbar hidden" id="idxBar"><span id="idxText">One-time update: label past attendance records so wrestler profiles load much faster and use far fewer Firebase reads.</span><button class="ghost-btn" id="idxBtn">Update records</button></div>
     <div class="missbar hidden" id="missBar"></div>
     <div class="roster" id="roster"></div>
   </div>
@@ -723,22 +584,6 @@
     <div class="rate-cap">Att. Rate counts scheduled practices where attendance was taken. Unmarked counts as missed; excused doesn’t count against a wrestler.</div>
   </div>
 
-  <div id="resView" class="hidden"><div id="resBody"></div></div>
-
-  <div id="dashView" class="hidden">
-    <div class="toolbar">
-      <div>
-        <h2>Dashboard</h2>
-        <div class="hint">Attendance for every wrestler, using the same counting as profiles and the Weekly tab. Tap a wrestler to open their profile. Tap Refresh after fixing past attendance.</div>
-      </div>
-      <div class="btn-row"><button class="ghost-btn" id="dashRefresh">Refresh</button><button class="ghost-btn" id="dashExport">Export report</button></div>
-    </div>
-    <div class="lu-controls">
-      <div class="field"><label for="dashRange">Range</label><select id="dashRange"><option value="season">Season</option><option value="30">Last 30 days</option><option value="week">This week</option></select></div>
-    </div>
-    <div id="dashBody"><div class="dash-load">Loading season data…</div></div>
-  </div>
-
   <div id="lineupView" class="hidden">
     <div class="toolbar">
       <div>
@@ -746,7 +591,6 @@
         <div class="hint">Built from each wrestler’s latest weigh-in and role. Tap a wrestler to change their role or class<span id="luHintWho">, or tap a class to see who can make it</span>.</div>
       </div>
       <div class="btn-row">
-        <button class="ghost-btn" id="luStartDual">Start a dual</button>
         <button class="ghost-btn" id="luRefresh">Refresh weights</button>
         <button class="ghost-btn" id="luPrint">Print lineup</button>
         <button class="ghost-btn" id="luSaveBtn">Save lineup</button>
@@ -911,7 +755,7 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signOut }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, collection, doc, setDoc, updateDoc, deleteDoc, getDocs, onSnapshot, deleteField }
+import { getFirestore, collection, collectionGroup, query, where, doc, setDoc, updateDoc, deleteDoc, getDocs, onSnapshot, deleteField }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 /* ============================================================
@@ -938,29 +782,7 @@ const app = initializeApp(firebaseConfig);
    Shown in the footer; open copies compare against it to offer
    "New version available".
    ============================================================ */
-const APP_VERSION = '1.8';
-
-/* Dual results: set to false to hide the Results tab, the "Start a dual"
-   button, and the Record section in profiles. Saved results are kept. */
-const DUALS_ENABLED = true;
-
-/* ============================================================
-   DASHBOARD SECTIONS — set any to false to hide that section.
-   ============================================================ */
-const DASHBOARD_FEATURES = {
-  attendanceByWrestler: true,  // season attendance bar for every wrestler
-  reportExport:         true,  // "Export report" spreadsheet
-  // Earlier dashboard widgets (off for now; set to true to bring any back)
-  snapshot:           false,  // headline numbers across the top
-  attendanceChart:    false,  // team attendance by week
-  needsAttention:     false,  // low attendance / recent absences, with reasons
-  streaks:            false,  // top attenders and current streaks
-  weightMovers:       false,  // biggest weight changes over 2 or 4 weeks
-  weightDistribution: false,  // how far the team is from their classes
-  weightChart:        false,  // season weight chart for any wrestler
-  compliance:         false,  // weigh-in compliance at practice
-  readiness:          false   // open varsity spots, missing hydration tests
-};
+const APP_VERSION = '1.6.1';
 
 /* ============================================================
    LINEUP FEATURES — set any of these to false to turn that
@@ -1027,7 +849,7 @@ if (NOT_CONFIGURED) {
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
   const fdb = getFirestore(app);
-  startApp(auth, fdb, { collection, doc, setDoc, updateDoc, deleteDoc, getDocs, onSnapshot, deleteField, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signOut }, COACH_EMAILS, WEIGHT_CLASSES);
+  startApp(auth, fdb, { collection, collectionGroup, query, where, doc, setDoc, updateDoc, deleteDoc, getDocs, onSnapshot, deleteField, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signOut }, COACH_EMAILS, WEIGHT_CLASSES);
 }
 
 function startApp(auth, fdb, fb, coachEmails, weightClasses){
@@ -1055,7 +877,6 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
   // Lineup: latest weigh-in per wrestler from the last LINEUP_SCAN_DAYS days.
   const LINEUP_SCAN_DAYS=30, LINEUP_STALE_DAYS=14, MAX_EXTRAS=8;
   const LINEUP_NEAR_LB=3, LINEUP_REACH_LB=5, LINEUP_UP_LB=10; // amber band, "who can make it" reach, how far under counts as moving up
-  let dashDays={}, dashLoaded=false, dashLoading=false, dashTok=0, dashRange='season', dashSort='high', dashMode='pct', dashMover=14, dashWid='', dashProg='';
   let luHist={}, luDays={}, luLoaded=false, luLoading=false, luToken=0, luEditId=null, luFilter='all', whoCls=null, savedLineups=[];
   let hydro={}; // coach-only hydration test per wrestler (privateNotes/{id}.hydration)
 
@@ -1416,394 +1237,6 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
     downloadCSV(rows, 'lineup_'+todayStr()+'.csv');
   }
 
-  // ---- Dual results ----
-  // duals/{dualId} = { opponent, date, site, created, by, bouts:[{id, level:'V'|'JV', cls, wid, name, result:'W'|'L'|'DFF'|'', how, score, opp}] }
-  const WIN_TYPES=[['F','Fall',6],['TF','Tech fall',5],['MD','Major',4],['D','Decision',3],['FF','Forfeit',6],['DEF','Default',6],['DQ','DQ',6]];
-  const WT=Object.fromEntries(WIN_TYPES.map(([k,l,p])=>[k,{label:l,pts:p}]));
-  const SITES={home:'Home', away:'Away', neutral:'Neutral'};
-  let duals={}, unsubDuals=null, resOpen=null, resTimers={}, dualsErr=false;
-  const rid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-  const dualRef=id=>fb.doc(fdb,'duals',id);
-  function watchDuals(){
-    if(!DUALS_ENABLED) return;
-    unsubDuals=fb.onSnapshot(fb.collection(fdb,'duals'), snap=>{
-      const next={};
-      snap.docs.forEach(x=>{ next[x.id] = (resTimers[x.id] && duals[x.id]) ? duals[x.id] : {id:x.id, ...x.data()}; });
-      duals=next; dualsErr=false;
-      if(view==='results') renderResultsSafe();
-      if(profileOpenId){ const el=$('#pRecord'); if(el) el.innerHTML=recordHtml(profileOpenId); wireRecord(); }
-    }, err=>{ dualsErr=true; if(view==='results') renderResults(); });
-  }
-  function boutPts(b){ if(b.result==='W'&&WT[b.how]) return {us:WT[b.how].pts, them:0}; if(b.result==='L'&&WT[b.how]) return {us:0, them:WT[b.how].pts}; return {us:0,them:0}; }
-  function dualScore(d){
-    let us=0, them=0, entered=0, total=0;
-    (d.bouts||[]).filter(b=>b.level==='V').forEach(b=>{ total++; if(b.result==='DFF' || (b.result && b.how)) entered++; const p=boutPts(b); us+=p.us; them+=p.them; });
-    const out = entered ? (us>them?'W':us<them?'L':'T') : '';
-    return {us, them, entered, total, out};
-  }
-  function sortedDuals(){ return Object.values(duals).sort((a,b)=>(b.date||'').localeCompare(a.date||'') || (b.created||0)-(a.created||0)); }
-  function resultTxt(b){
-    if(b.result==='DFF') return 'Double forfeit';
-    if(!b.result) return '';
-    let t=b.result+(b.how?' '+WT[b.how].label:'');
-    if(b.score && !['FF','DEF','DQ'].includes(b.how)) t+=' '+b.score;
-    return t;
-  }
-  function recordFor(wid){
-    const rec={V:{w:0,l:0,by:{}}, JV:{w:0,l:0,by:{}}, matches:[]};
-    Object.values(duals).forEach(d=>(d.bouts||[]).forEach(b=>{
-      if(b.wid!==wid || !['W','L'].includes(b.result) || !b.how) return;
-      const r=rec[b.level==='JV'?'JV':'V'];
-      if(b.result==='W'){ r.w++; r.by[b.how]=(r.by[b.how]||0)+1; } else r.l++;
-      rec.matches.push({d,b});
-    }));
-    rec.matches.sort((a,b)=>(b.d.date||'').localeCompare(a.d.date||''));
-    return rec;
-  }
-  function recordHtml(wid){
-    if(!DUALS_ENABLED) return '';
-    const r=recordFor(wid);
-    const br=x=>WIN_TYPES.filter(([k])=>x.by[k]).map(([k,l])=>`<b>${x.by[k]}</b> ${l.toLowerCase()}${x.by[k]>1&&k!=='DQ'?'s':''}`).join(', ');
-    let h=`<div class="psection-title">Record</div><div class="rec-box">`;
-    if(!r.matches.length) return h+`<div style="font-size:13px;color:var(--ink-soft)">No dual results yet.</div></div>`;
-    h+=`<div class="rec-nums"><div><div class="rn">${r.V.w}–${r.V.l}</div><div class="rl">Varsity</div></div>${(r.JV.w+r.JV.l)?`<div><div class="rn" style="font-size:24px">${r.JV.w}–${r.JV.l}</div><div class="rl">JV</div></div>`:''}</div>`;
-    if(r.V.w) h+=`<div class="rec-break">Varsity wins: ${br(r.V)}.</div>`;
-    if(r.JV.w) h+=`<div class="rec-break">JV wins: ${br(r.JV)}.</div>`;
-    h+=`<div class="rec-list">${r.matches.map(({d,b})=>`<div class="rec-row" data-rd="${d.id}"><span class="rd">${escapeHtml(medDate(d.date))}</span><span>vs ${escapeHtml(d.opponent||'Opponent')}${b.level==='JV'?'<span class="lvl">JV</span>':''}<div class="ro">${b.cls} lb${b.opp?', vs '+escapeHtml(b.opp):''}</div></span><span class="rr ${b.result}">${escapeHtml(resultTxt(b))}</span></div>`).join('')}</div></div>`;
-    return h;
-  }
-  function wireRecord(){ document.querySelectorAll('#pRecord [data-rd]').forEach(el=>el.onclick=()=>{ const id=el.dataset.rd; closeProfile(); resOpen=id; setView('results'); }); }
-  function saveDualSoon(d){
-    clearTimeout(resTimers[d.id]);
-    resTimers[d.id]=setTimeout(()=>{
-      const {id, ...data}=d;
-      fb.setDoc(dualRef(id), data).then(()=>{ delete resTimers[id]; }).catch(()=>{ delete resTimers[id]; banner('Could not save the dual. Check that the Firestore rules include “duals”.', true); });
-    }, 600);
-  }
-  async function newDual(){
-    if(!canEdit) return;
-    if(!luLoaded && !luLoading) await loadLineupWeights();
-    const ld=lineupData();
-    // Varsity from the projected lineup; if a class has none, fall back to the varsity wrestler assigned to that class.
-    const used=new Set(), pick={};
-    ld.nums.forEach(n=>{ const v=(ld.byCls[n]||[]).find(x=>x.w.lineupRole==='V' && !used.has(x.w.id)); if(v){ pick[n]=v.w; used.add(v.w.id); } });
-    ld.nums.forEach(n=>{ if(pick[n]) return; const w=roster.find(x=>x.lineupRole==='V' && !used.has(x.id) && targetOf(x)===n); if(w){ pick[n]=w; used.add(w.id); } });
-    const bouts=ld.nums.map(n=>{ const w=pick[n]; return {id:rid('b'), level:'V', cls:n, wid:w?w.id:'', name:w?w.name:'', result:'', how:'', score:'', opp:''}; });
-    const d={id:rid('D'), opponent:'', date:todayStr(), site:'home', created:Date.now(), by:user&&user.email, bouts};
-    duals[d.id]=d;
-    try{ const {id, ...data}=d; await fb.setDoc(dualRef(id), data); }
-    catch(e){ delete duals[d.id]; dualsErr=true; resOpen=null; setView('results'); return; }
-    resOpen=d.id; setView('results');
-    setTimeout(()=>{ const el=$('#rdOpp'); if(el) el.focus(); }, 60);
-  }
-  function renderResultsSafe(){
-    const ae=document.activeElement;
-    if(resOpen && ae && $('#resBody').contains(ae) && /INPUT|SELECT|TEXTAREA/.test(ae.tagName)){ updateResScore(); return; }
-    renderResults();
-  }
-  function renderResults(){
-    const body=$('#resBody');
-    if(dualsErr){ body.innerHTML=`<div class="toolbar"><div><h2>Dual results</h2></div></div><div class="res-rules"><b>One Firebase step needed.</b> Dual results are stored in a new “duals” area. In the Firebase console, open <b>Firestore Database → Rules</b>, add this block after the others, and click <b>Publish</b>:<pre>    match /duals/{dualId} {\n      allow read, write: if isCoach();\n    }</pre></div>`; return; }
-    if(resOpen && !duals[resOpen]) resOpen=null;
-    if(resOpen) return renderDual(duals[resOpen]);
-    const list=sortedDuals();
-    let w=0,l=0,t=0; list.forEach(d=>{ const sc=dualScore(d); if(sc.out==='W') w++; else if(sc.out==='L') l++; else if(sc.out==='T') t++; });
-    let vb=0, vw=0; list.forEach(d=>(d.bouts||[]).forEach(b=>{ if(b.level==='V' && b.wid && ['W','L'].includes(b.result) && b.how){ vb++; if(b.result==='W') vw++; } }));
-    let h=`<div class="toolbar"><div><h2>Dual results</h2><div class="hint">Start a dual from the Lineup tab to fill in your varsity, or tap New dual. Tap a dual to enter or fix results.</div></div><div class="btn-row"><button class="ghost-btn" id="resNew">+ New dual</button>${list.length?'<button class="ghost-btn" id="resCsv">Export CSV</button>':''}</div></div>`;
-    h+=`<div class="res-top"><div class="res-stat"><div class="n">${w}–${l}${t?'–'+t:''}</div><div class="l">Team record</div></div><div class="res-stat"><div class="n">${list.length}</div><div class="l">Duals</div></div><div class="res-stat"><div class="n">${vb?vw+'–'+(vb-vw):'—'}</div><div class="l">Varsity bouts</div></div></div>`;
-    if(!list.length) h+=`<div class="res-empty">No duals yet. Use <b>Start a dual</b> on the Lineup tab, or <b>+ New dual</b> above.</div>`;
-    else h+=`<div class="res-list">${list.map(d=>{ const sc=dualScore(d);
-      return `<button class="res-card" data-dual="${d.id}"><div class="res-badge ${sc.out}"><b>${sc.out||'—'}</b><span>${sc.entered?sc.us+'–'+sc.them:'no results'}</span></div><div class="rc-main"><div class="rc-opp">vs ${escapeHtml(d.opponent||'Opponent not set')}</div><div class="rc-sub">${escapeHtml(prettyDate(d.date))}, ${SITES[d.site]||'Home'}. ${sc.entered} of ${sc.total} varsity bouts entered.</div></div><span class="chev" style="font-size:20px;color:var(--ink-soft)">›</span></button>`; }).join('')}</div>`;
-    body.innerHTML=h;
-    $('#resNew').onclick=newDual;
-    const c=$('#resCsv'); if(c) c.onclick=exportResultsCSV;
-    body.querySelectorAll('[data-dual]').forEach(el=>el.onclick=()=>{ resOpen=el.dataset.dual; renderResults(); window.scrollTo(0,0); });
-  }
-  function boutRow(d,b){
-    const jv=b.level==='JV';
-    const who=`<select data-bf="wid"><option value="">${jv?'— Pick wrestler —':'— Open / forfeit —'}</option>${roster.map(w=>`<option value="${w.id}" ${w.id===b.wid?'selected':''}>${escapeHtml(w.name)}</option>`).join('')}${b.wid && !roster.some(w=>w.id===b.wid)?`<option value="${b.wid}" selected>${escapeHtml(b.name||'Former wrestler')}</option>`:''}</select>`;
-    const cls = jv ? `<div class="b-cls"><select data-bf="cls">${STD_CLASSES().map(n=>`<option value="${n}" ${Number(b.cls)===n?'selected':''}>${n}</option>`).join('')}</select></div>` : `<div class="b-cls">${b.cls}</div>`;
-    const res=`<div class="b-res"><button class="W ${b.result==='W'?'on':''}" data-br="W" ${!b.wid?'disabled title="Pick a wrestler first"':''}>W</button><button class="L ${b.result==='L'?'on':''}" data-br="L">L</button>${jv?'':`<button class="dff ${b.result==='DFF'?'on':''}" data-br="DFF" title="Neither team had a wrestler">Dbl FF</button>`}</div>`;
-    let det='';
-    if(b.result==='W'||b.result==='L'){
-      const ph=b.how==='F'?'Time 1:42':'Score 7-3';
-      det=`<div class="b-how">${WIN_TYPES.map(([k,l])=>`<button class="${b.how===k?'on':''}" data-bh="${k}">${l}</button>`).join('')}</div>`
-        +`<div class="b-inputs">${['FF','DEF','DQ'].includes(b.how)?'':`<input class="sc" data-bf="score" maxlength="12" placeholder="${ph}" value="${escapeHtml(b.score||'')}">`}<input class="op" data-bf="opp" maxlength="50" placeholder="Opponent’s wrestler (optional)" value="${escapeHtml(b.opp||'')}"></div>`;
-    } else if(b.result==='DFF') det=`<span class="b-hint">No points for either team.</span>`;
-    else det=`<span class="b-hint">${b.wid||jv?'Tap W or L.':'No Logan wrestler: tap L for a forfeit, or Dbl FF.'}</span>`;
-    const p=boutPts(b);
-    const pts = jv ? (b.result?'':'') : (p.us?`<div class="b-pts us">+${p.us}<small>Logan</small></div>`:p.them?`<div class="b-pts them">+${p.them}<small>Opp</small></div>`:'<div class="b-pts"></div>');
-    return `<div class="bout ${jv?'jv':''}" data-bout="${b.id}">${cls}<div class="b-who">${who}</div>${res}<div class="b-detail">${det}</div>${jv?`<div class="b-pts"><button class="b-del" data-bdel title="Remove this JV bout">×</button></div>`:pts}</div>`;
-  }
-  function renderDual(d){
-    const body=$('#resBody'), sc=dualScore(d);
-    const V=(d.bouts||[]).filter(b=>b.level==='V').sort((a,b)=>a.cls-b.cls), JV=(d.bouts||[]).filter(b=>b.level==='JV');
-    body.innerHTML=`<button class="ghost-btn res-back" id="resBackBtn">‹ All duals</button>
-      <div class="res-head"><div class="rh-fields">
-        <div class="field"><label for="rdOpp">Opponent</label><input id="rdOpp" type="text" maxlength="60" placeholder="Opponent school" value="${escapeHtml(d.opponent||'')}"></div>
-        <div class="field"><label for="rdDate">Date</label><input id="rdDate" type="date" value="${d.date||''}"></div>
-        <div class="field"><label for="rdSite">Where</label><select id="rdSite">${Object.entries(SITES).map(([k,l])=>`<option value="${k}" ${d.site===k?'selected':''}>${l}</option>`).join('')}</select></div>
-      </div><div class="res-score" id="resScore"></div></div>
-      <div class="res-sec"><h3>Varsity <small>Counts toward the team score</small></h3>${V.map(b=>boutRow(d,b)).join('')}</div>
-      <div class="res-sec"><h3>JV &amp; exhibition <small>Not part of the team score</small></h3>${JV.map(b=>boutRow(d,b)).join('')||'<div class="b-hint" style="padding:12px 16px">No JV bouts yet.</div>'}<div style="padding:10px 16px;border-top:1px solid var(--line)"><button class="linkbtn" id="resAddJV">+ Add JV bout</button></div></div>
-      <div class="res-foot"><button class="ghost-btn" id="resDel" style="color:var(--absent)">Delete this dual</button><button class="ghost-btn" id="resDone">Done</button></div>`;
-    updateResScore();
-    const find=id=>(d.bouts||[]).find(b=>b.id===id);
-    $('#resBackBtn').onclick=$('#resDone').onclick=()=>{ resOpen=null; renderResults(); window.scrollTo(0,0); };
-    $('#rdOpp').oninput=e=>{ d.opponent=e.target.value; saveDualSoon(d); updateResScore(); };
-    $('#rdDate').onchange=e=>{ d.date=e.target.value; saveDualSoon(d); };
-    $('#rdSite').onchange=e=>{ d.site=e.target.value; saveDualSoon(d); };
-    $('#resAddJV').onclick=()=>{ d.bouts.push({id:rid('b'), level:'JV', cls:STD_CLASSES()[0], wid:'', name:'', result:'', how:'', score:'', opp:''}); saveDualSoon(d); renderDual(d); };
-    $('#resDel').onclick=async()=>{ if(!confirm('Delete the dual vs '+(d.opponent||'this opponent')+'? This removes its results from every wrestler’s record.')) return;
-      try{ clearTimeout(resTimers[d.id]); delete resTimers[d.id]; await fb.deleteDoc(dualRef(d.id)); delete duals[d.id]; resOpen=null; renderResults(); } catch(e){ banner('Could not delete the dual.', true); } };
-    body.querySelectorAll('[data-bout]').forEach(row=>{
-      const b=find(row.dataset.bout);
-      row.querySelectorAll('[data-br]').forEach(btn=>btn.onclick=()=>{
-        const r=btn.dataset.br;
-        if(b.result===r){ b.result=''; b.how=''; }
-        else { b.result=r; if(r==='DFF') b.how=''; else if(!b.how && !b.wid && b.level==='V' && r==='L') b.how='FF'; }
-        saveDualSoon(d); renderDual(d);
-      });
-      row.querySelectorAll('[data-bh]').forEach(btn=>btn.onclick=()=>{ b.how = b.how===btn.dataset.bh ? '' : btn.dataset.bh; if(['FF','DEF','DQ'].includes(b.how)) b.score=''; saveDualSoon(d); renderDual(d); });
-      row.querySelectorAll('[data-bf]').forEach(inp=>{
-        const f=inp.dataset.bf;
-        const apply=()=>{ if(f==='wid'){ b.wid=inp.value; const w=roster.find(x=>x.id===inp.value); b.name=w?w.name:''; if(!b.wid && b.result==='W'){ b.result=''; b.how=''; } } else if(f==='cls') b.cls=Number(inp.value); else b[f]=inp.value; saveDualSoon(d); };
-        if(inp.tagName==='SELECT') inp.onchange=()=>{ apply(); renderDual(d); };
-        else inp.oninput=apply;
-      });
-      const del=row.querySelector('[data-bdel]'); if(del) del.onclick=()=>{ d.bouts=d.bouts.filter(x=>x.id!==b.id); saveDualSoon(d); renderDual(d); };
-    });
-  }
-  function updateResScore(){
-    const el=$('#resScore'); if(!el || !resOpen || !duals[resOpen]) return;
-    const d=duals[resOpen], sc=dualScore(d);
-    const word=sc.out==='W'?'Win':sc.out==='L'?'Loss':sc.out==='T'?'Tie':'';
-    el.innerHTML=`<div class="side"><div class="t">Logan</div><div class="v">${sc.us}</div></div><div class="dash">–</div><div class="side"><div class="t">${escapeHtml(d.opponent||'Opponent')}</div><div class="v">${sc.them}</div></div><div class="out">${word?`<b class="${sc.out}">${word}</b>, `:''}${sc.entered} of ${sc.total} varsity bouts entered</div>`;
-  }
-  function exportResultsCSV(){
-    const rows=[['Date','Opponent','Where','Level','Class','Wrestler','Result','Win Type','Score / Time','Opponent Wrestler','Team Points (Logan)','Team Points (Opp)']];
-    sortedDuals().slice().reverse().forEach(d=>(d.bouts||[]).slice().sort((a,b)=>(a.level>b.level?-1:a.level<b.level?1:a.cls-b.cls)).forEach(b=>{
-      const p=boutPts(b), w=roster.find(x=>x.id===b.wid);
-      rows.push([d.date, d.opponent||'', SITES[d.site]||'', b.level==='JV'?'JV':'Varsity', b.cls, w?w.name:(b.name||(b.wid?'':'(open)')), b.result==='DFF'?'Double forfeit':b.result, b.how?WT[b.how].label:'', b.score||'', b.opp||'', b.level==='JV'?'':p.us, b.level==='JV'?'':p.them]);
-    }));
-    downloadCSV(rows, 'matroom_dual_results_'+todayStr()+'.csv');
-  }
-
-  // ---- Dashboard ----
-  const DF = DASHBOARD_FEATURES, DASH_LOW_RATE=75, DASH_RECENT_DAYS=14, DASH_RECENT_MISSES=3;
-  function dashStart(){ const t=todayStr(); let s=schedule.seasonStart || addDays(t,-SEASON_SCAN_DAYS); if(s<addDays(t,-400)) s=addDays(t,-400); return s; }
-  function dayList(from,to){ const out=[]; for(let d=from; d<=to; d=addDays(d,1)) out.push(d); return out; }
-  // Season data with today's live attendance merged in.
-  function dashData(){ const t=todayStr(); if(selDate!==t) return dashDays; const d={...dashDays}; d[t]={...(d[t]||{})}; Object.keys(attendance).forEach(id=>d[t][id]={status:attendance[id].status||null, weight:attendance[id].weight}); return d; }
-  function rangeDays(){
-    const t=todayStr(), st=dashStart();
-    let from = dashRange==='week' ? mondayOf(t) : dashRange==='30' ? addDays(t,-29) : st;
-    if(from<st) from=st;
-    return dayList(from,t);
-  }
-  const rangeLabel=()=>dashRange==='week'?'this week':dashRange==='30'?'the last 30 days':'this season';
-  function takenDay(data,d){ const day=data[d]; return !!day && Object.values(day).some(x=>x&&x.status); }
-  function countedFor(w,d,data){ // is d a counted practice for this wrestler?
-    const cs=createdStr(w);
-    if(d>todayStr() || !isPractice(d) || (cs&&d<cs) || (schedule.seasonStart&&d<schedule.seasonStart) || !takenDay(data,d)) return false;
-    return true;
-  }
-  function statsFor(w, days, data){
-    let attended=0, counted=0, excused=0, absent=0, unmarked=0;
-    days.forEach(d=>{ if(!countedFor(w,d,data)) return; const st=((data[d]||{})[w.id]||{}).status;
-      if(st==='excused'){ excused++; return; } counted++; if(st==='present') attended++; else if(st==='absent') absent++; else unmarked++; });
-    return {attended, counted, excused, absent, unmarked, pct: counted?Math.round(attended/counted*100):null};
-  }
-  function streakFor(w, data){
-    let cur=0, best=0;
-    dayList(dashStart(), todayStr()).forEach(d=>{ if(!countedFor(w,d,data)) return; const st=((data[d]||{})[w.id]||{}).status;
-      if(st==='excused') return; if(st==='present'){ cur++; best=Math.max(best,cur); } else cur=0; });
-    return {cur, best};
-  }
-  function teamRate(days, data){ let a=0,c=0; roster.forEach(w=>{ const s=statsFor(w,days,data); a+=s.attended; c+=s.counted; }); return c?Math.round(a/c*100):null; }
-  function weighHist(w, data){ const h=[]; Object.keys(data).sort().forEach(d=>{ const r=(data[d]||{})[w.id]; if(r && validW(r.weight)) h.push({date:d, weight:r.weight}); }); return h; }
-  async function dashLoad(){
-    const tok=++dashTok; dashLoading=true; dashProg='0%';
-    if(view==='dash') renderDash();
-    const dates=dayList(dashStart(), todayStr()), days={};
-    for(let i=0;i<dates.length;i+=15){
-      const chunk=dates.slice(i,i+15);
-      await Promise.all(chunk.map(d=>fb.getDocs(attCol(d)).then(snap=>{
-        if(snap.docs.length){ days[d]={}; snap.docs.forEach(x=>{ const v=x.data(); days[d][x.id]={status:v.status||null, weight:v.weight}; }); }
-      }).catch(()=>{})));
-      if(tok!==dashTok) return;
-      dashProg=Math.round(Math.min(i+15,dates.length)/dates.length*100)+'%';
-      if(view==='dash' && !dashLoaded) renderDash();
-    }
-    dashDays=days; dashLoaded=true; dashLoading=false;
-    if(view==='dash') renderDash();
-  }
-  function barChart(items){
-    if(!items.length) return '';
-    const W=640, H=180, pl=30, pb=34, pt=16, n=items.length, gap=6;
-    const bw=Math.max(6,(W-pl-10-gap*(n-1))/n), y=v=>pt+(H-pt-pb)*(1-v/100);
-    let g='';
-    [0,50,100].forEach(v=>{ g+=`<line x1="${pl}" x2="${W-6}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="1"/><text x="${pl-6}" y="${y(v)+4}" font-size="10" text-anchor="end" fill="var(--ink-soft)">${v}</text>`; });
-    items.forEach((it,i)=>{ const x=pl+i*(bw+gap), v=it.value, col=v<DASH_LOW_RATE?'var(--flag)':'var(--present)';
-      g+=`<rect x="${x}" y="${y(v)}" width="${bw}" height="${(H-pt-pb)*v/100}" rx="3" fill="${col}"><title>${escapeHtml(it.title)}</title></rect>`;
-      if(bw>=18) g+=`<text x="${x+bw/2}" y="${y(v)-4}" font-size="10" text-anchor="middle" fill="var(--ink-soft)">${v}</text>`;
-      if(n<=12 || i%Math.ceil(n/12)===0) g+=`<text x="${x+bw/2}" y="${H-pb+15}" font-size="10" text-anchor="middle" fill="var(--ink-soft)">${escapeHtml(it.label)}</text>`; });
-    return `<svg class="dash-bars" viewBox="0 0 ${W} ${H}" role="img" aria-label="Team attendance by week">${g}</svg>`;
-  }
-  function dashLi(w, sub, val, cls, small){ return `<div class="dash-li" data-dp="${w.id}"><div class="avatar" style="background:${colorFor(w.id)}">${initials(w.name)}</div><div class="dm"><div class="dnm">${escapeHtml(w.name)}</div><div class="dss">${sub}</div></div><div class="dv ${cls||''}">${val}${small?`<small>${small}</small>`:''}</div></div>`; }
-  function renderDash(){
-    $('#dashRange').value=dashRange;
-    const body=$('#dashBody');
-    if(!dashLoaded){ body.innerHTML=`<div class="dash-load">Loading season data… ${dashProg}</div>`; return; }
-    const data=dashData(), days=rangeDays(), t=todayStr(), rl=rangeLabel();
-    const stats={}; roster.forEach(w=>stats[w.id]=statsFor(w,days,data));
-    let html='';
-    // ---- Snapshot ----
-    if(DF.snapshot){
-      const tr=teamRate(days,data);
-      const tw=teamRate(dayList(mondayOf(t),t),data), lw=teamRate(dayList(addDays(mondayOf(t),-7),addDays(mondayOf(t),-1)),data);
-      const diff=(tw!=null&&lw!=null)?tw-lw:null;
-      const pracs=dayList(dashStart(),t).filter(d=>isPractice(d)&&takenDay(data,d));
-      const lastP=pracs[pracs.length-1];
-      let lpTxt='—', lpSub='No practice recorded yet';
-      if(lastP){ const day=data[lastP]||{}; const pres=roster.filter(w=>(day[w.id]||{}).status==='present'); const wi=pres.filter(w=>validW((day[w.id]||{}).weight)); lpTxt=`${wi.length}/${pres.length}`; lpSub=`present wrestlers weighed in, ${medDate(lastP)}`; }
-      let vTxt='—', vSub='';
-      if(luLoaded){ const ld=lineupData(); const filled=ld.nums.filter(n=>(ld.byCls[n]||[]).some(x=>x.w.lineupRole==='V')).length; vTxt=`${filled}/${ld.nums.length}`; vSub='varsity spots filled'; }
-      const tested=roster.filter(w=>hydro[w.id]).length;
-      html+=`<div class="dash-cards">
-        <div class="dash-card"><div class="dn">${tr==null?'—':tr+'%'}</div><div class="dl">Attendance</div><div class="ds">Team rate, ${rl}</div></div>
-        <div class="dash-card"><div class="dn">${tw==null?'—':tw+'%'}</div><div class="dl">This week</div><div class="ds">${diff!=null?`<span class="${diff>=0?'up':'down'}">${diff>=0?'↑':'↓'} ${Math.abs(diff)}</span> vs last week (${lw}%)`:tw==null&&lw!=null?`No practice yet this week. Last week: ${lw}%`:'No comparison yet'}</div></div>
-        <div class="dash-card"><div class="dn">${lpTxt}</div><div class="dl">Last practice</div><div class="ds">${lpSub}</div></div>
-        <div class="dash-card"><div class="dn">${vTxt}</div><div class="dl">Varsity</div><div class="ds">${vSub||'Open the Lineup tab to load'}</div></div>
-        <div class="dash-card"><div class="dn">${tested}/${roster.length}</div><div class="dl">Hydration tests</div><div class="ds">${roster.length-tested} still need one</div></div>
-      </div>`;
-    }
-    html+='<div class="dash-grid">';
-    // ---- Attendance by wrestler ----
-    if(DF.attendanceByWrestler){
-      const avg=teamRate(days,data);
-      let rows=roster.map(w=>({w, s:stats[w.id]}));
-      const byName=(a,b)=>(a.w.name||'').localeCompare(b.w.name||'');
-      if(dashSort==='high') rows.sort((a,b)=>(b.s.pct??-1)-(a.s.pct??-1) || b.s.attended-a.s.attended || byName(a,b));
-      else if(dashSort==='low') rows.sort((a,b)=>(a.s.pct??101)-(b.s.pct??101) || byName(a,b));
-      else if(dashSort==='class') rows.sort((a,b)=>(targetOf(a.w)??9999)-(targetOf(b.w)??9999) || byName(a,b));
-      else rows.sort(byName);
-      const band=p=>p>=90?'var(--present)':p>=75?'#c9a227':'var(--absent)';
-      const list=rows.map(({w,s})=>{
-        let bar, val;
-        if(s.pct==null){ bar=`<span class="ab-none">No counted practices yet</span>`; val='—'; }
-        else if(dashMode==='pct'){
-          bar=`<div class="ab-track"><div class="ab-fill" style="width:${s.pct}%;background:${band(s.pct)}"></div>${avg!=null?`<div class="ab-avg" style="left:calc(${avg}% - 1px)" title="Team average ${avg}%"></div>`:''}</div>`;
-          val=`${s.pct}%<small>${s.attended} of ${s.counted}</small>`;
-        } else {
-          const tot=s.counted+s.excused||1, seg=(n,c,l)=>n?`<div style="width:${n/tot*100}%;background:${c}" title="${l}: ${n}"></div>`:'';
-          bar=`<div class="ab-track"><div class="ab-stack">${seg(s.attended,'var(--present)','Present')}${seg(s.absent,'var(--absent)','Absent')}${seg(s.unmarked,'#8a96a3','Unmarked')}${seg(s.excused,'var(--excused)','Excused')}</div></div>`;
-          val=`${s.pct}%<small>${s.attended}P ${s.absent}A ${s.excused}E${s.unmarked?' '+s.unmarked+'U':''}</small>`;
-        }
-        return `<div class="ab-row" data-dp="${w.id}" title="${escapeHtml(w.name)}"><div class="ab-name"><b>${escapeHtml(w.name)}</b><small>${w.wclass?escapeHtml(w.wclass)+' lb':'No class'}${w.lineupRole?', '+roleLong(w.lineupRole):''}</small></div>${bar}<div class="ab-val">${val}</div></div>`;
-      }).join('');
-      const legend = dashMode==='pct'
-        ? `<span><i style="background:var(--present)"></i>90% and up</span><span><i style="background:#c9a227"></i>75–89%</span><span><i style="background:var(--absent)"></i>Under 75%</span>${avg!=null?`<span><i style="background:var(--ink);opacity:.55;width:3px"></i>Team average ${avg}%</span>`:''}`
-        : `<span><i style="background:var(--present)"></i>Present</span><span><i style="background:var(--absent)"></i>Absent</span><span><i style="background:#8a96a3"></i>Unmarked (counts as missed)</span><span><i style="background:var(--excused)"></i>Excused (doesn’t count against)</span>`;
-      html+=`<div class="dash-sec wide"><h3>Attendance by wrestler</h3><div class="dsub">Counted practices attended, ${rl}.${avg!=null?` Team average <b>${avg}%</b>.`:''}</div>
-        <div class="ab-tools"><span><label for="abSort">Sort</label><select id="abSort"><option value="high" ${dashSort==='high'?'selected':''}>Highest first</option><option value="low" ${dashSort==='low'?'selected':''}>Lowest first</option><option value="name" ${dashSort==='name'?'selected':''}>Name</option><option value="class" ${dashSort==='class'?'selected':''}>Weight class</option></select></span>
-        <span class="seg"><button data-abm="pct" class="${dashMode==='pct'?'on':''}">Percent</button><button data-abm="breakdown" class="${dashMode==='breakdown'?'on':''}">Breakdown</button></span></div>
-        ${roster.length?`<div class="ab-list">${list}</div>`:'<div class="dempty">No wrestlers on the roster yet.</div>'}
-        <div class="ab-legend">${legend}</div></div>`;
-    }
-    // ---- Attendance chart ----
-    if(DF.attendanceChart){
-      const weeks=[]; for(let m=mondayOf(dashStart()); m<=t; m=addDays(m,7)) weeks.push(m);
-      const items=weeks.map(m=>{ const end=addDays(m,6)>t?t:addDays(m,6); const v=teamRate(dayList(m,end),data); return v==null?null:{label:parseLocal(m).toLocaleDateString(undefined,{month:'numeric',day:'numeric'}), value:v, title:`Week of ${shortDate(m)}: ${v}%`}; }).filter(Boolean);
-      html+=`<div class="dash-sec wide"><h3>Team attendance by week</h3><div class="dsub">Share of counted practices attended, all wrestlers. Amber weeks are under ${DASH_LOW_RATE}%.</div>${items.length?barChart(items):'<div class="dempty">No practices recorded yet this season.</div>'}</div>`;
-    }
-    // ---- Needs attention ----
-    if(DF.needsAttention){
-      const recent=dayList(addDays(t,-(DASH_RECENT_DAYS-1)),t);
-      const list=roster.map(w=>{ const s=stats[w.id], r=statsFor(w,recent,data), missed=r.absent+r.unmarked;
-        const low = s.pct!=null && s.counted>=3 && s.pct<DASH_LOW_RATE;
-        if(!low && missed<DASH_RECENT_MISSES) return null;
-        const missDays=recent.filter(d=>countedFor(w,d,data) && !['present','excused'].includes(((data[d]||{})[w.id]||{}).status)).slice(-3);
-        const reasons=missDays.map(d=>{ const why=(notes[w.id]||{})[d]; return medDate(d)+(why?' ('+escapeHtml(why)+')':''); }).join(', ');
-        return {w,s,missed,reasons}; }).filter(Boolean).sort((a,b)=>(a.s.pct??101)-(b.s.pct??101));
-      html+=`<div class="dash-sec"><h3>Needs attention</h3><div class="dsub">Under ${DASH_LOW_RATE}% ${rl}, or ${DASH_RECENT_MISSES}+ missed practices in the last ${DASH_RECENT_DAYS} days.</div>`
-        +(list.length?`<div class="dash-list">${list.slice(0,10).map(x=>dashLi(x.w, `${x.missed} missed in ${DASH_RECENT_DAYS} days${x.reasons?': '+x.reasons:''}`, x.s.pct==null?'—':x.s.pct+'%', x.s.pct!=null&&x.s.pct<DASH_LOW_RATE?'bad':'warn', `${x.s.attended} of ${x.s.counted}`)).join('')}</div>`:'<div class="dempty">Nobody right now. 👍</div>')+`</div>`;
-    }
-    // ---- Streaks / leaders ----
-    if(DF.streaks){
-      const rows=roster.map(w=>({w,st:streakFor(w,data),s:stats[w.id]})).filter(x=>x.st.cur>0).sort((a,b)=>b.st.cur-a.st.cur||(b.s.pct??0)-(a.s.pct??0)).slice(0,8);
-      html+=`<div class="dash-sec"><h3>Streaks &amp; top attenders</h3><div class="dsub">Practices in a row without a miss. Excused days don’t break a streak.</div>`
-        +(rows.length?`<div class="dash-list">${rows.map(x=>dashLi(x.w, `${x.s.pct==null?'—':x.s.pct+'%'} ${rl}, best streak ${x.st.best}`, x.st.cur, 'good', 'in a row')).join('')}</div>`:'<div class="dempty">No streaks yet.</div>')+`</div>`;
-    }
-    // ---- Weight movers ----
-    if(DF.weightMovers){
-      const rows=roster.map(w=>{ const h=weighHist(w,data); if(h.length<2) return null; const last=h[h.length-1], from=addDays(last.date,-dashMover), ref=h.find(x=>x.date>=from && x.date<last.date); if(!ref) return null;
-        return {w, d:r1(last.weight-ref.weight), days:daysBetween(ref.date,last.date), last, tg:targetOf(w)}; }).filter(x=>x && x.d!==0).sort((a,b)=>Math.abs(b.d)-Math.abs(a.d)).slice(0,8);
-      html+=`<div class="dash-sec"><h3>Biggest weight changes</h3><div class="dash-sel"><span class="dsub" style="margin:0">Over the last</span><span class="seg"><button data-mv="14" class="${dashMover===14?'on':''}">2 weeks</button><button data-mv="28" class="${dashMover===28?'on':''}">4 weeks</button></span></div>`
-        +(rows.length?`<div class="dash-list">${rows.map(x=>{ const vs=x.tg!=null?r1(x.last.weight-x.tg):null; return dashLi(x.w, `Now ${x.last.weight} lb (${medDate(x.last.date)})${vs!=null?`, ${vs>0?vs+' over':vs<0?Math.abs(vs)+' under':'on'} ${x.tg}`:''}`, `${x.d<0?'↓':'↑'} ${Math.abs(x.d)}`, x.d<0?'good':'warn', `lb in ${x.days}d`); }).join('')}</div>`:'<div class="dempty">Not enough weigh-ins yet.</div>')+`</div>`;
-    }
-    // ---- Distance to class ----
-    if(DF.weightDistribution){
-      const b={ok:0,near:0,mid:0,far:0,none:0}, from=addDays(t,-(LINEUP_SCAN_DAYS-1));
-      roster.forEach(w=>{ const h=weighHist(w,data).filter(x=>x.date>=from), tg=targetOf(w); if(!h.length||tg==null){ b.none++; return; } const d=h[h.length-1].weight-tg; if(d<=0) b.ok++; else if(d<=3) b.near++; else if(d<=7) b.mid++; else b.far++; });
-      const tot=roster.length||1, seg=(k,col,lab)=>b[k]?`<div style="flex:${b[k]};background:${col}" title="${lab}: ${b[k]}">${b[k]/tot>0.06?b[k]:''}</div>`:'';
-      html+=`<div class="dash-sec"><h3>Distance to class</h3><div class="dsub">Latest weigh-in (last ${LINEUP_SCAN_DAYS} days) vs. each wrestler’s assigned class.</div>
-        <div class="dist-bar">${seg('ok','var(--present)','On weight')}${seg('near','#c9a227','Within 3 lb')}${seg('mid','var(--flag)','3–7 lb over')}${seg('far','var(--absent)','7+ lb over')}${seg('none','#8a96a3','No data')}</div>
-        <div class="dist-legend"><span><i style="background:var(--present)"></i>On weight: ${b.ok}</span><span><i style="background:#c9a227"></i>Within 3 lb: ${b.near}</span><span><i style="background:var(--flag)"></i>3–7 lb over: ${b.mid}</span><span><i style="background:var(--absent)"></i>7+ over: ${b.far}</span><span><i style="background:#8a96a3"></i>No weigh-in or class: ${b.none}</span></div></div>`;
-    }
-    // ---- Wrestler weight chart ----
-    if(DF.weightChart){
-      const withW=roster.filter(w=>weighHist(w,data).length>=2);
-      if(!withW.some(w=>w.id===dashWid)) dashWid=withW.length?withW[0].id:'';
-      const w=roster.find(x=>x.id===dashWid);
-      const h=w?weighHist(w,data):[];
-      html+=`<div class="dash-sec wide"><h3>Season weight chart</h3><div class="dash-sel"><select id="dashWsel">${withW.map(x=>`<option value="${x.id}" ${x.id===dashWid?'selected':''}>${escapeHtml(x.name)}</option>`).join('')}</select>${w?`<span class="dsub" style="margin:0">${h.length} weigh-ins, ${h[0].weight} → ${h[h.length-1].weight} lb${targetOf(w)!=null?`, class ${targetOf(w)}`:''}</span>`:''}</div>`
-        +(w?sparkline(h,targetOf(w)):'<div class="dempty">No wrestler has two weigh-ins yet.</div>')+`</div>`;
-    }
-    // ---- Compliance ----
-    if(DF.compliance){
-      const pr=days.filter(d=>isPractice(d)&&takenDay(data,d));
-      let pres=0, wi=0; const recentP=pr.slice(-5).reverse().map(d=>{ const day=data[d]||{}; const p=roster.filter(w=>(day[w.id]||{}).status==='present'), x=p.filter(w=>validW((day[w.id]||{}).weight)); return {d,p:p.length,x:x.length}; });
-      pr.forEach(d=>{ const day=data[d]||{}; roster.forEach(w=>{ const r=day[w.id]||{}; if(r.status==='present'){ pres++; if(validW(r.weight)) wi++; } }); });
-      const pct=pres?Math.round(wi/pres*100):null;
-      html+=`<div class="dash-sec"><h3>Weigh-in compliance</h3><div class="dsub">Present wrestlers who also weighed in, ${rl}.</div>
-        <div class="ready-row"><span>Overall</span><b class="${pct!=null&&pct<90?'warn':''}">${pct==null?'—':pct+'%'}</b></div>
-        ${recentP.map(r=>`<div class="ready-row"><span>${escapeHtml(shortDate(r.d))}</span><span class="rr">${r.x} of ${r.p} weighed in</span></div>`).join('')||'<div class="dempty">No practices in this range.</div>'}</div>`;
-    }
-    // ---- Readiness ----
-    if(DF.readiness){
-      let openTxt='Open the Lineup tab to load', vNoH='';
-      if(luLoaded){ const ld=lineupData(); const open=ld.nums.filter(n=>!(ld.byCls[n]||[]).some(x=>x.w.lineupRole==='V')); openTxt=open.length?open.join(', '):'None'; vNoH=roster.filter(w=>w.lineupRole==='V' && !hydro[w.id]).map(w=>escapeHtml(w.name)).join(', '); }
-      const failed=roster.filter(w=>{ const hs=hydroSummary(hydro[w.id]); return hs&&hs.passed===false; }).map(w=>escapeHtml(w.name));
-      const noTest=roster.filter(w=>!hydro[w.id]).length;
-      html+=`<div class="dash-sec"><h3>Readiness</h3><div class="dsub">What still needs doing before competition.</div>
-        <div class="ready-row"><span>Open varsity classes</span><span class="rr" style="text-align:right">${openTxt}</span></div>
-        <div class="ready-row"><span>Varsity without a hydration test</span><span class="rr" style="text-align:right">${vNoH||'None'}</span></div>
-        <div class="ready-row"><span>Failed hydration (needs retest)</span><span class="rr" style="text-align:right">${failed.join(', ')||'None'}</span></div>
-        <div class="ready-row"><span>Wrestlers with no hydration test</span><b>${noTest}</b></div></div>`;
-    }
-    html+='</div>';
-    body.innerHTML=html;
-    body.querySelectorAll('[data-dp]').forEach(el=>el.onclick=()=>openProfile(el.dataset.dp));
-    body.querySelectorAll('[data-mv]').forEach(el=>el.onclick=()=>{ dashMover=Number(el.dataset.mv); renderDash(); });
-    const sel=$('#dashWsel'); if(sel) sel.onchange=()=>{ dashWid=sel.value; renderDash(); };
-    const abs=$('#abSort'); if(abs) abs.onchange=()=>{ dashSort=abs.value; renderDash(); };
-    body.querySelectorAll('[data-abm]').forEach(el=>el.onclick=()=>{ dashMode=el.dataset.abm; renderDash(); });
-  }
-  function exportDashCSV(){
-    if(!dashLoaded) return;
-    const data=dashData(), days=rangeDays();
-    const rows=[['Wrestler','Weight Class','Lineup Role','Practices Counted','Attended','Absent','Unmarked','Excused','Attendance %','Current Streak','Best Streak','Latest Weight','Weigh-in Date','Change in Range (lb)','Vs Class','Hydration Test']];
-    roster.forEach(w=>{
-      const s=statsFor(w,days,data), st=streakFor(w,data), h=weighHist(w,data), last=h[h.length-1];
-      const inR=h.filter(x=>x.date>=days[0]), chg=inR.length>=2?r1(inR[inR.length-1].weight-inR[0].weight):'';
-      const tg=targetOf(w), vs=(last&&tg!=null)?r1(last.weight-tg):'';
-      const hs=hydroSummary(hydro[w.id]);
-      rows.push([w.name, w.wclass||'', roleLong(w.lineupRole||''), s.counted, s.attended, s.absent, s.unmarked, s.excused, s.pct==null?'':s.pct+'%', st.cur, st.best, last?last.weight:'', last?last.date:'', chg, vs, !hydro[w.id]?'None':hs&&hs.passed===false?'Failed':'Done'+(hs&&hs.min!=null?' (min '+hs.min+')':'')]);
-    });
-    downloadCSV(rows, 'matroom_report_'+(dashRange==='week'?'week':dashRange==='30'?'30days':'season')+'_'+todayStr()+'.csv');
-  }
-
   // ---- Practice schedule ----
   function isPractice(d){
     const o=schedule.overrides[d];
@@ -1864,16 +1297,6 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
       <li>Tap a <b>class number</b> to see who could make that weight, and lock someone there in one tap.</li>
       <li>Use <b>Show: Problems only</b> to see just the classes that need a decision.</li>
       <li><b>Print lineup</b> makes a one-page lineup card. <b>Save lineup</b> keeps a snapshot for a dual or tournament, which you can reopen under <b>Saved lineups</b>.</li></ul>`],
-    ['dashboard','Dashboard', `<ul><li>Shows every wrestler’s attendance as a bar, using the same counting as profiles and the Weekly tab.</li>
-      <li>Pick a <b>Range</b> (season, last 30 days, or this week) and how to <b>Sort</b> the list.</li>
-      <li><b>Percent</b> shows each wrestler’s rate with a line for the team average. <b>Breakdown</b> splits the bar into present, absent, unmarked, and excused.</li>
-      <li>Tap a wrestler to open their profile. <b>Export report</b> downloads a spreadsheet with one row per wrestler.</li>
-      <li>Tap <b>Refresh</b> after fixing past attendance.</li></ul>`]
-    ['results','Dual results', `<ol><li>On the <b>Lineup</b> tab, tap <b>Start a dual</b>. It opens a scoresheet with your varsity already in each class. (Or use <b>+ New dual</b> on the Results tab.)</li>
-      <li>Type the opponent’s name. For each class, tap <b>W</b> or <b>L</b>, then how: Fall, Tech fall, Major, Decision, Forfeit, Default, or DQ. Add the score or fall time and the opponent’s name if you want.</li>
-      <li>The team score adds itself up: fall, forfeit, default, or DQ = 6, tech fall = 5, major = 4, decision = 3. If neither team has a wrestler, tap <b>Dbl FF</b>.</li>
-      <li>Add JV or exhibition bouts at the bottom. They count toward the wrestler’s JV record, not the team score.</li></ol>
-      <p>Everything saves as you go. Each wrestler’s profile shows their varsity and JV records (forfeit wins included) and every match. Fixing a result on the scoresheet fixes their record too.</p>`],
     ['profiles','Profiles & hydration tests', `<ul><li>In a profile, tap <b>Edit profile</b> to change name, class, grade, and contact info.</li>
       <li>Record a hydration test (specific gravity, weight, body fat %) to calculate minimum weight and lowest eligible class. If your state gives an official minimum, enter it to override the calculation.</li></ul>`],
     ['schedule','Schedule & attendance rate', `<ul><li><b>Schedule</b> sets practice days and the season start. Cancel or add a single date from the Daily tab.</li>
@@ -1921,7 +1344,6 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
         roster:rosterSnap.docs.map(x=>({id:x.id, ...x.data()})),
         attendance:attendanceOut,
         privateNotes:Object.fromEntries(notesSnap.docs.map(x=>[x.id, x.data()])),
-        duals: DUALS_ENABLED ? await fb.getDocs(fb.collection(fdb,'duals')).then(sn=>sn.docs.map(x=>({id:x.id, ...x.data()}))).catch(()=>[]) : [],
         settings:settingsOut
       };
       const blob=new Blob([JSON.stringify(out,null,1)],{type:'application/json'});
@@ -1931,6 +1353,86 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
       banner('Backup downloaded: '+out.roster.length+' wrestlers, '+Object.keys(attendanceOut).length+' days of attendance.');
     } catch(e){ banner('Backup failed. Check your connection and try again.', true); }
     finally{ backingUp=false; btn.textContent=label; }
+  }
+
+  // ---- Labeled attendance records (v1.6.1) ----
+  // Every attendance record also stores its own date and wrestler id, so a profile can ask
+  // Firebase for just one wrestler's records. attendance/{date} holds {taken} = "attendance was
+  // taken for the team that day", which the attendance rate needs.
+  const labeled=(d,wid,rec)=>({...rec, date:d, wid});
+  const dayDoc=d=>fb.doc(fdb,'attendance',d);
+  let takenMark={}, idxRunning=false, profileFastNote='';
+  function markTaken(d){
+    if(d!==selDate) return;
+    const any=Object.values(attendance).some(x=>x&&x.status);
+    if(takenMark[d]===any) return;
+    takenMark[d]=any;
+    fb.setDoc(dayDoc(d), {taken:any, date:d}, {merge:true}).catch(()=>{});
+  }
+  function dayRange(from,to){ const out=[]; for(let d=from; d<=to; d=addDays(d,1)) out.push(d); return out; }
+  // Add labels to any records in the range that don't have them yet, and set each day's marker.
+  async function labelRange(from, to, onProgress){
+    const dates=dayRange(from,to); let fixed=0;
+    for(let i=0;i<dates.length;i+=15){
+      const chunk=dates.slice(i,i+15), writes=[];
+      await Promise.all(chunk.map(d=>fb.getDocs(attCol(d)).then(snap=>{
+        if(!snap.docs.length) return;
+        let any=false;
+        snap.docs.forEach(x=>{ const v=x.data(); if(v.status) any=true; if(v.wid!==x.id || v.date!==d){ fixed++; writes.push(fb.setDoc(attDoc(d,x.id), {date:d, wid:x.id}, {merge:true})); } });
+        writes.push(fb.setDoc(dayDoc(d), {taken:any, date:d}, {merge:true}));
+      })));
+      await Promise.all(writes);
+      if(onProgress) onProgress(Math.min(i+15,dates.length), dates.length);
+    }
+    return fixed;
+  }
+  async function runIndexUpdate(){
+    if(!canEdit || idxRunning) return;
+    idxRunning=true; const btn=$('#idxBtn'); btn.disabled=true;
+    try{
+      const t=todayStr();
+      const fixed=await labelRange(addDays(t,-400), t, (n,tot)=>{ $('#idxText').textContent=`Updating past records… ${Math.round(n/tot*100)}%`; });
+      await fb.setDoc(settingsDoc(), {attIndexed:true, attIndexedAt:Date.now()}, {merge:true});
+      schedule.attIndexed=true;
+      try{ lsSetSafe('matroom-idx-check', t); }catch(e){}
+      $('#idxBar').classList.add('hidden');
+      banner(`Done. ${fixed} past records updated. Profiles now load the fast way.`);
+    } catch(e){ $('#idxText').textContent='The update stopped partway (connection?). Tap Update records to finish; it picks up where it left off.'; }
+    finally{ idxRunning=false; btn.disabled=false; }
+  }
+  // Once a day per device, quietly label the last week's records in case an older copy of the app saved some.
+  function lsSetSafe(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  function lsGetSafe(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function dailyLabelCheck(){
+    if(!canEdit || !schedule.attIndexed) return;
+    const t=todayStr(); if(lsGetSafe('matroom-idx-check')===t) return;
+    lsSetSafe('matroom-idx-check', t);
+    labelRange(addDays(t,-7), t).catch(()=>{});
+  }
+  function renderIdxBar(){ const b=$('#idxBar'); if(b) b.classList.toggle('hidden', !canEdit || !!schedule.attIndexed); }
+  // Fast profile load: this wrestler's records plus the "attendance taken" day markers.
+  async function fetchWrestlerRecs(wid, dates){
+    if(!schedule.attIndexed) return null;
+    try{
+      const [mine, marks]=await Promise.all([
+        fb.getDocs(fb.query(fb.collectionGroup(fdb,'wrestlers'), fb.where('wid','==',wid))),
+        fb.getDocs(fb.collection(fdb,'attendance'))
+      ]);
+      const first=dates[dates.length-1], last=dates[0], recs=[], takenDays={};
+      marks.docs.forEach(x=>{ const v=x.data(); if(v.taken && x.id>=first && x.id<=last) takenDays[x.id]={_team:{status:'taken'}}; });
+      mine.docs.forEach(x=>{ const v=x.data(), d=v.date||x.ref.parent.parent.id; if(d<first||d>last) return;
+        if(v.status) (takenDays[d]=takenDays[d]||{})[wid]={status:v.status};
+        if(v.status||v.weight!=null) recs.push({date:d, status:v.status||null, weight:validW(v.weight)?v.weight:null}); });
+      profileFastNote='';
+      return {recs, takenDays};
+    } catch(e){
+      const link=(String(e&&e.message||'').match(/https:\/\/console\.firebase\.google\.com\S+/)||[])[0];
+      profileFastNote = e&&e.code==='permission-denied'
+        ? 'Profiles are using the slower method: the Firestore rules need the new “wrestlers” search rule (see the setup notes).'
+        : link ? `Profiles are using the slower method until Firebase builds a search index. <a href="${escapeHtml(link)}" target="_blank" rel="noopener">Create the index in Firebase</a> (one click, takes a few minutes).`
+        : 'Profiles are using the slower method (the fast search isn’t available yet).';
+      return null;
+    }
   }
 
   // ---- Firestore path helpers ----
@@ -1980,10 +1482,10 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
   function stop(){
     if(!started) return;
     started=false;
-    [unsubRoster, unsubAtt, unsubSettings, unsubNotes, unsubDuals].forEach(u=>{ if(u) u(); });
-    unsubRoster=unsubAtt=unsubSettings=unsubNotes=unsubDuals=null; duals={}; resOpen=null; Object.values(resTimers).forEach(clearTimeout); resTimers={};
+    [unsubRoster, unsubAtt, unsubSettings, unsubNotes].forEach(u=>{ if(u) u(); });
+    unsubRoster=unsubAtt=unsubSettings=unsubNotes=null;
     if(unsubWeek){ unsubWeek.forEach(u=>u()); unsubWeek=null; }
-    roster=[]; attendance={}; weekData={}; prevWeights={}; notes={}; hydro={}; luHist={}; luDays={}; luLoaded=false; luLoading=false; luToken++; dashDays={}; dashLoaded=false; dashLoading=false; dashTok++;
+    roster=[]; attendance={}; weekData={}; prevWeights={}; notes={}; hydro={}; luHist={}; luDays={}; luLoaded=false; luLoading=false; luToken++;
     if(profileOpenId) closeProfile();
     hideKioskUI();
     $('#schedScrim').classList.remove('open'); $('#scrim').classList.remove('open');
@@ -2014,10 +1516,9 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
   // ---- Data subscriptions ----
   function start(){
     $('#syncText').textContent='Connected';
-    watchDuals();
     unsubRoster = fb.onSnapshot(rosterCol(), snap=>{
       roster = snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.name||'').localeCompare(b.name||''));
-      if(view==='day') renderDaily(); else if(view==='week') renderWeek(); else if(view==='lineup') renderLineup(); else if(view==='results') renderResultsSafe(); else renderDash();
+      if(view==='day') renderDaily(); else if(view==='week') renderWeek(); else renderLineup();
       if(kioskOn) renderKiosk();
       if(profileOpenId){ const w=roster.find(r=>r.id===profileOpenId); if(w) updateProfileHeader(w); }
     }, err=>{ $('#syncDot').className='dot off'; $('#syncText').textContent='Sync error: '+err.code; });
@@ -2025,6 +1526,7 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
       const d=snap.exists()?snap.data():{};
       schedule={ practiceDays:Array.isArray(d.practiceDays)?d.practiceDays:[1,2,3,4,5], seasonStart:d.seasonStart||'', overrides:d.overrides||{} };
       kioskPinHash=d.kioskPinHash||''; renderPinState();
+      schedule.attIndexed=!!d.attIndexed; renderIdxBar(); dailyLabelCheck();
       schedule.lineupMode = d.lineupMode==='class' ? 'class' : 'weight';
       schedule.lineupAllowance = validW(d.lineupAllowance) ? d.lineupAllowance : 0;
       if(view==='lineup') renderLineup();
@@ -2041,7 +1543,7 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
     unsubNotes = fb.onSnapshot(fb.collection(fdb,'privateNotes'), snap=>{
       notes={}; hydro={};
       snap.docs.forEach(d=>{ const x=d.data(); notes[d.id]=x.notes||{}; if(x.hydration) hydro[d.id]=x.hydration; });
-      patchNotes(); updateDeltas(); if(view==='week') renderWeek(); if(view==='lineup') renderLineup(); if(view==='dash') renderDash();
+      patchNotes(); updateDeltas(); if(view==='week') renderWeek(); if(view==='lineup') renderLineup();
     }, err=>{ banner('Absence reasons can\u2019t load yet. Publish the updated Firestore rules (privateNotes) in the Firebase console.', true); });
   }
   function watchDate(){
@@ -2049,7 +1551,7 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
     unsubAtt=null; if(!started) return;
     attendance={};
     unsubAtt = fb.onSnapshot(attCol(selDate), snap=>{
-      attendance={}; snap.docs.forEach(d=>attendance[d.id]=d.data()); patchDaily(); if(kioskOn) renderKiosk(); if(view==='lineup') renderLineup(); if(view==='dash') renderDash();
+      attendance={}; snap.docs.forEach(d=>attendance[d.id]=d.data()); patchDaily(); if(kioskOn) renderKiosk(); if(view==='lineup') renderLineup();
     }, ()=>{});
     loadPrevWeights();
   }
@@ -2073,7 +1575,8 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
     if(!canEdit) return;
     const cur=attendance[wid]||{}; const next=cur.status===status?{...cur,status:null}:{...cur,status};
     attendance[wid]=next; updateRowStatus(wid); updateCounts();
-    fb.setDoc(attDoc(selDate,wid), next, {merge:false}).catch(()=>banner('Could not save — are you still signed in?',true));
+    fb.setDoc(attDoc(selDate,wid), labeled(selDate,wid,next), {merge:false}).catch(()=>banner('Could not save — are you still signed in?',true));
+    markTaken(selDate);
     if(next.status!=='absent' && next.status!=='excused' && (notes[wid]||{})[selDate]){
       const ni=document.querySelector('.row[data-id="'+wid+'"] [data-note]'); if(ni) ni.value='';
       setNote(wid,'',true);
@@ -2099,7 +1602,8 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
     const cur=attendance[wid]||{}; const w=val===''?null:parseFloat(val);
     const next={...cur, weight:(w===null||isNaN(w))?null:w}; attendance[wid]=next;
     clearTimeout(weightTimers[wid]);
-    weightTimers[wid]=setTimeout(()=>{ fb.setDoc(attDoc(selDate,wid), next).catch(()=>banner('Could not save weigh-in.',true)); },500);
+    const d=selDate; // capture now, so switching dates before the save can't move the weigh-in
+    weightTimers[wid]=setTimeout(()=>{ fb.setDoc(attDoc(d,wid), labeled(d,wid,next)).catch(()=>banner('Could not save weigh-in.',true)); },500);
     updateDelta(wid); updateCounts();
   }
   function addWrestler(name,wclass){ if(!canEdit) return; const ref=fb.doc(rosterCol()); fb.setDoc(ref,{name,wclass:wclass||'',created:Date.now()}).catch(()=>banner('Could not add wrestler.',true)); }
@@ -2309,11 +1813,13 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
     const myToken=++profileToken;
     body.innerHTML=`<div class="profile-loading">Loading season stats…</div>`;
 
-    // Scan the season for this wrestler's records.
     const dates=[]; for(let i=0;i<SEASON_SCAN_DAYS;i++) dates.push(addDays(todayStr(),-i));
     const recs=[]; // {date, status, weight}
     const takenDays={}; // date -> {wid:{status}} (only whether anyone was marked matters)
-    await Promise.all(dates.map(dstr=>
+    // Fast way: just this wrestler's labeled records (about 60 reads). Falls back to the season scan.
+    const fast=await fetchWrestlerRecs(wid, dates);
+    if(fast){ recs.push(...fast.recs); Object.assign(takenDays, fast.takenDays); }
+    else await Promise.all(dates.map(dstr=>
       fb.getDocs(attCol(dstr)).then(snap=>{
         snap.docs.forEach(doc=>{
           const d=doc.data();
@@ -2342,6 +1848,7 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
     const netW=(startW!=null&&curW!=null)?+(curW-startW).toFixed(1):null;
 
     const fmtW=v=>v==null?'—':v;
+    const fastNote = (!fast && canEdit && schedule.attIndexed && profileFastNote) ? `<div class="pfast">${profileFastNote}</div>` : '';
     const netTxt = netW==null?'—':((netW>0?'+':'')+netW+' lb');
     const netCls = netW==null?'':(netW>0?'a':(netW<0?'p':''));
 
@@ -2394,9 +1901,6 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
     if(notTaken) cap+=` ${notTaken} scheduled practice${notTaken===1?'':'s'} had no attendance taken and ${notTaken===1?'is':'are'} skipped.`;
     if(notTaken && !schedule.seasonStart && canEdit) cap+=` Set a season start under Schedule to skip preseason days.`;
     html+=`<div class="pchart-cap" style="margin:-10px 0 20px;text-align:left">${cap}</div>`;
-
-    // Dual record
-    if(DUALS_ENABLED) html+=`<div id="pRecord">${recordHtml(wid)}</div>`;
 
     // Weight management: target vs actual
     const target=targetOf(w);
@@ -2461,9 +1965,8 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
       html+=`<div class="pchart-cap" style="margin-top:14px">No attendance recorded for this wrestler yet. Stats will fill in as you track practices.</div>`;
     }
 
-    body.innerHTML=html;
+    body.innerHTML=html+fastNote;
     if(canEdit) wireHydro(wid);
-    if(DUALS_ENABLED) wireRecord();
 
     // Wire the profile editor
     if(canEdit){
@@ -2690,8 +2193,8 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
     const next={...cur, status:'present', weight:wt};
     $('#kSubmit').disabled=true;
     try{
-      await fb.setDoc(attDoc(d,id), next);
-      attendance[id]=next;
+      await fb.setDoc(attDoc(d,id), labeled(d,id,next));
+      attendance[id]=next; markTaken(d);
       if((notes[id]||{})[d]) setNote(id,'',true); // they showed up: drop any absence reason
     } catch(e){ $('#kErr').textContent='Couldn’t save. Ask a coach for help.'; $('#kSubmit').disabled=false; return; }
     const r=roster.find(x=>x.id===id);
@@ -2786,28 +2289,18 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
   function shiftDate(n){ changeDate(addDays(selDate,n)); }
   function setView(v){
     view=v;
-    $('#tabDay').classList.toggle('active',v==='day'); $('#tabWeek').classList.toggle('active',v==='week'); $('#tabLineup').classList.toggle('active',v==='lineup'); $('#tabRes').classList.toggle('active',v==='results'); $('#tabDash').classList.toggle('active',v==='dash');
-    $('#dailyView').classList.toggle('hidden',v!=='day'); $('#weekView').classList.toggle('hidden',v!=='week'); $('#lineupView').classList.toggle('hidden',v!=='lineup'); $('#resView').classList.toggle('hidden',v!=='results'); $('#dashView').classList.toggle('hidden',v!=='dash');
+    $('#tabDay').classList.toggle('active',v==='day'); $('#tabWeek').classList.toggle('active',v==='week'); $('#tabLineup').classList.toggle('active',v==='lineup');
+    $('#dailyView').classList.toggle('hidden',v!=='day'); $('#weekView').classList.toggle('hidden',v!=='week'); $('#lineupView').classList.toggle('hidden',v!=='lineup');
     $('#dateNav').style.visibility=v==='day'?'visible':'hidden';
     if(v==='week'){ watchWeek(); renderWeek(); }
     else if(v==='lineup'){ renderLineup(); if(!luLoaded && !luLoading) loadLineupWeights(); }
-    else if(v==='dash'){ renderDash(); if(!dashLoaded && !dashLoading) dashLoad(); }
-    else if(v==='results'){ renderResults(); }
     else renderDaily();
   }
 
   // wire UI
   $('#prevDay').onclick=()=>shiftDate(-1); $('#nextDay').onclick=()=>shiftDate(1);
   $('#todayBtn').onclick=()=>changeDate(todayStr()); $('#dateInput').onchange=e=>changeDate(e.target.value);
-  $('#tabDay').onclick=()=>setView('day'); $('#tabWeek').onclick=()=>setView('week'); $('#tabLineup').onclick=()=>setView('lineup'); $('#tabDash').onclick=()=>setView('dash');
-  $('#tabRes').onclick=()=>{ resOpen=null; setView('results'); };
-  $('#tabRes').classList.toggle('hidden', !DUALS_ENABLED);
-  $('#luStartDual').classList.toggle('hidden', !DUALS_ENABLED);
-  $('#luStartDual').onclick=newDual;
-  $('#dashRefresh').onclick=()=>{ dashLoaded=false; dashLoad(); };
-  $('#dashRange').onchange=()=>{ dashRange=$('#dashRange').value; renderDash(); };
-  $('#dashExport').onclick=exportDashCSV;
-  $('#dashExport').classList.toggle('hidden', !DASHBOARD_FEATURES.reportExport);
+  $('#tabDay').onclick=()=>setView('day'); $('#tabWeek').onclick=()=>setView('week'); $('#tabLineup').onclick=()=>setView('lineup');
   $('#luRefresh').onclick=()=>loadLineupWeights();
   $('#luExport').onclick=exportLineupCSV;
   $('#luMode').onchange=()=>{ schedule.lineupMode=$('#luMode').value; renderLineup(); saveSettings({lineupMode:schedule.lineupMode}); };
@@ -2855,6 +2348,8 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
   setTimeout(checkForUpdate, 4000);
   setInterval(checkForUpdate, 30*60*1000);
   document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') checkForUpdate(); });
+
+  $('#idxBtn').onclick=runIndexUpdate;
 
   // Wrestler Mode wiring
   $('#kioskBtn').onclick=()=>enterKiosk();
