@@ -360,6 +360,52 @@
   .help-toc button { border:1px solid var(--line); background:var(--canvas); color:var(--ink); border-radius:999px; padding:5px 11px; font-size:12px; cursor:pointer; }
   .changelog li b { font-family:'Oswald',sans-serif; letter-spacing:.3px; }
 
+  /* ---- v1.9 tournaments + seasons ---- */
+  .res-switch { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:0 0 14px; }
+  .res-switch .seg { display:inline-flex; border:1px solid var(--line); border-radius:9px; overflow:hidden; background:var(--card); }
+  .res-switch .seg button { background:transparent; border:none; padding:8px 16px; font-family:'Oswald',sans-serif; font-size:14px; letter-spacing:.4px; text-transform:uppercase; cursor:pointer; color:var(--ink-soft); }
+  .res-switch .seg button.on { background:var(--mat); color:#f5f2ec; }
+  .res-switch label { font-size:11px; text-transform:uppercase; letter-spacing:.6px; color:var(--ink-soft); font-weight:600; }
+  .res-switch select { padding:7px 10px; }
+  .res-badge.P { background:var(--singlet); }
+  .res-head .rh-fields.t4 { grid-template-columns:2fr 1fr 1fr 1.4fr; }
+  .t-team { display:flex; flex-wrap:wrap; gap:10px; align-items:flex-end; margin-top:12px; }
+  .t-team .field { margin-bottom:0; } .t-team input { width:86px; }
+  .t-team .tl { font-size:11px; text-transform:uppercase; letter-spacing:.6px; color:var(--ink-soft); font-weight:600; align-self:center; }
+  .t-sum { margin-top:12px; padding-top:12px; border-top:1px solid var(--line); font-size:13.5px; line-height:1.55; }
+  .t-sum b { font-family:'Oswald',sans-serif; font-size:16px; font-weight:600; }
+  .t-ent { border-bottom:1px solid var(--line); }
+  .t-ent:last-child { border-bottom:none; }
+  .te-main { display:grid; grid-template-columns:72px 104px minmax(150px,1fr) 64px 92px 128px; gap:10px; align-items:center; padding:9px 16px; }
+  .te-main select { width:100%; padding:6px 7px; font-size:13px; }
+  .te-rec { font-family:'Oswald',sans-serif; font-size:17px; font-weight:600; text-align:center; }
+  .te-tog { justify-self:end; font-size:13px; white-space:nowrap; }
+  .te-matches { background:var(--canvas); padding:8px 16px 12px; border-top:1px dashed var(--line); }
+  .t-m { display:grid; grid-template-columns:auto 1fr 26px; gap:10px; align-items:start; padding:8px 0; border-bottom:1px solid var(--line); }
+  .t-m:last-of-type { border-bottom:none; }
+  .t-m .b-detail .b-inputs input.ot { flex:0 0 130px; }
+  .t-m .b-inputs input.rd { flex:0 0 120px; }
+  .te-acts { display:flex; justify-content:space-between; gap:12px; margin-top:10px; flex-wrap:wrap; }
+  .t-place { display:inline-block; font-family:'Oswald',sans-serif; font-size:12px; letter-spacing:.3px; padding:1px 7px; border-radius:5px; background:var(--singlet); color:#fff; margin-left:6px; }
+  .ts-modal { max-width:440px; }
+  .ts-divs { display:flex; flex-direction:column; gap:8px; }
+  .ts-divs label { display:flex; gap:9px; align-items:center; font-size:14px; cursor:pointer; }
+  .rec-src { font-size:11.5px; color:var(--ink-soft); font-weight:500; margin-left:4px; text-transform:none; letter-spacing:0; }
+  .rec-last { font-size:12.5px; color:var(--ink-soft); margin-top:9px; }
+  .imp-switch { font-size:12.5px; color:var(--ink-soft); margin:-4px 0 12px; }
+  .imp-row.t { grid-template-columns:92px minmax(150px,1.4fr) 70px 1fr; }
+  @media (max-width:720px){
+    .res-head .rh-fields.t4 { grid-template-columns:1fr 1fr; } .res-head .rh-fields.t4 .field:first-child, .res-head .rh-fields.t4 .field:last-child { grid-column:1 / -1; }
+    .te-main { grid-template-columns:96px 1fr 1fr 92px; grid-template-areas:"cls who who rec" "div plc plc tog"; gap:7px 8px; padding:10px 12px; }
+    .te-rec { text-align:right; }
+    .te-main .tc { grid-area:cls; } .te-main .tw { grid-area:who; } .te-main .te-rec { grid-area:rec; } .te-main .td { grid-area:div; } .te-main .tp { grid-area:plc; } .te-main .te-tog { grid-area:tog; }
+    .te-matches { padding:8px 12px 12px; }
+    .t-m { grid-template-columns:1fr 26px; } .t-m .b-res { grid-column:1 / -1; }
+    .t-m .b-inputs { flex-wrap:wrap; } .t-m .b-inputs input.ot, .t-m .b-inputs input.rd { flex:1 1 120px; }
+    .t-m .b-inputs input.op { flex:1 1 100%; order:-1; }
+    .imp-row.t { grid-template-columns:84px 1fr; grid-template-areas:"c w" "c r"; }
+  }
+
   /* ---- v1.8 CSV import ---- */
   .imp-modal { max-width:760px; max-height:90vh; overflow-y:auto; }
   .imp-head { display:grid; grid-template-columns:2fr 1fr 1fr; gap:10px; }
@@ -709,6 +755,7 @@
       </div>
       <div class="btn-row">
         <button class="ghost-btn" id="luStartDual">Start a dual</button>
+        <button class="ghost-btn" id="luStartTourn">Start a tournament</button>
         <button class="ghost-btn" id="luRefresh">Refresh weights</button>
         <button class="ghost-btn" id="luPrint">Print lineup</button>
         <button class="ghost-btn" id="luSaveBtn">Save lineup</button>
@@ -771,6 +818,21 @@
 
 <input type="file" id="impFile" accept=".csv,.txt,text/csv,text/plain,text/comma-separated-values,application/csv,application/vnd.ms-excel" class="hidden">
 <div class="scrim" id="impScrim"><div class="modal imp-modal" id="impBody"></div></div>
+<div class="scrim" id="tsScrim">
+  <div class="modal ts-modal">
+    <h3>Start a tournament</h3>
+    <p class="msub">Fills the entry list from your lineup roles at each wrestler’s projected weight. You can change anyone before or during the tournament, and importing the results file later fills these same entrants.</p>
+    <div class="field"><label for="tsName">Tournament</label><input id="tsName" type="text" maxlength="70" placeholder="e.g. The Gauntlet"></div>
+    <div class="field" style="display:flex;gap:10px"><div style="flex:1"><label for="tsDate">First day</label><input id="tsDate" type="date"></div><div style="flex:1"><label for="tsEnd">Last day</label><input id="tsEnd" type="date"></div></div>
+    <div class="field"><label>Who’s entered</label><div class="ts-divs">
+      <label><input type="checkbox" id="tsV" checked> Varsity</label>
+      <label><input type="checkbox" id="tsJV"> JV</label>
+      <label><input type="checkbox" id="tsX"> Extras (Extra 1, 2, 3…)</label>
+    </div></div>
+    <p class="msub" id="tsCount"></p>
+    <div class="modal-actions"><button class="btn-cancel" id="tsCancel">Cancel</button><button class="btn-save" id="tsGo">Start</button></div>
+  </div>
+</div>
 
 <div class="scrim" id="luScrim">
   <div class="modal">
@@ -903,7 +965,7 @@ const app = initializeApp(firebaseConfig);
    Shown in the footer; open copies compare against it to offer
    "New version available".
    ============================================================ */
-const APP_VERSION = '1.8';
+const APP_VERSION = '1.9';
 
 /* Dual results: set to false to hide the Results tab, the "Start a dual"
    button, and the Record section in profiles. Saved results are kept. */
@@ -911,6 +973,8 @@ const DUALS_ENABLED = true;
 /* Import a dual from a CSV export (e.g. TrackWrestling "Winning/Losing Wrestler" files).
    Set to false to hide the Import CSV button. OUR_TEAM_NAMES is how Logan appears in those files. */
 const CSV_IMPORT_ENABLED = true;
+/* Tournament results: set to false to hide tournaments (saved results are kept). */
+const TOURNAMENTS_ENABLED = true;
 const OUR_TEAM_NAMES = ['Logan'];
 
 /* ============================================================
@@ -1399,30 +1463,55 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
     if(b.score && !['FF','DEF','DQ'].includes(b.how)) t+=' '+b.score;
     return t;
   }
-  function recordFor(wid){
-    const rec={V:{w:0,l:0,by:{}}, JV:{w:0,l:0,by:{}}, matches:[]};
-    Object.values(duals).forEach(d=>(d.bouts||[]).forEach(b=>{
-      if(b.wid!==wid || !['W','L'].includes(b.result) || !b.how) return;
-      const r=rec[b.level==='JV'?'JV':'V'];
-      if(b.result==='W'){ r.w++; r.by[b.how]=(r.by[b.how]||0)+1; } else r.l++;
-      rec.matches.push({d,b});
-    }));
-    rec.matches.sort((a,b)=>(b.d.date||'').localeCompare(a.d.date||''));
+  // ---- Seasons: Jul 1 – Jun 30. "2026" = the 2026–27 season. ----
+  function seasonKey(d){ d=d||todayStr(); const y=+d.slice(0,4), m=+d.slice(5,7); return m>=7?y:y-1; }
+  const seasonLabel=k=>`${k}–${String(k+1).slice(2)}`;
+  // Every Logan match with a result, from duals and tournaments.
+  function allMatches(){
+    const out=[];
+    Object.values(duals).forEach(d=>(d.bouts||[]).forEach(b=>{ if(!b.wid || !['W','L'].includes(b.result) || !b.how) return;
+      out.push({wid:b.wid, src:'dual', ev:d, date:d.date, level:b.level==='JV'?'JV':'V', cls:b.cls, result:b.result, how:b.how, score:b.score, opp:b.opp, oppTeam:d.opponent, label:'vs '+(d.opponent||'Opponent')}); }));
+    if(TOURNAMENTS_ENABLED) Object.values(tourns).forEach(t=>(t.entries||[]).forEach(e=>(e.matches||[]).forEach(m=>{ if(!e.wid || !['W','L'].includes(m.result) || !m.how) return;
+      out.push({wid:e.wid, src:'tourn', ev:t, date:m.date||t.date, level:divLevel(e.div), cls:e.cls, div:e.div, result:m.result, how:m.how, score:m.score, opp:m.opp, oppTeam:m.oppTeam, round:m.round, label:t.name||'Tournament'}); })));
+    return out;
+  }
+  function recordFor(wid, season){
+    season = season==null ? seasonKey() : season;
+    const blank=()=>({w:0,l:0,by:{},dual:[0,0],tourn:[0,0]});
+    const rec={V:blank(), JV:blank(), matches:[], places:[]};
+    allMatches().forEach(m=>{
+      if(m.wid!==wid || seasonKey(m.date)!==season) return;
+      const r=rec[m.level], k=m.src==='dual'?'dual':'tourn';
+      if(m.result==='W'){ r.w++; r.by[m.how]=(r.by[m.how]||0)+1; r[k][0]++; } else { r.l++; r[k][1]++; }
+      rec.matches.push(m);
+    });
+    if(TOURNAMENTS_ENABLED) Object.values(tourns).forEach(t=>{ if(seasonKey(t.date)!==season) return; (t.entries||[]).forEach(e=>{ if(e.wid===wid && e.place) rec.places.push({t, place:e.place, div:e.div, cls:e.cls}); }); });
+    rec.matches.sort((a,b)=>(b.date||'').localeCompare(a.date||'') || (a.src==='tourn' && b.src==='tourn' ? 0 : 0));
     return rec;
   }
+  const ordinal=n=>{ n=+n; const s=['th','st','nd','rd'], v=n%100; return n+(s[(v-20)%10]||s[v]||s[0]); };
   function recordHtml(wid){
-    if(!DUALS_ENABLED) return '';
-    const r=recordFor(wid);
+    if(!DUALS_ENABLED && !TOURNAMENTS_ENABLED) return '';
+    const cur=seasonKey(), r=recordFor(wid, cur);
     const br=x=>WIN_TYPES.filter(([k])=>x.by[k]).map(([k,l])=>`<b>${x.by[k]}</b> ${l.toLowerCase()}${x.by[k]>1&&k!=='DQ'?'s':''}`).join(', ');
-    let h=`<div class="psection-title">Record</div><div class="rec-box">`;
-    if(!r.matches.length) return h+`<div style="font-size:13px;color:var(--ink-soft)">No dual results yet.</div></div>`;
-    h+=`<div class="rec-nums"><div><div class="rn">${r.V.w}–${r.V.l}</div><div class="rl">Varsity</div></div>${(r.JV.w+r.JV.l)?`<div><div class="rn" style="font-size:24px">${r.JV.w}–${r.JV.l}</div><div class="rl">JV</div></div>`:''}</div>`;
+    const split=x=>(x.dual[0]+x.dual[1]) && (x.tourn[0]+x.tourn[1]) ? `<span class="rec-src">Duals ${x.dual[0]}–${x.dual[1]} · Tournaments ${x.tourn[0]}–${x.tourn[1]}</span>` : (x.tourn[0]+x.tourn[1]) ? `<span class="rec-src">Tournaments</span>` : '';
+    // Most recent earlier season with results, for the "Last season" line.
+    const past=[...new Set(allMatches().filter(m=>m.wid===wid).map(m=>seasonKey(m.date)))].filter(k=>k<cur).sort((a,b)=>b-a)[0];
+    let pastLine='';
+    if(past!=null){ const pr=recordFor(wid,past); pastLine=`<div class="rec-last">${seasonLabel(past)} season: Varsity ${pr.V.w}–${pr.V.l}${(pr.JV.w+pr.JV.l)?`, JV ${pr.JV.w}–${pr.JV.l}`:''}${pr.places.length?`. ${pr.places.map(p=>ordinal(p.place)+' '+escapeHtml(p.t.name||'')).join(', ')}`:''}.</div>`; }
+    let h=`<div class="psection-title">Record <span style="font-weight:500;text-transform:none;letter-spacing:0">(${seasonLabel(cur)})</span></div><div class="rec-box">`;
+    if(!r.matches.length && !r.places.length) return h+`<div style="font-size:13px;color:var(--ink-soft)">No results yet this season.</div>${pastLine}</div>`;
+    h+=`<div class="rec-nums"><div><div class="rn">${r.V.w}–${r.V.l}</div><div class="rl">Varsity ${split(r.V)}</div></div>${(r.JV.w+r.JV.l)?`<div><div class="rn" style="font-size:24px">${r.JV.w}–${r.JV.l}</div><div class="rl">JV ${split(r.JV)}</div></div>`:''}</div>`;
     if(r.V.w) h+=`<div class="rec-break">Varsity wins: ${br(r.V)}.</div>`;
     if(r.JV.w) h+=`<div class="rec-break">JV wins: ${br(r.JV)}.</div>`;
-    h+=`<div class="rec-list">${r.matches.map(({d,b})=>`<div class="rec-row" data-rd="${d.id}"><span class="rd">${escapeHtml(medDate(d.date))}</span><span>vs ${escapeHtml(d.opponent||'Opponent')}${b.level==='JV'?'<span class="lvl">JV</span>':''}<div class="ro">${b.cls} lb${b.opp?', vs '+escapeHtml(b.opp):''}</div></span><span class="rr ${b.result}">${escapeHtml(resultTxt(b))}</span></div>`).join('')}</div></div>`;
+    if(r.places.length) h+=`<div class="rec-break">Placed: ${r.places.map(p=>`<b>${ordinal(p.place)}</b> ${escapeHtml(p.t.name||'Tournament')}`).join(', ')}.</div>`;
+    h+=`<div class="rec-list">${r.matches.map(m=>`<div class="rec-row" ${m.src==='dual'?`data-rd="${m.ev.id}"`:`data-rt="${m.ev.id}"`}><span class="rd">${escapeHtml(medDate(m.date))}</span><span>${escapeHtml(m.label)}${m.level==='JV'?'<span class="lvl">'+(m.div&&m.div[0]==='X'?'Extra':'JV')+'</span>':''}<div class="ro">${m.cls} lb${m.round?', '+escapeHtml(m.round):''}${m.opp?', vs '+escapeHtml(m.opp):''}${m.src==='tourn'&&m.oppTeam?' ('+escapeHtml(m.oppTeam)+')':''}</div></span><span class="rr ${m.result}">${escapeHtml(resultTxt(m))}</span></div>`).join('')}</div>${pastLine}</div>`;
     return h;
   }
-  function wireRecord(){ document.querySelectorAll('#pRecord [data-rd]').forEach(el=>el.onclick=()=>{ const id=el.dataset.rd; closeProfile(); resOpen=id; setView('results'); }); }
+  function wireRecord(){
+    document.querySelectorAll('#pRecord [data-rd]').forEach(el=>el.onclick=()=>{ const id=el.dataset.rd; closeProfile(); resMode='duals'; tOpen=null; resOpen=id; setView('results'); });
+    document.querySelectorAll('#pRecord [data-rt]').forEach(el=>el.onclick=()=>{ const id=el.dataset.rt; closeProfile(); resMode='tourn'; resOpen=null; tOpen=id; if(tourns[id]) resSeason=seasonKey(tourns[id].date); setView('results'); });
+  }
   function saveDualSoon(d){
     clearTimeout(resTimers[d.id]);
     resTimers[d.id]=setTimeout(()=>{
@@ -1443,28 +1532,213 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
     duals[d.id]=d;
     try{ const {id, ...data}=d; await fb.setDoc(dualRef(id), data); }
     catch(e){ delete duals[d.id]; dualsErr=true; resOpen=null; setView('results'); return; }
-    resOpen=d.id; setView('results');
+    resMode='duals'; tOpen=null; resSeason=seasonKey(d.date); resOpen=d.id; setView('results');
     setTimeout(()=>{ const el=$('#rdOpp'); if(el) el.focus(); }, 60);
   }
   function renderResultsSafe(){
     const ae=document.activeElement;
-    if(resOpen && ae && $('#resBody').contains(ae) && /INPUT|SELECT|TEXTAREA/.test(ae.tagName)){ updateResScore(); return; }
+    const typing = ae && $('#resBody').contains(ae) && /INPUT|SELECT|TEXTAREA/.test(ae.tagName);
+    if(resOpen && typing){ updateResScore(); return; }
+    if(tOpen && typing){ updateTSum(); return; }
     renderResults();
+  }
+  // ---- Tournaments (v1.9) ----
+  // tournaments/{id} = { name, date, endDate, location, teamPlace, teamOf, teamPoints, created, by,
+  //   entries:[{id, wid, name, cls, div:'V'|'JV'|'X1'.., place, matches:[{id, result, how, score, opp, oppTeam, round, date}]}] }
+  let tourns={}, unsubTourns=null, tournErr=false, tOpen=null, tTimers={}, tExpand={}, resMode='duals', resSeason=null;
+  const tournRef=id=>fb.doc(fdb,'tournaments',id);
+  const DIVS=()=>{ const d=[['V','Varsity'],['JV','JV']]; for(let i=1;i<=MAX_EXTRAS;i++) d.push(['X'+i,'Extra '+i]); return d; };
+  const divLevel=d=>d==='V'?'V':'JV';
+  const divLabel=d=>d==='V'?'Varsity':d==='JV'?'JV':(/^X(\d+)$/.exec(d||'')?'Extra '+d.slice(1):'Varsity');
+  const divRank=d=>d==='V'?0:d==='JV'?1:1+Number(String(d).slice(1)||0);
+  function watchTourns(){
+    if(!TOURNAMENTS_ENABLED) return;
+    unsubTourns=fb.onSnapshot(fb.collection(fdb,'tournaments'), snap=>{
+      const next={};
+      snap.docs.forEach(x=>{ next[x.id] = (tTimers[x.id] && tourns[x.id]) ? tourns[x.id] : {id:x.id, ...x.data()}; });
+      tourns=next; tournErr=false;
+      if(view==='results') renderResultsSafe();
+      if(profileOpenId){ const el=$('#pRecord'); if(el) el.innerHTML=recordHtml(profileOpenId); wireRecord(); }
+    }, err=>{ tournErr=true; if(view==='results' && resMode==='tourn') renderResults(); });
+  }
+  function saveTournSoon(t){
+    clearTimeout(tTimers[t.id]);
+    tTimers[t.id]=setTimeout(()=>{ const {id, ...data}=t;
+      fb.setDoc(tournRef(id), data).then(()=>{ delete tTimers[id]; }).catch(()=>{ delete tTimers[id]; banner('Could not save the tournament. Check that the Firestore rules include “tournaments”.', true); });
+    }, 600);
+  }
+  function entryRec(e){ let w=0,l=0; (e.matches||[]).forEach(m=>{ if(!m.how) return; if(m.result==='W') w++; else if(m.result==='L') l++; }); return {w,l}; }
+  function tournTotals(t){ let w=0,l=0,vw=0,vl=0; const placers=[]; (t.entries||[]).forEach(e=>{ const r=entryRec(e); w+=r.w; l+=r.l; if(e.div==='V'){ vw+=r.w; vl+=r.l; } if(e.place) placers.push(e); }); return {w,l,vw,vl,placers}; }
+  function sortEntries(list){ return list.slice().sort((a,b)=>(a.cls-b.cls) || (divRank(a.div)-divRank(b.div)) || (a.name||'').localeCompare(b.name||'')); }
+  function resTopBar(){
+    if(!TOURNAMENTS_ENABLED) return '';
+    const cur=seasonKey(), ks=new Set([cur]);
+    Object.values(duals).forEach(d=>ks.add(seasonKey(d.date))); Object.values(tourns).forEach(t=>ks.add(seasonKey(t.date)));
+    const opts=[...ks].sort((a,b)=>b-a).map(k=>`<option value="${k}" ${k===resSeason?'selected':''}>${seasonLabel(k)}${k===cur?' (this season)':''}</option>`).join('');
+    return `<div class="res-switch"><span class="seg"><button data-rm="duals" class="${resMode==='duals'?'on':''}">Duals</button><button data-rm="tourn" class="${resMode==='tourn'?'on':''}">Tournaments</button></span><span><label for="resSeason">Season</label> <select id="resSeason">${opts}</select></span></div>`;
+  }
+  function wireTopBar(){
+    document.querySelectorAll('#resBody [data-rm]').forEach(b=>b.onclick=()=>{ resMode=b.dataset.rm; resOpen=null; tOpen=null; renderResults(); });
+    const ss=$('#resSeason'); if(ss) ss.onchange=()=>{ resSeason=Number(ss.value); renderResults(); };
+  }
+  function renderTournList(){
+    const body=$('#resBody');
+    if(tournErr){ body.innerHTML=resTopBar()+`<div class="res-rules"><b>One Firebase step needed.</b> Tournament results are stored in a new “tournaments” area. In the Firebase console, open <b>Firestore Database → Rules</b>, add this block after the others, and click <b>Publish</b>:<pre>    match /tournaments/{tournId} {\n      allow read, write: if isCoach();\n    }</pre></div>`; wireTopBar(); return; }
+    const list=Object.values(tourns).filter(t=>seasonKey(t.date)===resSeason).sort((a,b)=>(b.date||'').localeCompare(a.date||'') || (b.created||0)-(a.created||0));
+    let W=0,L=0,P=0; list.forEach(t=>{ const x=tournTotals(t); W+=x.w; L+=x.l; P+=x.placers.length; });
+    const dates=t=>escapeHtml(prettyDate(t.date))+(t.endDate&&t.endDate!==t.date?' – '+escapeHtml(medDate(t.endDate)):'');
+    let h=resTopBar()+`<div class="toolbar"><div><h2>Tournament results</h2><div class="hint">Start a tournament from the Lineup tab, tap New tournament, or import the results file. Tap a tournament to enter or fix results.</div></div><div class="btn-row"><button class="ghost-btn" id="tNew">+ New tournament</button>${CSV_IMPORT_ENABLED?'<button class="ghost-btn" id="resImp">Import CSV</button>':''}${list.length?'<button class="ghost-btn" id="tCsv">Export CSV</button>':''}</div></div>`;
+    h+=`<div class="res-top"><div class="res-stat"><div class="n">${list.length}</div><div class="l">Tournaments</div></div><div class="res-stat"><div class="n">${(W+L)?W+'–'+L:'—'}</div><div class="l">Logan matches</div></div><div class="res-stat"><div class="n">${P}</div><div class="l">Placers</div></div></div>`;
+    if(!list.length) h+=`<div class="res-empty">No tournaments in ${seasonLabel(resSeason)}. Use <b>Start a tournament</b> on the Lineup tab, <b>+ New tournament</b>, or <b>Import CSV</b>.</div>`;
+    else h+=`<div class="res-list">${list.map(t=>{ const x=tournTotals(t), n=(t.entries||[]).length;
+      const badge = t.teamPlace ? `<div class="res-badge P"><b>${ordinal(t.teamPlace)}</b><span>${t.teamOf?'of '+t.teamOf:'team'}</span></div>` : `<div class="res-badge"><b>${x.w}–${x.l}</b><span>matches</span></div>`;
+      return `<button class="res-card" data-tourn="${t.id}">${badge}<div class="rc-main"><div class="rc-opp">${escapeHtml(t.name||'Tournament (name not set)')}</div><div class="rc-sub">${dates(t)}${t.location?', '+escapeHtml(t.location):''}. ${n} entrant${n===1?'':'s'}, ${x.w}–${x.l}${x.placers.length?', '+x.placers.length+' placer'+(x.placers.length===1?'':'s'):''}${t.teamPoints?', '+escapeHtml(String(t.teamPoints))+' team pts':''}.</div></div><span class="chev" style="font-size:20px;color:var(--ink-soft)">›</span></button>`; }).join('')}</div>`;
+    body.innerHTML=h; wireTopBar();
+    $('#tNew').onclick=()=>newTourn({});
+    const ib=$('#resImp'); if(ib) ib.onclick=()=>{ const f=$('#impFile'); f.value=''; f.click(); };
+    const c=$('#tCsv'); if(c) c.onclick=exportTournCSV;
+    body.querySelectorAll('[data-tourn]').forEach(el=>el.onclick=()=>{ tOpen=el.dataset.tourn; renderResults(); window.scrollTo(0,0); });
+  }
+  async function newTourn({name='', date=todayStr(), endDate='', entries=[]}){
+    if(!canEdit) return;
+    const t={id:rid('T'), name, date, endDate:endDate||date, location:'', teamPlace:'', teamOf:'', teamPoints:'', created:Date.now(), by:user&&user.email, entries};
+    tourns[t.id]=t;
+    try{ const {id, ...data}=t; await fb.setDoc(tournRef(id), data); }
+    catch(e){ delete tourns[t.id]; tournErr=true; resMode='tourn'; tOpen=null; setView('results'); return; }
+    resMode='tourn'; resSeason=seasonKey(t.date); resOpen=null; tOpen=t.id; setView('results'); window.scrollTo(0,0);
+    if(!name) setTimeout(()=>{ const el=$('#tName'); if(el) el.focus(); }, 60);
+  }
+  function tMatchRow(e,m){
+    const ph=m.how==='F'?'Time 1:42':'Score 7-3';
+    let det='';
+    if(m.result==='W'||m.result==='L') det=`<div class="b-how">${WIN_TYPES.map(([k,l])=>`<button class="${m.how===k?'on':''}" data-mh="${k}">${l}</button>`).join('')}</div>`;
+    else det=`<span class="b-hint">Tap W or L.</span>`;
+    det+=`<div class="b-inputs">${(m.result&&['FF','DEF','DQ'].includes(m.how))?'':`<input class="sc" data-mf="score" maxlength="12" placeholder="${ph}" value="${escapeHtml(m.score||'')}">`}<input class="op" data-mf="opp" maxlength="50" placeholder="Opponent" value="${escapeHtml(m.opp||'')}"><input class="ot" data-mf="oppTeam" maxlength="40" placeholder="Their team" value="${escapeHtml(m.oppTeam||'')}"><input class="rd" data-mf="round" maxlength="30" placeholder="Round (optional)" value="${escapeHtml(m.round||'')}"></div>`;
+    return `<div class="t-m" data-tm="${m.id}"><div class="b-res"><button class="W ${m.result==='W'?'on':''}" data-mr="W">W</button><button class="L ${m.result==='L'?'on':''}" data-mr="L">L</button></div><div class="b-detail">${det}</div><button class="b-del" data-mdel title="Remove this match">×</button></div>`;
+  }
+  function tEntryRow(t,e){
+    const r=entryRec(e), open=!!tExpand[e.id], n=(e.matches||[]).length;
+    const who=`<select data-ef="wid"><option value="">— Pick wrestler —</option>${roster.slice().sort((a,b)=>(a.name||'').localeCompare(b.name||'')).map(w=>`<option value="${w.id}" ${w.id===e.wid?'selected':''}>${escapeHtml(w.name)}</option>`).join('')}${e.wid && !roster.some(w=>w.id===e.wid)?`<option value="${e.wid}" selected>${escapeHtml(e.name||'Former wrestler')}</option>`:''}</select>`;
+    const places=['<option value="">No place</option>'].concat([1,2,3,4,5,6,7,8].map(p=>`<option value="${p}" ${String(e.place)===String(p)?'selected':''}>${ordinal(p)}</option>`)).join('');
+    let h=`<div class="t-ent" data-te="${e.id}"><div class="te-main">
+      <div class="tc"><select data-ef="cls">${STD_CLASSES().map(c=>`<option value="${c}" ${Number(e.cls)===c?'selected':''}>${c}</option>`).join('')}</select></div>
+      <div class="td"><select data-ef="div">${DIVS().map(([k,l])=>`<option value="${k}" ${e.div===k?'selected':''}>${l}</option>`).join('')}</select></div>
+      <div class="tw">${who}</div>
+      <div class="te-rec">${r.w}–${r.l}</div>
+      <div class="tp"><select data-ef="place" title="Placement (leave blank for round-robin pools)">${places}</select></div>
+      <button class="linkbtn te-tog" data-etog>${open?'Hide':'Matches'} (${n}) ${open?'▴':'▾'}</button></div>`;
+    if(open) h+=`<div class="te-matches">${(e.matches||[]).map(m=>tMatchRow(e,m)).join('')||'<div class="b-hint" style="padding:6px 0">No matches yet.</div>'}<div class="te-acts"><button class="linkbtn" data-madd>+ Add match</button><button class="linkbtn" data-edel style="color:var(--absent)">Remove from tournament</button></div></div>`;
+    return h+'</div>';
+  }
+  function renderTourn(t){
+    const body=$('#resBody');
+    const ents=sortEntries(t.entries||[]);
+    body.innerHTML=`<button class="ghost-btn res-back" id="tBack">‹ All tournaments</button>
+      <div class="res-head"><div class="rh-fields t4">
+        <div class="field"><label for="tName">Tournament</label><input id="tName" type="text" maxlength="70" placeholder="Tournament name" value="${escapeHtml(t.name||'')}"></div>
+        <div class="field"><label for="tDate">First day</label><input id="tDate" type="date" value="${t.date||''}"></div>
+        <div class="field"><label for="tEnd">Last day</label><input id="tEnd" type="date" value="${t.endDate||t.date||''}"></div>
+        <div class="field"><label for="tLoc">Location</label><input id="tLoc" type="text" maxlength="60" placeholder="City, State" value="${escapeHtml(t.location||'')}"></div>
+      </div>
+      <div class="t-team"><span class="tl">Team finish</span>
+        <div class="field"><label for="tPlace">Place</label><input id="tPlace" type="number" min="1" max="99" inputmode="numeric" value="${escapeHtml(String(t.teamPlace||''))}"></div>
+        <div class="field"><label for="tOf">Of</label><input id="tOf" type="number" min="1" max="200" inputmode="numeric" placeholder="teams" value="${escapeHtml(String(t.teamOf||''))}"></div>
+        <div class="field"><label for="tPts">Points</label><input id="tPts" type="number" step="0.5" min="0" inputmode="decimal" value="${escapeHtml(String(t.teamPoints||''))}"></div>
+      </div><div class="t-sum" id="tSum"></div></div>
+      <div class="res-sec"><h3>Entrants <small>Varsity counts toward varsity records; JV and Extras toward JV</small></h3>${ents.map(e=>tEntryRow(t,e)).join('')||'<div class="b-hint" style="padding:12px 16px">No entrants yet.</div>'}<div style="padding:10px 16px;border-top:1px solid var(--line)"><button class="linkbtn" id="tAddE">+ Add wrestler</button></div></div>
+      <div class="res-foot"><button class="ghost-btn" id="tDel" style="color:var(--absent)">Delete this tournament</button><button class="ghost-btn" id="tDone">Done</button></div>`;
+    updateTSum();
+    const save=()=>saveTournSoon(t);
+    $('#tBack').onclick=$('#tDone').onclick=()=>{ tOpen=null; renderResults(); window.scrollTo(0,0); };
+    $('#tName').oninput=e=>{ t.name=e.target.value; save(); };
+    $('#tLoc').oninput=e=>{ t.location=e.target.value; save(); };
+    $('#tDate').onchange=e=>{ t.date=e.target.value; if(!t.endDate || t.endDate<t.date){ t.endDate=t.date; $('#tEnd').value=t.date; } save(); };
+    $('#tEnd').onchange=e=>{ t.endDate=e.target.value<t.date?t.date:e.target.value; save(); };
+    $('#tPlace').oninput=e=>{ t.teamPlace=e.target.value; save(); updateTSum(); };
+    $('#tOf').oninput=e=>{ t.teamOf=e.target.value; save(); updateTSum(); };
+    $('#tPts').oninput=e=>{ t.teamPoints=e.target.value; save(); updateTSum(); };
+    $('#tAddE').onclick=()=>{ const e={id:rid('e'), wid:'', name:'', cls:STD_CLASSES()[0], div:'V', place:'', matches:[]}; (t.entries=t.entries||[]).push(e); tExpand[e.id]=true; save(); renderTourn(t); };
+    $('#tDel').onclick=async()=>{ if(!confirm('Delete '+(t.name||'this tournament')+'? This removes its matches from every wrestler’s record.')) return;
+      try{ clearTimeout(tTimers[t.id]); delete tTimers[t.id]; await fb.deleteDoc(tournRef(t.id)); delete tourns[t.id]; tOpen=null; renderResults(); } catch(e){ banner('Could not delete the tournament.', true); } };
+    body.querySelectorAll('[data-te]').forEach(row=>{
+      const e=(t.entries||[]).find(x=>x.id===row.dataset.te); if(!e) return;
+      row.querySelectorAll('[data-ef]').forEach(el=>el.onchange=()=>{
+        const f=el.dataset.ef;
+        if(f==='wid'){ e.wid=el.value; const w=roster.find(x=>x.id===el.value); e.name=w?w.name:''; }
+        else if(f==='cls') e.cls=Number(el.value);
+        else e[f]=el.value;
+        save(); renderTourn(t);
+      });
+      row.querySelector('[data-etog]').onclick=()=>{ tExpand[e.id]=!tExpand[e.id]; renderTourn(t); };
+      const add=row.querySelector('[data-madd]'); if(add) add.onclick=()=>{ (e.matches=e.matches||[]).push({id:rid('m'), result:'', how:'', score:'', opp:'', oppTeam:'', round:'', date:''}); save(); renderTourn(t); };
+      const del=row.querySelector('[data-edel]'); if(del) del.onclick=()=>{ if((e.matches||[]).some(m=>m.result) && !confirm('Remove '+(e.name||'this wrestler')+' and their '+e.matches.length+' matches from this tournament?')) return; t.entries=t.entries.filter(x=>x.id!==e.id); save(); renderTourn(t); };
+      row.querySelectorAll('[data-tm]').forEach(mr=>{
+        const m=(e.matches||[]).find(x=>x.id===mr.dataset.tm); if(!m) return;
+        mr.querySelectorAll('[data-mr]').forEach(b=>b.onclick=()=>{ if(m.result===b.dataset.mr){ m.result=''; m.how=''; } else m.result=b.dataset.mr; save(); renderTourn(t); });
+        mr.querySelectorAll('[data-mh]').forEach(b=>b.onclick=()=>{ m.how = m.how===b.dataset.mh ? '' : b.dataset.mh; if(['FF','DEF','DQ'].includes(m.how)) m.score=''; save(); renderTourn(t); });
+        mr.querySelectorAll('[data-mf]').forEach(inp=>inp.oninput=()=>{ m[inp.dataset.mf]=inp.value; save(); });
+        mr.querySelector('[data-mdel]').onclick=()=>{ e.matches=e.matches.filter(x=>x.id!==m.id); save(); renderTourn(t); };
+      });
+    });
+  }
+  function updateTSum(){
+    const el=$('#tSum'), t=tOpen&&tourns[tOpen]; if(!el||!t) return;
+    const x=tournTotals(t), n=(t.entries||[]).length;
+    const team = t.teamPlace ? `Team: <b>${ordinal(t.teamPlace)}</b>${t.teamOf?' of '+escapeHtml(String(t.teamOf)):''}${t.teamPoints?', '+escapeHtml(String(t.teamPoints))+' pts':''}. ` : '';
+    const placers = x.placers.length ? ` Placers: ${sortEntries(x.placers).map(e=>`${escapeHtml(e.name||'?')} ${ordinal(e.place)} (${e.cls}${e.div!=='V'?' '+divLabel(e.div):''})`).join(', ')}.` : '';
+    el.innerHTML=`${team}${n} entrant${n===1?'':'s'}. Logan went <b>${x.w}–${x.l}</b>${(x.vw+x.vl)&&(x.vw+x.vl)!==(x.w+x.l)?` (varsity ${x.vw}–${x.vl})`:''}.${placers}`;
+  }
+  function exportTournCSV(){
+    const rows=[['Date','Tournament','Division','Class','Wrestler','Place','Result','Win Type','Score / Time','Opponent','Opponent Team','Round']];
+    Object.values(tourns).filter(t=>seasonKey(t.date)===resSeason).sort((a,b)=>(a.date||'').localeCompare(b.date||'')).forEach(t=>sortEntries(t.entries||[]).forEach(e=>{
+      const w=roster.find(x=>x.id===e.wid), nm=w?w.name:(e.name||'');
+      if(!(e.matches||[]).length) rows.push([t.date, t.name||'', divLabel(e.div), e.cls, nm, e.place?ordinal(e.place):'', '', '', '', '', '', '']);
+      (e.matches||[]).forEach(m=>rows.push([m.date||t.date, t.name||'', divLabel(e.div), e.cls, nm, e.place?ordinal(e.place):'', m.result, m.how?WT[m.how].label:'', m.score||'', m.opp||'', m.oppTeam||'', m.round||'']));
+    }));
+    downloadCSV(rows, 'matroom_tournaments_'+seasonLabel(resSeason)+'_'+todayStr()+'.csv');
+  }
+  // ---- Start a tournament (Lineup) ----
+  function tsCandidates(){
+    const want={V:$('#tsV').checked, JV:$('#tsJV').checked, X:$('#tsX').checked};
+    const out=[];
+    roster.forEach(w=>{ const r=w.lineupRole||''; const ok = r==='V'?want.V : r==='JV'?want.JV : /^X\d+$/.test(r)?want.X : false; if(!ok) return;
+      const pl=placeFor(w), cls=pl.cls!=null?pl.cls:(pl.over?STD_CLASSES().slice(-1)[0]:targetOf(w)); if(cls==null) return;
+      out.push({id:rid('e'), wid:w.id, name:w.name, cls:Number(cls), div:r, place:'', matches:[]}); });
+    return sortEntries(out);
+  }
+  async function openStartTourn(){
+    if(!canEdit) return;
+    if(!luLoaded && !luLoading) await loadLineupWeights();
+    $('#tsName').value=''; $('#tsDate').value=todayStr(); $('#tsEnd').value=todayStr();
+    tsCountUpd(); $('#tsScrim').classList.add('open'); setTimeout(()=>$('#tsName').focus(),50);
+  }
+  function tsCountUpd(){ const n=tsCandidates().length; $('#tsCount').textContent = n ? `${n} wrestler${n===1?'':'s'} will be entered.` : 'Nobody has those roles yet. Set roles on the Lineup tab, or start empty and add wrestlers.'; }
+  async function startTournFromLineup(){
+    const date=$('#tsDate').value||todayStr();
+    $('#tsScrim').classList.remove('open');
+    await newTourn({name:$('#tsName').value.trim(), date, endDate:$('#tsEnd').value>=date?$('#tsEnd').value:date, entries:tsCandidates()});
   }
   function renderResults(){
     const body=$('#resBody');
     if(dualsErr){ body.innerHTML=`<div class="toolbar"><div><h2>Dual results</h2></div></div><div class="res-rules"><b>One Firebase step needed.</b> Dual results are stored in a new “duals” area. In the Firebase console, open <b>Firestore Database → Rules</b>, add this block after the others, and click <b>Publish</b>:<pre>    match /duals/{dualId} {\n      allow read, write: if isCoach();\n    }</pre></div>`; return; }
+    if(resSeason==null) resSeason=seasonKey();
     if(resOpen && !duals[resOpen]) resOpen=null;
     if(resOpen) return renderDual(duals[resOpen]);
-    const list=sortedDuals();
+    if(TOURNAMENTS_ENABLED){
+      if(tOpen && !tourns[tOpen]) tOpen=null;
+      if(tOpen) return renderTourn(tourns[tOpen]);
+      if(resMode==='tourn') return renderTournList();
+    }
+    const list=sortedDuals().filter(d=>seasonKey(d.date)===resSeason);
     let w=0,l=0,t=0; list.forEach(d=>{ const sc=dualScore(d); if(sc.out==='W') w++; else if(sc.out==='L') l++; else if(sc.out==='T') t++; });
     let vb=0, vw=0; list.forEach(d=>(d.bouts||[]).forEach(b=>{ if(b.level==='V' && b.wid && ['W','L'].includes(b.result) && b.how){ vb++; if(b.result==='W') vw++; } }));
-    let h=`<div class="toolbar"><div><h2>Dual results</h2><div class="hint">Start a dual from the Lineup tab to fill in your varsity, or tap New dual. Tap a dual to enter or fix results.</div></div><div class="btn-row"><button class="ghost-btn" id="resNew">+ New dual</button>${CSV_IMPORT_ENABLED?'<button class="ghost-btn" id="resImp">Import CSV</button>':''}${list.length?'<button class="ghost-btn" id="resCsv">Export CSV</button>':''}</div></div>`;
+    let h=resTopBar()+`<div class="toolbar"><div><h2>Dual results</h2><div class="hint">Start a dual from the Lineup tab to fill in your varsity, or tap New dual. Tap a dual to enter or fix results.</div></div><div class="btn-row"><button class="ghost-btn" id="resNew">+ New dual</button>${CSV_IMPORT_ENABLED?'<button class="ghost-btn" id="resImp">Import CSV</button>':''}${list.length?'<button class="ghost-btn" id="resCsv">Export CSV</button>':''}</div></div>`;
     h+=`<div class="res-top"><div class="res-stat"><div class="n">${w}–${l}${t?'–'+t:''}</div><div class="l">Team record</div></div><div class="res-stat"><div class="n">${list.length}</div><div class="l">Duals</div></div><div class="res-stat"><div class="n">${vb?vw+'–'+(vb-vw):'—'}</div><div class="l">Varsity bouts</div></div></div>`;
-    if(!list.length) h+=`<div class="res-empty">No duals yet. Use <b>Start a dual</b> on the Lineup tab, or <b>+ New dual</b> above.</div>`;
+    if(!list.length) h+=`<div class="res-empty">${resSeason!==seasonKey()?`No duals in ${seasonLabel(resSeason)}.`:'No duals yet. Use <b>Start a dual</b> on the Lineup tab, or <b>+ New dual</b> above.'}</div>`;
     else h+=`<div class="res-list">${list.map(d=>{ const sc=dualScore(d);
       return `<button class="res-card" data-dual="${d.id}"><div class="res-badge ${sc.out}"><b>${sc.out||'—'}</b><span>${sc.entered?sc.us+'–'+sc.them:'no results'}</span></div><div class="rc-main"><div class="rc-opp">vs ${escapeHtml(d.opponent||'Opponent not set')}</div><div class="rc-sub">${escapeHtml(prettyDate(d.date))}, ${SITES[d.site]||'Home'}. ${sc.entered} of ${sc.total} varsity bouts entered.</div></div><span class="chev" style="font-size:20px;color:var(--ink-soft)">›</span></button>`; }).join('')}</div>`;
     body.innerHTML=h;
+    wireTopBar();
     $('#resNew').onclick=newDual;
     const ib=$('#resImp'); if(ib) ib.onclick=()=>{ const f=$('#impFile'); f.value=''; f.click(); };
     const c=$('#resCsv'); if(c) c.onclick=exportResultsCSV;
@@ -1580,7 +1854,7 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
     if(/^(TF|TECH)/.test(t)) return 'TF';
     if(/^(MD|MAJ)/.test(t)) return 'MD';
     if(/^(DQ|DISQ)/.test(t)) return 'DQ';
-    if(/^(FOR|FF|FFT|MFF|MEDFOR)/.test(t)) return 'FF';
+    if(/^(FOR|FF|FFT|MFF|MFOR|MEDFOR)/.test(t)) return 'FF';
     if(/^(INJ|DEF|MED|IDEF)/.test(t)) return 'DEF';
     if(/^(F|FALL|PIN)/.test(t)) return 'F';
     if(/^(DEC|D$|D\d|SV|TB|UTB|OT|\dOT)/.test(t)) return 'D';
@@ -1615,7 +1889,7 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
     const groups={}, skipped=[];
     body.forEach((r,ix)=>{
       const line=ix+2+(hi>0?hi:0), wtTxt=get(r,C.wt), cls=/^(hwt|hvy|heavy)/i.test(wtTxt) ? Math.max(...stdSet) : parseInt(wtTxt,10);
-      let date=parseDateStr(get(r,C.date)), lvl=/jv|exh|junior/i.test(get(r,C.round)+' '+get(r,C.lvl))?'JV':'V';
+      let date=parseDateStr(get(r,C.date)), lvl=/jv|exh|junior|extra/i.test(get(r,C.round)+' '+get(r,C.lvl)+' '+wtTxt)?'JV':'V';
       let ours='', oppW='', oppTeam='', result='', how='', score='', site='';
       if(winnerLoser){
         const wT=get(r,C.winT), lT=get(r,C.losT), wN=get(r,C.win), lN=get(r,C.los);
@@ -1664,12 +1938,11 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
       else if(ml===last && (mf.startsWith(first)||first.startsWith(mf))) sc=90;
       else if(ml===last && mf[0]===first[0]) sc=80;
       else if(lev(m,n)<=2) sc=78;
-      else if(ml===last) sc=60;
       if(ml===last) lastHits.push(w);
       if(sc>bs){ bs=sc; best=w; }
     });
     if(bs>=90) return {wid:best.id, conf:'ok'};
-    if(bs>=60 && !(bs===60 && lastHits.length>1)) return {wid:best.id, conf:'check'};
+    if(bs>=78) return {wid:best.id, conf:'check'};
     return {wid:'', conf:''};
   }
   async function onImportFile(file){
@@ -1678,11 +1951,185 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
     try{
       const buf=new Uint8Array(await file.arrayBuffer());
       const enc = buf[0]===0xFF&&buf[1]===0xFE ? 'utf-16le' : buf[0]===0xFE&&buf[1]===0xFF ? 'utf-16be' : 'utf-8';
-      parsed=readDualFile(new TextDecoder(enc).decode(buf));
+      const text=new TextDecoder(enc).decode(buf);
+      startImport(text, file.name, TOURNAMENTS_ENABLED ? sniffKind(text) : 'dual');
     }
-    catch(e){ banner(e.message||'Could not read that file.', true); return; }
-    imp={groups:parsed.groups, skipped:parsed.skipped, gi:0, fileName:file.name};
-    loadImpGroup(0); renderImport(); $('#impScrim').classList.add('open');
+    catch(e){ banner(e.message||'Could not read that file.', true); }
+  }
+  function startImport(text, fileName, kind){
+    if(kind==='tourn'){
+      const parsed=readTournFile(text);
+      imp={kind:'tourn', text, fileName, tgroups:parsed.groups, gi:0};
+      loadTImpGroup(0); renderTImport();
+    } else {
+      const parsed=readDualFile(text);
+      imp={kind:'dual', text, fileName, groups:parsed.groups, skipped:parsed.skipped, gi:0};
+      loadImpGroup(0); renderImport();
+    }
+    $('#impScrim').classList.add('open');
+  }
+  function switchImportKind(kind){ const {text,fileName}=imp; try{ startImport(text, fileName, kind); } catch(e){ banner(e.message||'Could not read that file as a '+(kind==='tourn'?'tournament':'dual')+'.', true); } }
+  // Shared: header row, columns.
+  function csvTable(text){
+    let rows=parseCSV(text);
+    const hi=rows.slice(0,10).findIndex(r=>r.some(v=>['weight','weightclass','wt','class'].includes(normH(v))));
+    if(hi>0) rows=rows.slice(hi);
+    const hdr=rows[0]||[], col=n=>findCol(hdr,n);
+    const C={ date:col(['date','matchdate','eventdate']), wt:col(['weight','weightclass','wt','class']), round:col(['round','level','division','bracket']),
+      win:col(['winningwrestler','winner','winnername']), winT:col(['winningteam','winnerteam','winningschool','winnerschool']),
+      los:col(['losingwrestler','loser','losername']), losT:col(['losingteam','loserteam','losingschool','loserschool']),
+      res:col(['result','score','matchresult']), how:col(['wintype','type','method','victorytype','decisiontype']), ev:col(['event','eventname','dual','dualname','tournament']),
+      city:col(['city']), state:col(['state']) };
+    return {hdr, body:rows.slice(1), C, offset:(hi>0?hi:0)+2, get:(r,i)=>i>=0?(r[i]||'').trim():''};
+  }
+  const BRACKET_RX=/champ|cons|quarter|semi|place|pool|bracket|robin|prelim/i;
+  // A file is a tournament if it has divisions like "106 (V)", bracket round names, or 3+ opposing teams in one event.
+  function sniffKind(text){
+    const T=csvTable(text), {C,get}=T;
+    if(C.win<0 || C.los<0 || C.wt<0) return 'dual';
+    if(T.body.some(r=>/\((v|jv|varsity|extra|exh)/i.test(get(r,C.wt)))) return 'tourn';
+    if(T.body.some(r=>BRACKET_RX.test(get(r,C.round)))) return 'tourn';
+    const teams={};
+    T.body.forEach(r=>{ const k=get(r,C.ev)||get(r,C.date); const st=teams[k]||(teams[k]=new Set()); [get(r,C.winT),get(r,C.losT)].forEach(x=>{ if(x && !isUs(x)) st.add(normH(x)); }); });
+    return Object.values(teams).some(st=>st.size>=3) ? 'tourn' : 'dual';
+  }
+  function divOf(wtTxt, roundTxt){
+    const m=/\(([^)]*)\)/.exec(wtTxt||''), v=(m?m[1]:'').trim();
+    let x;
+    if(/^v(ar(sity)?)?$/i.test(v)) return 'V';
+    if(/^jv|junior/i.test(v)) return 'JV';
+    if((x=/extra\s*#?\s*(\d+)/i.exec(v))) return 'X'+Math.min(Number(x[1]),MAX_EXTRAS);
+    if(/extra|exh/i.test(v)) return 'X1';
+    if(/\bjv\b|junior|exh/i.test(roundTxt||'')) return 'JV';
+    return 'V';
+  }
+  // Placement only when the file names a placement match (bracket events). Round-robin pools get none.
+  function placeFromRounds(ms){
+    let place='';
+    ms.forEach(m=>{ const r=m.round||''; let x;
+      if((x=/(\d+)\s*(st|nd|rd|th)?\s*(place|pl\b)/i.exec(r))){ const p=Number(x[1]); place = m.result==='W'?p:p+1; }
+      else if(/^(champ(ionship)?\s*)?finals?$|championship/i.test(r.trim())){ place = m.result==='W'?1:2; }
+    });
+    return place;
+  }
+  function readTournFile(text){
+    const T=csvTable(text), {C,get}=T, stdSet=new Set(STD_CLASSES());
+    if(C.win<0 || C.los<0 || C.wt<0) throw new Error('Couldn’t find the columns this needs (Weight, Winning Wrestler, Winning Team, Losing Wrestler, Losing Team, Win Type).');
+    const groups={};
+    T.body.forEach((r,ix)=>{
+      const line=ix+T.offset, wT=get(r,C.winT), lT=get(r,C.losT), wN=get(r,C.win), lN=get(r,C.los);
+      if(!(isUs(wT)&&wN) && !(isUs(lT)&&lN)) return;           // not a Logan match
+      const evName=get(r,C.ev)||'Tournament', key=normH(evName)||'t';
+      const g=groups[key]||(groups[key]={name:evName, dates:new Set(), location:[get(r,C.city),get(r,C.state)].filter(Boolean).join(', '), entries:{}, skipped:[], byes:0});
+      const d=parseDateStr(get(r,C.date)); if(d) g.dates.add(d);
+      const rawHow=get(r,C.how), res=get(r,C.res), wtTxt=get(r,C.wt), round=get(r,C.round);
+      if(/bye/i.test(rawHow) || (!lN && /^0-0$/.test(res) && /bye/i.test(rawHow+res))){ g.byes++; return; }
+      const how=mapWinType(rawHow||res);
+      if(how==='DFF') return;
+      if(!how){ g.skipped.push(`Row ${line}: win type “${rawHow}” not recognized`); return; }
+      const cls=/^(hwt|hvy|heavy)/i.test(wtTxt) ? Math.max(...stdSet) : parseInt(wtTxt,10);
+      if(!stdSet.has(cls)){ g.skipped.push(`Row ${line}: weight “${wtTxt}” isn’t one of your classes`); return; }
+      const div=divOf(wtTxt, round), score=scoreFrom(res, how);
+      const add=(name,result,opp,oppTeam)=>{ const k=div+'|'+cls+'|'+normN(name); const e=g.entries[k]||(g.entries[k]={key:k, ours:name, cls, div, matches:[]});
+        e.matches.push({id:rid('m'), result, how, score, opp, oppTeam, round, date:d}); };
+      if(isUs(wT)&&wN) add(wN,'W',lN,lT);
+      if(isUs(lT)&&lN) add(lN,'L',wN,wT);   // Logan vs Logan counts for both
+    });
+    const list=Object.values(groups).map(g=>{ const ds=[...g.dates].sort();
+      const entries=sortEntries(Object.values(g.entries).map(e=>({...e, place:placeFromRounds(e.matches)})));
+      return {name:g.name, date:ds[0]||todayStr(), endDate:ds[ds.length-1]||ds[0]||todayStr(), location:g.location, entries, skipped:g.skipped, byes:g.byes}; });
+    if(!list.length) throw new Error('No Logan matches were found in that file.');
+    return {groups:list};
+  }
+  function loadTImpGroup(i){
+    const g=imp.tgroups[i]; imp.gi=i;
+    imp.name=g.name; imp.date=g.date; imp.endDate=g.endDate; imp.location=g.location; imp.teamPlace=''; imp.teamOf=''; imp.teamPoints='';
+    imp.entries=g.entries.map(e=>{ const mt=matchName(e.ours); return {...e, pick:mt.wid||'', conf:mt.conf}; });
+    imp.skipped=g.skipped; imp.byes=g.byes;
+    findExistingT();
+  }
+  function findExistingT(){
+    const on=normH(imp.name);
+    const overlap=t=>(t.date||'')<=imp.endDate && ((t.endDate||t.date)||'')>=imp.date;
+    const rank=t=>{ const o=normH(t.name); if(o===on) return 3; if(o&&on&&(o.startsWith(on.slice(0,5))||on.startsWith(o.slice(0,5))||lev(o,on)<=3)) return 2; if(!o) return 1; return 0; };
+    const ex=Object.values(tourns).filter(t=>overlap(t)&&rank(t)>0).sort((a,b)=>rank(b)-rank(a))[0];
+    imp.existingId=ex?ex.id:''; imp.replace=!!ex;
+    if(ex){ if(!imp.teamPlace) imp.teamPlace=ex.teamPlace||''; if(!imp.teamOf) imp.teamOf=ex.teamOf||''; if(!imp.teamPoints) imp.teamPoints=ex.teamPoints||''; }
+  }
+  function tImpPending(){ return imp.entries.filter(e=>!e.pick).length; }
+  function tImpDup(){ const seen={}, dup=new Set(); imp.entries.forEach(e=>{ if(!e.pick||e.pick==='__add') return; const k=e.div+'|'+e.pick; if(seen[k]) dup.add(e.pick); seen[k]=1; }); return [...dup]; }
+  function renderTImport(){
+    const b=$('#impBody'), pend=tImpPending(), dup=tImpDup(), ex=imp.existingId?tourns[imp.existingId]:null;
+    let W=0,L=0; imp.entries.forEach(e=>e.matches.forEach(m=>{ if(m.result==='W') W++; else L++; }));
+    const opts=e=>`<option value="" ${!e.pick?'selected':''}>Choose…</option><option value="__add" ${e.pick==='__add'?'selected':''}>+ Add “${escapeHtml(e.ours)}” to roster</option>`
+      + roster.slice().sort((a,b)=>(a.name||'').localeCompare(b.name||'')).map(w=>`<option value="${w.id}" ${e.pick===w.id?'selected':''}>${escapeHtml(w.name)}${w.wclass?' ('+escapeHtml(String(w.wclass))+')':''}</option>`).join('');
+    const rows=imp.entries.map((e,i)=>{ const w=e.matches.filter(m=>m.result==='W').length, l=e.matches.length-w;
+      return `<div class="imp-row t ${!e.pick||dup.includes(e.pick)?'need':''}"><div class="ic" style="font-size:14px">${e.cls}<div class="io" style="font-family:Inter,sans-serif;font-weight:500">${divLabel(e.div)}</div></div><div class="iw"><select data-tp="${i}">${opts(e)}</select><div class="im ${e.pick&&e.conf==='ok'?'ok':'chk'}">File: ${escapeHtml(e.ours)}${e.pick==='__add'?' (new)':e.pick&&e.conf==='ok'?' ✓':e.pick?' (check this match)':''}</div></div><div class="irr"><span class="ir">${w}–${l}</span>${e.place?`<span class="t-place">${ordinal(e.place)}</span>`:''}</div><div class="io">${e.matches.length} match${e.matches.length===1?'':'es'}</div></div>`; }).join('');
+    const sk=[]; if(imp.byes) sk.push(`${imp.byes} bye${imp.byes===1?'':'s'} (not counted)`); imp.skipped.forEach(x=>sk.push(x));
+    const season=seasonKey(imp.date);
+    b.innerHTML=`<h3>Import tournament from CSV</h3><p class="msub">${escapeHtml(imp.fileName)}. Only Logan’s matches are imported. Check the matches, then import.</p>
+      <div class="imp-switch">Not a tournament? <button class="linkbtn" id="impAsDual">Import as a dual instead</button></div>
+      ${imp.tgroups.length>1?`<div class="field"><label for="impGroup">This file has ${imp.tgroups.length} events</label><select id="impGroup">${imp.tgroups.map((g,i)=>`<option value="${i}" ${i===imp.gi?'selected':''}>${escapeHtml(g.name)} (${g.entries.length} entrants)</option>`).join('')}</select></div>`:''}
+      <div class="imp-head" style="grid-template-columns:2fr 1fr 1fr">
+        <div class="field"><label for="tiName">Tournament</label><input id="tiName" type="text" maxlength="70" value="${escapeHtml(imp.name)}"></div>
+        <div class="field"><label for="tiDate">First day</label><input id="tiDate" type="date" value="${imp.date}"></div>
+        <div class="field"><label for="tiEnd">Last day</label><input id="tiEnd" type="date" value="${imp.endDate}"></div>
+      </div>
+      <div class="t-team" style="margin-bottom:12px"><span class="tl">Team finish (optional)</span>
+        <div class="field"><label for="tiPlace">Place</label><input id="tiPlace" type="number" min="1" inputmode="numeric" value="${escapeHtml(String(imp.teamPlace||''))}"></div>
+        <div class="field"><label for="tiOf">Of</label><input id="tiOf" type="number" min="1" inputmode="numeric" value="${escapeHtml(String(imp.teamOf||''))}"></div>
+        <div class="field"><label for="tiPts">Points</label><input id="tiPts" type="number" step="0.5" min="0" inputmode="decimal" value="${escapeHtml(String(imp.teamPoints||''))}"></div>
+      </div>
+      <div class="imp-score">${imp.entries.length} Logan entrants, <b class="${W>=L?'W':'L'}">${W}–${L}</b> in matches. Season: <b style="font-size:15px">${seasonLabel(season)}</b>${season!==seasonKey()?' (a past season, so it won’t change this year’s records)':''}.</div>
+      ${ex?`<div class="imp-note"><label><input type="checkbox" id="impReplace" ${imp.replace?'checked':''}> <span>There’s already a tournament ${ex.name?'“'+escapeHtml(ex.name)+'”':'(no name yet)'} on these dates with ${(ex.entries||[]).length} entrants. Import into it: each wrestler’s matches from the file replace theirs, and anyone not in the file is kept (recommended). Uncheck to create a separate tournament.</span></label></div>`:''}
+      <div class="imp-table"><div class="imp-row t head"><div>Division</div><div>Logan wrestler</div><div>Record</div><div>Matches</div></div>${rows}</div>
+      ${sk.length?`<div class="imp-skip"><b>Skipped:</b> ${sk.map(escapeHtml).join('; ')}.</div>`:''}
+      <div class="imp-foot">${pend?`<button class="ghost-btn left" id="impAddAll">Add all ${pend} unmatched to roster</button>`:''}<span class="imp-msg">${pend?`Choose a match for ${pend} wrestler${pend===1?'':'s'}`:dup.length?'The same wrestler is picked twice in one division':''}</span><button class="btn-cancel" id="impCancel">Cancel</button><button class="btn-save" id="impGo" ${pend||dup.length?'disabled':''}>Import ${imp.entries.length} entrants</button></div>`;
+    const gsel=$('#impGroup'); if(gsel) gsel.onchange=()=>{ loadTImpGroup(Number(gsel.value)); renderTImport(); };
+    $('#impAsDual').onclick=()=>switchImportKind('dual');
+    $('#tiName').oninput=e=>{ imp.name=e.target.value; }; $('#tiName').onchange=()=>{ findExistingT(); renderTImport(); };
+    $('#tiDate').onchange=e=>{ imp.date=e.target.value; if(imp.endDate<imp.date) imp.endDate=imp.date; findExistingT(); renderTImport(); };
+    $('#tiEnd').onchange=e=>{ imp.endDate=e.target.value<imp.date?imp.date:e.target.value; findExistingT(); renderTImport(); };
+    $('#tiPlace').oninput=e=>{ imp.teamPlace=e.target.value; }; $('#tiOf').oninput=e=>{ imp.teamOf=e.target.value; }; $('#tiPts').oninput=e=>{ imp.teamPoints=e.target.value; };
+    const rp=$('#impReplace'); if(rp) rp.onchange=()=>{ imp.replace=rp.checked; };
+    b.querySelectorAll('[data-tp]').forEach(el=>el.onchange=()=>{ const e=imp.entries[+el.dataset.tp]; e.pick=el.value; e.conf=el.value&&el.value!=='__add'?'ok':''; renderTImport(); });
+    const aa=$('#impAddAll'); if(aa) aa.onclick=()=>{ imp.entries.forEach(e=>{ if(!e.pick) e.pick='__add'; }); renderTImport(); };
+    $('#impCancel').onclick=closeImport;
+    $('#impGo').onclick=doTImport;
+  }
+  async function doTImport(){
+    if(!imp || tImpPending() || tImpDup().length) return;
+    const btn=$('#impGo'); btn.disabled=true; btn.textContent='Importing…';
+    try{
+      const added={};
+      for(const e of imp.entries){
+        if(e.pick!=='__add') continue;
+        const k=normN(e.ours);
+        if(!added[k]){ const ref=fb.doc(rosterCol()); await fb.setDoc(ref,{name:e.ours, wclass:String(e.cls), created:Date.now()}); added[k]=ref.id; }
+        e.pick=added[k];
+      }
+      const fileEntries=imp.entries.map(e=>{ const w=roster.find(r=>r.id===e.pick); return {id:rid('e'), wid:e.pick, name:w?w.name:e.ours, cls:e.cls, div:e.div, place:e.place||'', matches:e.matches}; });
+      const ex=(imp.replace && imp.existingId && tourns[imp.existingId]) ? tourns[imp.existingId] : null;
+      let entries;
+      if(ex){
+        entries=(ex.entries||[]).map(x=>({...x}));
+        fileEntries.forEach(fe=>{
+          const hit=entries.find(x=>x.wid===fe.wid && x.div===fe.div) || entries.find(x=>x.wid===fe.wid && !(x.matches||[]).length);
+          if(hit){ hit.matches=fe.matches; hit.cls=fe.cls; hit.div=fe.div; if(fe.place) hit.place=fe.place; if(!hit.name) hit.name=fe.name; }
+          else entries.push(fe);
+        });
+      } else entries=fileEntries;
+      const base = ex || {id:rid('T'), created:Date.now(), by:user&&user.email};
+      const t={...base, name:imp.name.trim(), date:imp.date, endDate:imp.endDate||imp.date, location:imp.location||base.location||'', teamPlace:imp.teamPlace, teamOf:imp.teamOf, teamPoints:imp.teamPoints, entries, importedFrom:imp.fileName, importedAt:Date.now()};
+      clearTimeout(tTimers[t.id]); delete tTimers[t.id];
+      const {id, ...data}=t; await fb.setDoc(tournRef(id), data);
+      tourns[id]=t; const n=fileEntries.length; closeImport();
+      resMode='tourn'; resSeason=seasonKey(t.date); resOpen=null; tOpen=id; setView('results'); window.scrollTo(0,0);
+      banner(`Imported ${n} Logan entrants from ${t.name||'the tournament'}. Review below.`);
+    } catch(e){
+      btn.disabled=false; btn.textContent=`Import ${imp?imp.entries.length:''} entrants`;
+      banner(e&&e.code==='permission-denied'?'Could not save: check that the Firestore rules include “tournaments”.':'Import failed. Check your connection and try again.', true);
+    }
   }
   function loadImpGroup(i){
     const g=imp.groups[i]; imp.gi=i;
@@ -1727,6 +2174,7 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
     }).join('');
     const unmatched=imp.rows.filter(x=>x.ours && !x.pick).length;
     b.innerHTML=`<h3>Import dual from CSV</h3><p class="msub">${escapeHtml(imp.fileName)}. Check the matches, then import. It fills a normal scoresheet you can still edit.</p>
+      ${TOURNAMENTS_ENABLED?'<div class="imp-switch">Is this a tournament? <button class="linkbtn" id="impAsTourn">Import as a tournament instead</button></div>':''}
       ${imp.groups.length>1?`<div class="field"><label for="impGroup">This file has ${imp.groups.length} duals</label><select id="impGroup">${imp.groups.map((g,i)=>`<option value="${i}" ${i===imp.gi?'selected':''}>${escapeHtml(shortDate(g.date))} vs ${escapeHtml(g.opponent||'?')} (${g.rows.length} bouts)</option>`).join('')}</select></div>`:''}
       <div class="imp-head">
         <div class="field"><label for="impOpp">Opponent</label><input id="impOpp" type="text" maxlength="60" value="${escapeHtml(imp.opponent)}"></div>
@@ -1749,6 +2197,7 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
     const aa=$('#impAddAll'); if(aa) aa.onclick=()=>{ imp.rows.forEach(x=>{ if(x.ours && !x.pick) x.pick='__add'; }); renderImport(); };
     $('#impCancel').onclick=closeImport;
     $('#impGo').onclick=doImport;
+    const at=$('#impAsTourn'); if(at) at.onclick=()=>switchImportKind('tourn');
   }
   function closeImport(){ $('#impScrim').classList.remove('open'); imp=null; }
   async function doImport(){
@@ -1773,7 +2222,7 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
       clearTimeout(resTimers[d.id]); delete resTimers[d.id];
       const {id, ...data}=d; await fb.setDoc(dualRef(id), data);
       duals[id]=d; const n=imp.rows.length; closeImport();
-      resOpen=id; setView('results'); window.scrollTo(0,0);
+      resMode='duals'; tOpen=null; resSeason=seasonKey(d.date); resOpen=id; setView('results'); window.scrollTo(0,0);
       banner(`Imported ${n} bouts vs ${d.opponent||'opponent'}. Review the scoresheet below.`);
     } catch(e){
       btn.disabled=false; btn.textContent=`Import ${imp?imp.rows.length:''} bouts`;
@@ -1847,6 +2296,11 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
       <li>Add JV or exhibition bouts at the bottom. They count toward the wrestler’s JV record, not the team score.</li></ol>
       <p><b>Import CSV:</b> on the Results tab, tap <b>Import CSV</b> and pick a dual export (the file with Winning Wrestler / Losing Wrestler columns). Check each Logan wrestler’s match (or add new ones to the roster), then tap <b>Import</b>. If you already started that dual from the Lineup, it fills that one instead of making a duplicate.</p>
       <p>Everything saves as you go. Each wrestler’s profile shows their varsity and JV records (forfeit wins included) and every match. Fixing a result on the scoresheet fixes their record too.</p>`],
+    ['tourneys','Tournament results', `<ul><li>On the Results tab, switch to <b>Tournaments</b>. Pick a <b>Season</b> to look back at earlier years.</li>
+      <li><b>Import CSV</b> with a tournament results file: the app keeps only Logan’s matches, groups them by wrestler and division (Varsity, JV, Extra), and skips byes. Check the name matches, add the team finish if you have it, and import.</li>
+      <li><b>Start a tournament</b> on the Lineup tab fills the entry list from lineup roles (Varsity, JV, Extras) so you can enter matches live: tap <b>Matches</b> on a wrestler, then <b>+ Add match</b>. Importing the results file later fills these same entrants.</li>
+      <li>Placement is filled in when the file has placement matches (like “3rd Place Match”). Round-robin pools show records only. You can always set a place by hand.</li>
+      <li>Varsity matches count toward a wrestler’s varsity record; JV and Extras toward JV. Profiles show one season record with a duals/tournaments breakdown.</li></ul>`],
     ['profiles','Profiles & hydration tests', `<ul><li>In a profile, tap <b>Edit profile</b> to change name, class, grade, and contact info.</li>
       <li>Record a hydration test (specific gravity, weight, body fat %) to calculate minimum weight and lowest eligible class. If your state gives an official minimum, enter it to override the calculation.</li></ul>`],
     ['schedule','Schedule & attendance rate', `<ul><li><b>Schedule</b> sets practice days and the season start. Cancel or add a single date from the Daily tab.</li>
@@ -1895,6 +2349,7 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
         attendance:attendanceOut,
         privateNotes:Object.fromEntries(notesSnap.docs.map(x=>[x.id, x.data()])),
         duals: DUALS_ENABLED ? await fb.getDocs(fb.collection(fdb,'duals')).then(sn=>sn.docs.map(x=>({id:x.id, ...x.data()}))).catch(()=>[]) : [],
+        tournaments: TOURNAMENTS_ENABLED ? await fb.getDocs(fb.collection(fdb,'tournaments')).then(sn=>sn.docs.map(x=>({id:x.id, ...x.data()}))).catch(()=>[]) : [],
         settings:settingsOut
       };
       const blob=new Blob([JSON.stringify(out,null,1)],{type:'application/json'});
@@ -2034,7 +2489,8 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
     if(!started) return;
     started=false;
     [unsubRoster, unsubAtt, unsubSettings, unsubNotes, unsubDuals].forEach(u=>{ if(u) u(); });
-    unsubRoster=unsubAtt=unsubSettings=unsubNotes=unsubDuals=null; duals={}; resOpen=null; Object.values(resTimers).forEach(clearTimeout); resTimers={};
+    unsubRoster=unsubAtt=unsubSettings=unsubNotes=unsubDuals=null; duals={}; resOpen=null;
+    if(unsubTourns) unsubTourns(); unsubTourns=null; tourns={}; tOpen=null; Object.values(tTimers).forEach(clearTimeout); tTimers={}; tExpand={}; Object.values(resTimers).forEach(clearTimeout); resTimers={};
     if(unsubWeek){ unsubWeek.forEach(u=>u()); unsubWeek=null; }
     roster=[]; attendance={}; weekData={}; prevWeights={}; notes={}; hydro={}; luHist={}; luDays={}; luLoaded=false; luLoading=false; luToken++;
     if(profileOpenId) closeProfile();
@@ -2067,7 +2523,7 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
   // ---- Data subscriptions ----
   function start(){
     $('#syncText').textContent='Connected';
-    watchDuals();
+    watchDuals(); watchTourns();
     unsubRoster = fb.onSnapshot(rosterCol(), snap=>{
       roster = snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.name||'').localeCompare(b.name||''));
       if(view==='day') renderDaily(); else if(view==='week') renderWeek(); else if(view==='results') renderResultsSafe(); else renderLineup();
@@ -2858,13 +3314,20 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
   $('#prevDay').onclick=()=>shiftDate(-1); $('#nextDay').onclick=()=>shiftDate(1);
   $('#todayBtn').onclick=()=>changeDate(todayStr()); $('#dateInput').onchange=e=>changeDate(e.target.value);
   $('#tabDay').onclick=()=>setView('day'); $('#tabWeek').onclick=()=>setView('week'); $('#tabLineup').onclick=()=>setView('lineup');
-  $('#tabRes').onclick=()=>{ resOpen=null; setView('results'); };
+  $('#tabRes').onclick=()=>{ resOpen=null; tOpen=null; setView('results'); };
   $('#impFile').onchange=e=>onImportFile(e.target.files&&e.target.files[0]);
   $('#impScrim').onclick=e=>{ if(e.target.id==='impScrim') closeImport(); };
   document.addEventListener('keydown',e=>{ if(e.key==='Escape' && $('#impScrim').classList.contains('open')) closeImport(); });
   $('#tabRes').classList.toggle('hidden', !DUALS_ENABLED);
   $('#luStartDual').classList.toggle('hidden', !DUALS_ENABLED);
   $('#luStartDual').onclick=newDual;
+  $('#luStartTourn').classList.toggle('hidden', !TOURNAMENTS_ENABLED);
+  $('#luStartTourn').onclick=openStartTourn;
+  ['#tsV','#tsJV','#tsX'].forEach(id=>$(id).onchange=tsCountUpd);
+  $('#tsCancel').onclick=()=>$('#tsScrim').classList.remove('open');
+  $('#tsGo').onclick=startTournFromLineup;
+  $('#tsScrim').onclick=e=>{ if(e.target.id==='tsScrim') $('#tsScrim').classList.remove('open'); };
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape' && $('#tsScrim').classList.contains('open')) $('#tsScrim').classList.remove('open'); });
   $('#luRefresh').onclick=()=>loadLineupWeights();
   $('#luExport').onclick=exportLineupCSV;
   $('#luMode').onchange=()=>{ schedule.lineupMode=$('#luMode').value; renderLineup(); saveSettings({lineupMode:schedule.lineupMode}); };
