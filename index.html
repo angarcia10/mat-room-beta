@@ -769,7 +769,7 @@
   <div class="modal help-modal" id="helpBody"></div>
 </div>
 
-<input type="file" id="impFile" accept=".csv,text/csv,text/plain" class="hidden">
+<input type="file" id="impFile" accept=".csv,.txt,text/csv,text/plain,text/comma-separated-values,application/csv,application/vnd.ms-excel" class="hidden">
 <div class="scrim" id="impScrim"><div class="modal imp-modal" id="impBody"></div></div>
 
 <div class="scrim" id="luScrim">
@@ -1573,6 +1573,10 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
     const t=String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
     if(!t) return '';
     if(/^(DFF|DOUBLEFORFEIT|DBLFF|DDQ)/.test(t)) return 'DFF';
+    if(/^WB(F|FALL)/.test(t)) return 'F';
+    if(/^WB(TF|T)/.test(t)) return 'TF';
+    if(/^WBMD/.test(t)) return 'MD';
+    if(/^WB(D|DEC)/.test(t)) return 'D';
     if(/^(TF|TECH)/.test(t)) return 'TF';
     if(/^(MD|MAJ)/.test(t)) return 'MD';
     if(/^(DQ|DISQ)/.test(t)) return 'DQ';
@@ -1591,7 +1595,11 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
   function findCol(hdr, names){ const n=hdr.map(normH); for(const x of names){ const i=n.indexOf(x); if(i>=0) return i; } return -1; }
   // Turn the file into bouts grouped by dual (date + opponent).
   function readDualFile(text){
-    const rows=parseCSV(text); if(rows.length<2) throw new Error('That file has no rows to import.');
+    let rows=parseCSV(text);
+    // Some exports put a title line above the column headers: start at the first row with a Weight column.
+    const hi=rows.slice(0,10).findIndex(r=>r.some(v=>['weight','weightclass','wt','class'].includes(normH(v))));
+    if(hi>0) rows=rows.slice(hi);
+    if(rows.length<2) throw new Error('That file has no rows to import.');
     const hdr=rows[0], body=rows.slice(1), stdSet=new Set(STD_CLASSES());
     const col=n=>findCol(hdr,n);
     const C={ date:col(['date','matchdate','eventdate']), wt:col(['weight','weightclass','wt','class']), round:col(['round','level','division','bracket']),
@@ -1606,7 +1614,7 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
     const get=(r,i)=>i>=0?(r[i]||'').trim():'';
     const groups={}, skipped=[];
     body.forEach((r,ix)=>{
-      const line=ix+2, cls=parseInt(get(r,C.wt),10);
+      const line=ix+2+(hi>0?hi:0), wtTxt=get(r,C.wt), cls=/^(hwt|hvy|heavy)/i.test(wtTxt) ? Math.max(...stdSet) : parseInt(wtTxt,10);
       let date=parseDateStr(get(r,C.date)), lvl=/jv|exh|junior/i.test(get(r,C.round)+' '+get(r,C.lvl))?'JV':'V';
       let ours='', oppW='', oppTeam='', result='', how='', score='', site='';
       if(winnerLoser){
@@ -1667,7 +1675,11 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
   async function onImportFile(file){
     if(!file) return;
     let parsed;
-    try{ parsed=readDualFile(await file.text()); }
+    try{
+      const buf=new Uint8Array(await file.arrayBuffer());
+      const enc = buf[0]===0xFF&&buf[1]===0xFE ? 'utf-16le' : buf[0]===0xFE&&buf[1]===0xFF ? 'utf-16be' : 'utf-8';
+      parsed=readDualFile(new TextDecoder(enc).decode(buf));
+    }
     catch(e){ banner(e.message||'Could not read that file.', true); return; }
     imp={groups:parsed.groups, skipped:parsed.skipped, gi:0, fileName:file.name};
     loadImpGroup(0); renderImport(); $('#impScrim').classList.add('open');
@@ -1680,8 +1692,16 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
   }
   function findExisting(){
     const on=normH(imp.opponent);
-    const ex=Object.values(duals).filter(d=>d.date===imp.date && (normH(d.opponent)===on || !normH(d.opponent)))
-      .sort((a,b)=>(normH(b.opponent)===on)-(normH(a.opponent)===on))[0];
+    const sameDay=Object.values(duals).filter(d=>d.date===imp.date);
+    const others=imp.groups.filter((g,i)=>i!==imp.gi && g.date===imp.date).map(g=>normH(g.opponent));
+    const rank=d=>{ const o=normH(d.opponent);
+      if(o===on) return 3;
+      if(o && on && (o.startsWith(on.slice(0,4)) || on.startsWith(o.slice(0,4)) || lev(o,on)<=3) && !others.includes(o)) return 2; // typo / short name
+      if(!o) return 1;                                   // started from the Lineup, opponent not typed yet
+      return 0; };
+    let ex=sameDay.filter(d=>rank(d)>0).sort((a,b)=>rank(b)-rank(a))[0];
+    // Only one dual that day and the file has only one opponent that day: that's the one.
+    if(!ex && sameDay.length===1 && !others.length) ex=sameDay[0];
     imp.existingId=ex?ex.id:''; imp.replace=!!ex;
   }
   function impScore(){
@@ -1690,8 +1710,9 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
     return {us, them, out: us>them?'W':us<them?'L':'T'};
   }
   function impPending(){ return imp.rows.filter(x=>x.ours && !x.pick).length; }
+  function impDupV(){ const seen={}, dup=new Set(); imp.rows.forEach(x=>{ if(x.level!=='V') return; if(seen[x.cls]) dup.add(x.cls); seen[x.cls]=1; }); return [...dup]; }
   function renderImport(){
-    const b=$('#impBody'), sc=impScore(), pend=impPending(), ex=imp.existingId?duals[imp.existingId]:null;
+    const b=$('#impBody'), sc=impScore(), pend=impPending(), dupV=impDupV(), ex=imp.existingId?duals[imp.existingId]:null;
     const opts=x=>{
       const ordered=roster.slice().sort((a,b)=>(a.name||'').localeCompare(b.name||''));
       return `<option value="" ${!x.pick?'selected':''}>Choose…</option><option value="__add" ${x.pick==='__add'?'selected':''}>+ Add “${escapeHtml(x.ours)}” to roster</option>`
@@ -1702,7 +1723,7 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
       let who;
       if(!x.ours) who=`<span class="io">${x.result==='L'?'No Logan wrestler (forfeit)':'—'}</span>`;
       else who=`<select data-ip="${i}">${opts(x)}</select><div class="im ${x.pick&&x.conf==='ok'?'ok':'chk'}">File: ${escapeHtml(x.ours)}${x.pick==='__add'?' (new)':x.pick&&x.conf==='ok'?' ✓':x.pick?' (check this match)':''}</div>`;
-      return `<div class="imp-row ${x.ours&&!x.pick?'need':''}"><div class="ic">${x.cls}</div><div class="il"><select data-il="${i}"><option value="V" ${x.level==='V'?'selected':''}>Varsity</option><option value="JV" ${x.level==='JV'?'selected':''}>JV</option></select></div><div class="iw">${who}</div><div class="irr"><span class="ir ${x.result}">${res}</span></div><div class="io">${x.oppW?'vs '+escapeHtml(x.oppW):''}</div></div>`;
+      return `<div class="imp-row ${(x.ours&&!x.pick)||(x.level==='V'&&dupV.includes(x.cls))?'need':''}"><div class="ic">${x.cls}</div><div class="il"><select data-il="${i}"><option value="V" ${x.level==='V'?'selected':''}>Varsity</option><option value="JV" ${x.level==='JV'?'selected':''}>JV</option></select></div><div class="iw">${who}</div><div class="irr"><span class="ir ${x.result}">${res}</span></div><div class="io">${x.oppW?'vs '+escapeHtml(x.oppW):''}</div></div>`;
     }).join('');
     const unmatched=imp.rows.filter(x=>x.ours && !x.pick).length;
     b.innerHTML=`<h3>Import dual from CSV</h3><p class="msub">${escapeHtml(imp.fileName)}. Check the matches, then import. It fills a normal scoresheet you can still edit.</p>
@@ -1716,7 +1737,7 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
       ${ex?`<div class="imp-note"><label><input type="checkbox" id="impReplace" ${imp.replace?'checked':''}> <span>There’s already a dual ${ex.opponent?'vs '+escapeHtml(ex.opponent):'(no opponent yet)'} on ${escapeHtml(shortDate(ex.date))} with ${(ex.bouts||[]).filter(b=>b.result).length} results. Import into it, replacing its bouts (recommended, avoids a duplicate). Uncheck to create a separate dual.</span></label></div>`:''}
       <div class="imp-table"><div class="imp-row head"><div>Class</div><div>Level</div><div>Logan wrestler</div><div>Result</div><div>Opponent</div></div>${rowsHtml}</div>
       ${imp.skipped.length?`<div class="imp-skip"><b>Skipped:</b> ${imp.skipped.map(escapeHtml).join('; ')}.</div>`:''}
-      <div class="imp-foot">${unmatched?`<button class="ghost-btn left" id="impAddAll">Add all ${unmatched} unmatched to roster</button>`:''}<span class="imp-msg">${pend?`Choose a match for ${pend} wrestler${pend===1?'':'s'}`:''}</span><button class="btn-cancel" id="impCancel">Cancel</button><button class="btn-save" id="impGo" ${pend?'disabled':''}>Import ${imp.rows.length} bouts</button></div>`;
+      <div class="imp-foot">${unmatched?`<button class="ghost-btn left" id="impAddAll">Add all ${unmatched} unmatched to roster</button>`:''}<span class="imp-msg">${pend?`Choose a match for ${pend} wrestler${pend===1?'':'s'}`:dupV.length?`Only one varsity bout per weight: change ${dupV.join(', ')} to JV`:''}</span><button class="btn-cancel" id="impCancel">Cancel</button><button class="btn-save" id="impGo" ${pend||dupV.length?'disabled':''}>Import ${imp.rows.length} bouts</button></div>`;
     const gsel=$('#impGroup'); if(gsel) gsel.onchange=()=>{ loadImpGroup(Number(gsel.value)); renderImport(); };
     $('#impOpp').oninput=e=>{ imp.opponent=e.target.value; findExisting(); const sEl=b.querySelector('.imp-score b'); if(sEl) sEl.textContent=`Logan ${impScore().us} – ${imp.opponent||'Opponent'} ${impScore().them}`; };
     $('#impOpp').onchange=()=>renderImport();
@@ -1731,7 +1752,7 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
   }
   function closeImport(){ $('#impScrim').classList.remove('open'); imp=null; }
   async function doImport(){
-    if(!imp || impPending()) return;
+    if(!imp || impPending() || impDupV().length) return;
     const btn=$('#impGo'); btn.disabled=true; btn.textContent='Importing…';
     try{
       // New wrestlers first (one per distinct name), with the class they wrestled at.
@@ -1746,6 +1767,8 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
       // Keep a full varsity sheet: classes missing from the file stay as empty rows.
       STD_CLASSES().forEach(n=>{ if(!bouts.some(b=>b.level==='V' && b.cls===n)) bouts.push({id:rid('b'), level:'V', cls:n, wid:'', name:'', result:'', how:'', score:'', opp:''}); });
       const base = (imp.replace && imp.existingId && duals[imp.existingId]) ? duals[imp.existingId] : {id:rid('D'), created:Date.now(), by:user&&user.email};
+      // Keep JV bouts already entered by hand unless the file has the same wrestler at that weight.
+      (base.bouts||[]).filter(x=>x.level==='JV' && x.result).forEach(x=>{ if(!bouts.some(y=>y.level==='JV' && y.cls===x.cls && y.wid && y.wid===x.wid)) bouts.push(x); });
       const d={...base, opponent:imp.opponent.trim(), date:imp.date, site:imp.site, bouts, importedFrom:imp.fileName, importedAt:Date.now()};
       clearTimeout(resTimers[d.id]); delete resTimers[d.id];
       const {id, ...data}=d; await fb.setDoc(dualRef(id), data);
@@ -1753,7 +1776,7 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
       resOpen=id; setView('results'); window.scrollTo(0,0);
       banner(`Imported ${n} bouts vs ${d.opponent||'opponent'}. Review the scoresheet below.`);
     } catch(e){
-      btn.disabled=false; btn.textContent='Import';
+      btn.disabled=false; btn.textContent=`Import ${imp?imp.rows.length:''} bouts`;
       banner(e&&e.code==='permission-denied'?'Could not save: check that the Firestore rules include “duals”.':'Import failed. Check your connection and try again.', true);
     }
   }
@@ -2838,6 +2861,7 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
   $('#tabRes').onclick=()=>{ resOpen=null; setView('results'); };
   $('#impFile').onchange=e=>onImportFile(e.target.files&&e.target.files[0]);
   $('#impScrim').onclick=e=>{ if(e.target.id==='impScrim') closeImport(); };
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape' && $('#impScrim').classList.contains('open')) closeImport(); });
   $('#tabRes').classList.toggle('hidden', !DUALS_ENABLED);
   $('#luStartDual').classList.toggle('hidden', !DUALS_ENABLED);
   $('#luStartDual').onclick=newDual;
