@@ -625,6 +625,33 @@
   .whistory td.wr { color:var(--ink-soft); font-size:12.5px; }
   .whistory td.wt { font-family:'Oswald',sans-serif; font-size:12px; width:70px; }
 
+  /* ---- v1.10 attendance ranges ---- */
+  .at-bar { display:flex; align-items:center; gap:10px 14px; flex-wrap:wrap; margin-bottom:12px; }
+  .at-seg { display:inline-flex; border:1px solid var(--line); border-radius:9px; overflow:hidden; background:var(--card); }
+  .at-seg button { background:transparent; border:none; padding:8px 14px; font-family:'Oswald',sans-serif; font-size:13.5px; letter-spacing:.4px; text-transform:uppercase; cursor:pointer; color:var(--ink-soft); }
+  .at-seg button.on { background:var(--mat); color:#f5f2ec; }
+  :root[data-theme="dark"] .at-seg button.on { background:var(--singlet); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .at-seg button.on { background:var(--singlet); } }
+  .at-tools { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-left:auto; }
+  .at-tools label { font-size:11px; text-transform:uppercase; letter-spacing:.6px; color:var(--ink-soft); font-weight:600; }
+  .at-tools select { padding:7px 9px; }
+  .week-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; border-radius:12px; }
+  .week-table.wide th:first-child, .week-table.wide td.name { position:sticky; left:0; z-index:1; background:var(--card); box-shadow:1px 0 0 var(--line); min-width:140px; }
+  .week-table.wide th:first-child { background:color-mix(in srgb,var(--mat) 5%,var(--card)); }
+  .week-table.wide th, .week-table.wide td { padding:8px 9px; }
+  .at-load { padding:40px 20px; text-align:center; color:var(--ink-soft); background:var(--card); border:1px solid var(--line); border-radius:12px; }
+  .sum-table td.bar { min-width:190px; text-align:left; }
+  .sum-bar { display:flex; align-items:center; gap:10px; }
+  .sum-track { position:relative; flex:1; height:16px; background:var(--line); border-radius:5px; }
+  .sum-fill { height:100%; border-radius:5px; }
+  .sum-avg { position:absolute; top:-3px; bottom:-3px; width:2px; background:var(--ink); opacity:.5; }
+  .sum-pct { font-family:'Oswald',sans-serif; font-size:16px; font-weight:600; min-width:46px; text-align:right; }
+  .sum-table td.num { font-family:'Oswald',sans-serif; font-size:15px; }
+  .sum-table td.num small { display:block; font-family:'Inter',sans-serif; font-size:10.5px; color:var(--ink-soft); }
+  .sum-legend { display:flex; flex-wrap:wrap; gap:8px 16px; font-size:12px; color:var(--ink-soft); margin-top:10px; }
+  .sum-legend i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; vertical-align:-1px; }
+  @media (max-width:720px){ .at-tools { margin-left:0; } .sum-table td.bar { min-width:150px; } }
+
   /* ---- Weekly grid additions ---- */
   .week-table th .thsub { display:block; font-family:'Inter',sans-serif; font-size:10px; text-transform:none; letter-spacing:0; font-weight:500; }
   .week-table th .thsub.warn { color:var(--flag); }
@@ -695,7 +722,7 @@
 <div class="wrap">
   <div class="tabs">
     <button class="tab active" id="tabDay">Daily</button>
-    <button class="tab" id="tabWeek">Weekly Summary</button>
+    <button class="tab" id="tabWeek">Attendance</button>
     <button class="tab" id="tabLineup">Lineup</button>
     <button class="tab" id="tabRes">Results</button>
     <div class="viewbadge hidden" id="viewBadge">
@@ -732,6 +759,11 @@
   </div>
 
   <div id="weekView" class="hidden">
+    <div class="at-bar hidden" id="atBar">
+      <span class="at-seg" id="atRange"><button data-at="week" class="on">Week</button><button data-at="month">Month</button><button data-at="ytd">Year to date</button></span>
+      <span class="at-seg hidden" id="atLayout"><button data-al="grid" class="on">Daily grid</button><button data-al="summary">Summary</button></span>
+      <span class="at-tools"><span id="atSortWrap" class="hidden"><label for="atSort">Sort</label> <select id="atSort"><option value="high">Highest first</option><option value="low">Lowest first</option><option value="name">Name</option><option value="class">Weight class</option></select></span><button class="ghost-btn hidden" id="atRefresh">Refresh</button></span>
+    </div>
     <div class="week-nav">
       <div class="btn-row">
         <button class="ghost-btn" id="prevWeek">‹ Prev</button>
@@ -741,7 +773,8 @@
       <div class="rangelabel" id="weekRange">—</div>
       <button class="ghost-btn" id="exportWeek">Export CSV</button>
     </div>
-    <div class="week-scroll"><table class="week-table" id="weekTable"></table></div>
+    <div class="week-scroll" id="weekWrap"><table class="week-table" id="weekTable"></table></div>
+    <div class="sum-legend hidden" id="atLegend"></div>
     <div class="rate-cap">Att. Rate counts scheduled practices where attendance was taken. Unmarked counts as missed; excused doesn’t count against a wrestler.</div>
   </div>
 
@@ -965,7 +998,9 @@ const app = initializeApp(firebaseConfig);
    Shown in the footer; open copies compare against it to offer
    "New version available".
    ============================================================ */
-const APP_VERSION = '1.9';
+const APP_VERSION = '1.10';
+/* Attendance tab: Week / Month / Year-to-date ranges. Set to false for the plain weekly grid. */
+const ATTENDANCE_RANGES_ENABLED = true;
 
 /* Dual results: set to false to hide the Results tab, the "Start a dual"
    button, and the Record section in profiles. Saved results are kept. */
@@ -2304,6 +2339,7 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
     ['profiles','Profiles & hydration tests', `<ul><li>In a profile, tap <b>Edit profile</b> to change name, class, grade, and contact info.</li>
       <li>Record a hydration test (specific gravity, weight, body fat %) to calculate minimum weight and lowest eligible class. If your state gives an official minimum, enter it to override the calculation.</li></ul>`],
     ['schedule','Schedule & attendance rate', `<ul><li><b>Schedule</b> sets practice days and the season start. Cancel or add a single date from the Daily tab.</li>
+      <li>The <b>Attendance</b> tab shows a <b>Week</b>, <b>Month</b> (daily grid or summary), or <b>Year to date</b> summary. Year to date starts at the season start date. Sort the summaries, tap a name for the profile, and use Export CSV for any range. Tap <b>Refresh</b> after fixing past attendance.</li>
       <li>Attendance rate counts scheduled practices where attendance was taken. Unmarked counts as missed; excused doesn’t count against a wrestler.</li></ul>`],
     ['backup','Backups', `<p>Tap <b>Download backup</b> at the bottom of the page about once a month. It saves the whole season (roster, attendance, weigh-ins, absence reasons, hydration tests, schedule) as one file. Keep it somewhere safe, like Google Drive.</p>
       <p>The file holds private information about students, so don’t share it outside the coaching staff.</p>`],
@@ -2492,6 +2528,7 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
     unsubRoster=unsubAtt=unsubSettings=unsubNotes=unsubDuals=null; duals={}; resOpen=null;
     if(unsubTourns) unsubTourns(); unsubTourns=null; tourns={}; tOpen=null; Object.values(tTimers).forEach(clearTimeout); tTimers={}; tExpand={}; Object.values(resTimers).forEach(clearTimeout); resTimers={};
     if(unsubWeek){ unsubWeek.forEach(u=>u()); unsubWeek=null; }
+    atTok++; atCache={}; atHave=new Set(); atLoading=false;
     roster=[]; attendance={}; weekData={}; prevWeights={}; notes={}; hydro={}; luHist={}; luDays={}; luLoaded=false; luLoading=false; luToken++;
     if(profileOpenId) closeProfile();
     hideKioskUI();
@@ -2754,10 +2791,108 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
       unsubWeek.push(fb.onSnapshot(attCol(dstr), snap=>{ const day={}; snap.docs.forEach(doc=>day[doc.id]=doc.data()); weekData[dstr]=day; if(view==='week') renderWeek(); }, ()=>{}));
     }
   }
+  // ---- Attendance ranges (v1.10) ----
+  // Week uses the live weekly listeners (unchanged). Month and YTD read from a season cache
+  // loaded once per session; the selected Daily date is overlaid live so new entries show at once.
+  let atMode='week', atLayout='grid', atSort='high', monthStart=todayStr().slice(0,8)+'01';
+  let atCache={}, atHave=new Set(), atLoading=false, atProg='', atTok=0;
+  const ytdStart=()=>{ const st=`${seasonKey()}-07-01`; return schedule.seasonStart && schedule.seasonStart>st ? schedule.seasonStart : st; };
+  const monthEnd=m=>{ const d=parseLocal(m); return fmtDate(new Date(d.getFullYear(), d.getMonth()+1, 0)); };
+  const monthLabel=m=>parseLocal(m).toLocaleDateString(undefined,{month:'long', year:'numeric'});
+  function dayRangeList(from,to){ const out=[]; for(let d=from; d<=to; d=addDays(d,1)) out.push(d); return out; }
+  function atRangeDays(){
+    const t=todayStr();
+    if(atMode==='month'){ const e=monthEnd(monthStart); return dayRangeList(monthStart, e<t?e:t); }
+    if(atMode==='ytd') return dayRangeList(ytdStart(), t);
+    const d=[]; for(let i=0;i<7;i++) d.push(addDays(weekStart,i)); return d;
+  }
+  function atData(){
+    const D={...atCache};
+    Object.keys(weekData).forEach(d=>{ D[d]=weekData[d]; });
+    if(selDate) D[selDate]=attendance;
+    return D;
+  }
+  async function ensureRange(from,to){
+    const need=dayRangeList(from,to).filter(d=>!atHave.has(d));
+    if(!need.length) return;
+    const tok=atTok; atLoading=true; atProg='0%'; if(view==='week') renderWeek();
+    for(let i=0;i<need.length;i+=15){
+      const chunk=need.slice(i,i+15);
+      await Promise.all(chunk.map(d=>fb.getDocs(attCol(d)).then(snap=>{ const day={}; snap.docs.forEach(x=>day[x.id]=x.data()); if(tok===atTok){ atCache[d]=day; atHave.add(d); } }).catch(()=>{})));
+      if(tok!==atTok) return;
+      atProg=Math.round(Math.min(i+15,need.length)/need.length*100)+'%';
+      if(view==='week' && atMode!=='week') renderAtLoading();
+    }
+    atLoading=false;
+  }
+  function renderAtLoading(){ $('#weekWrap').innerHTML=`<div class="at-load">Loading attendance… ${atProg}</div>`; }
+  function syncAtControls(){
+    const on=ATTENDANCE_RANGES_ENABLED;
+    $('#atBar').classList.toggle('hidden', !on);
+    document.querySelectorAll('#atRange [data-at]').forEach(b=>b.classList.toggle('on', b.dataset.at===atMode));
+    document.querySelectorAll('#atLayout [data-al]').forEach(b=>b.classList.toggle('on', b.dataset.al===atLayout));
+    const summary = atMode==='ytd' || (atMode==='month' && atLayout==='summary');
+    $('#atLayout').classList.toggle('hidden', atMode!=='month');
+    $('#atSortWrap').classList.toggle('hidden', !summary); $('#atSort').value=atSort;
+    $('#atRefresh').classList.toggle('hidden', atMode==='week');
+    $('#prevWeek').classList.toggle('hidden', atMode==='ytd'); $('#nextWeek').classList.toggle('hidden', atMode==='ytd');
+    $('#thisWeek').classList.toggle('hidden', atMode==='ytd');
+    $('#thisWeek').textContent = atMode==='month' ? 'This Month' : 'This Week';
+    $('#atLegend').classList.toggle('hidden', !summary);
+    return summary;
+  }
   function renderWeek(){
-    const days=[]; for(let i=0;i<7;i++) days.push(addDays(weekStart,i));
-    $('#weekRange').textContent=shortDate(weekStart)+' – '+shortDate(days[6]);
-    const t=$('#weekTable');
+    const summary=syncAtControls();
+    const days=atRangeDays();
+    if(atMode==='week'){ $('#weekRange').textContent=shortDate(weekStart)+' – '+shortDate(days[6]); return renderGrid(days, weekData, false); }
+    $('#weekRange').textContent = atMode==='month' ? monthLabel(monthStart) : `Season to date: ${shortDate(days[0])} – ${shortDate(days[days.length-1])}`;
+    const from=days[0], to=days[days.length-1];
+    if(days.some(d=>!atHave.has(d) && !weekData[d] && d!==selDate)){
+      renderAtLoading();
+      if(!atLoading) ensureRange(from,to).then(()=>{ if(view==='week') renderWeek(); });
+      return;
+    }
+    if(summary) return renderSummary(days, atData());
+    renderGrid(days, atData(), true);
+  }
+  function atStats(w, days, D){
+    const r=rateFor(w, days, D); let excused=0;
+    const today=todayStr(), cs=createdStr(w);
+    days.forEach(d=>{ if(d>today || !isPractice(d) || (cs&&d<cs) || (schedule.seasonStart&&d<schedule.seasonStart)) return;
+      const day=D[d]||{}; if(!Object.values(day).some(x=>x&&x.status)) return; if((day[w.id]||{}).status==='excused') excused++; });
+    let first=null,last=null; days.forEach(d=>{ const rec=(D[d]||{})[w.id]; if(rec && validW(rec.weight)){ if(!first) first={d,w:rec.weight}; last={d,w:rec.weight}; } });
+    return {...r, absent:r.counted-r.attended-r.unmarked, excused, first, last};
+  }
+  function renderSummary(days, D){
+    const wrap=$('#weekWrap');
+    if(!roster.length){ wrap.innerHTML='<div class="at-load">No wrestlers on the roster yet.</div>'; return; }
+    let A=0,Cn=0; const rows=roster.map(w=>{ const st=atStats(w,days,D); A+=st.attended; Cn+=st.counted; return {w,st}; });
+    const avg=Cn?Math.round(A/Cn*100):null;
+    const byName=(a,b)=>(a.w.name||'').localeCompare(b.w.name||'');
+    if(atSort==='high') rows.sort((a,b)=>(b.st.pct??-1)-(a.st.pct??-1) || b.st.attended-a.st.attended || byName(a,b));
+    else if(atSort==='low') rows.sort((a,b)=>(a.st.pct??101)-(b.st.pct??101) || byName(a,b));
+    else if(atSort==='class') rows.sort((a,b)=>(targetOf(a.w)??9999)-(targetOf(b.w)??9999) || byName(a,b));
+    else rows.sort(byName);
+    const band=p=>p>=90?'var(--present)':p>=75?'#c9a227':'var(--absent)';
+    const pr=dayRangeList(days[0],days[days.length-1]).filter(d=>isPractice(d) && d<=todayStr() && Object.values(D[d]||{}).some(x=>x&&x.status)).length;
+    let h=`<table class="week-table sum-table"><tr><th style="text-align:left">Wrestler</th><th style="text-align:left">Attendance</th><th>Present</th><th>Absent</th><th>Unmarked</th><th>Excused</th><th class="totcol">Wt. Change</th></tr>`;
+    rows.forEach(({w,st})=>{
+      const bar = st.pct==null ? '<span class="cell-x">No counted practices</span>'
+        : `<div class="sum-bar"><div class="sum-track"><div class="sum-fill" style="width:${st.pct}%;background:${band(st.pct)}"></div>${avg!=null?`<div class="sum-avg" style="left:calc(${avg}% - 1px)" title="Team average ${avg}%"></div>`:''}</div><span class="sum-pct">${st.pct}%</span></div>`;
+      let wc='—', wcls='';
+      if(st.first && st.last && st.first.w!==st.last.w){ const d=+(st.last.w-st.first.w).toFixed(1); wc=(d>0?'+':'')+d+' lb'; wcls=d>0?'cell-a':'cell-p'; }
+      else if(st.first) wc='steady';
+      h+=`<tr><td class="name clickable" data-profile="${w.id}">${escapeHtml(w.name)}${w.wclass?'<div class="sub2">'+escapeHtml(w.wclass)+' lb</div>':''}</td><td class="bar" title="${st.attended} of ${st.counted} counted practices">${bar}</td><td class="num">${st.attended}<small>of ${st.counted}</small></td><td class="num ${st.absent?'cell-a':''}">${st.absent}</td><td class="num">${st.unmarked}</td><td class="num">${st.excused}</td><td class="totcol ${wcls}">${wc}</td></tr>`;
+    });
+    wrap.innerHTML=h+'</table>';
+    $('#atLegend').innerHTML=`<span>${pr} practice${pr===1?'':'s'} with attendance taken.</span>${avg!=null?`<span><i style="background:var(--ink);opacity:.5;width:3px"></i>Team average ${avg}%</span>`:''}<span><i style="background:var(--present)"></i>90%+</span><span><i style="background:#c9a227"></i>75–89%</span><span><i style="background:var(--absent)"></i>Under 75%</span>`;
+    wrap.querySelectorAll('[data-profile]').forEach(td=>td.onclick=()=>openProfile(td.dataset.profile));
+  }
+  function renderGrid(days, D, wide){
+    const wrap=$('#weekWrap');
+    if(!wrap.querySelector('#weekTable')) wrap.innerHTML='<table class="week-table" id="weekTable"></table>';
+    const t=$('#weekTable'); t.classList.toggle('wide', !!wide);
+    const weekData=D;
     if(roster.length===0){ t.innerHTML='<tr><td style="padding:40px" class="cell-x">No wrestlers on the roster yet.</td></tr>'; return; }
     const today=todayStr();
     const hasData=d=>weekData[d]&&Object.values(weekData[d]).some(r=>r.status||validW(r.weight));
@@ -2783,7 +2918,7 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
         const reason=canEdit && (st==='absent'||st==='excused') ? (notes[r.id]||{})[d] : '';
         cells+='<td class="'+(isPractice(d)?'':'offday')+'"'+(reason?' title="'+escapeHtml(reason)+'"':'')+'>'+mark+wtxt+'</td>';
       });
-      const rt=rateFor(r, days, weekData);
+      const rt=rateFor(r, days, D);
       const rate=rt.pct==null?'—':rt.pct+'%';
       let wc='—',wcls='';
       if(first&&last&&first.weight!==last.weight){
@@ -3116,7 +3251,23 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
     });
     downloadCSV(rows,'attendance_'+selDate+'.csv');
   }
+  function exportRangeCSV(){
+    const days=atRangeDays(), D=atData();
+    const tag = atMode==='month' ? monthStart.slice(0,7) : 'ytd_'+todayStr();
+    if(atMode==='ytd' || atLayout==='summary'){
+      const rows=[['Wrestler','Weight Class','Practices Counted','Present','Absent','Unmarked','Excused','Attendance %','First Weigh-in','Last Weigh-in','Weight Change']];
+      roster.slice().sort((a,b)=>(a.name||'').localeCompare(b.name||'')).forEach(w=>{ const st=atStats(w,days,D);
+        rows.push([w.name, w.wclass||'', st.counted, st.attended, st.absent, st.unmarked, st.excused, st.pct==null?'':st.pct+'%', st.first?st.first.w:'', st.last?st.last.w:'', st.first&&st.last?+(st.last.w-st.first.w).toFixed(1):'']); });
+      return downloadCSV(rows, 'attendance_summary_'+tag+'.csv');
+    }
+    const shown=days.filter(d=>isPractice(d) || Object.values(D[d]||{}).some(r=>r.status||validW(r.weight)));
+    const header=['Wrestler','Weight Class']; shown.forEach(d=>{ header.push(shortDate(d)+' Status', shortDate(d)+' Weight'); }); header.push('Attendance Rate');
+    const rows=[header];
+    roster.forEach(w=>{ const line=[w.name, w.wclass||'']; shown.forEach(d=>{ const r=(D[d]||{})[w.id]||{}; line.push(r.status||'', validW(r.weight)?r.weight:''); }); const rt=rateFor(w,days,D); line.push(rt.pct==null?'':rt.pct+'%'); rows.push(line); });
+    downloadCSV(rows, 'attendance_'+tag+'.csv');
+  }
   async function exportWeekCSV(){
+    if(atMode!=='week') return exportRangeCSV();
     const days=[]; for(let i=0;i<7;i++) days.push(addDays(weekStart,i));
     const header=['Wrestler','Weight Class']; days.forEach(d=>{header.push(shortDate(d)+' Status'); header.push(shortDate(d)+' Weight');}); header.push('Attendance Rate','Weight Change');
     const rows=[header], snaps={};
@@ -3352,9 +3503,14 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
   $('#svListClose').onclick=()=>$('#luList').classList.remove('open');
   ['luWho','luCard','luSaveM','luList'].forEach(id=>{ const el=document.getElementById(id); el.addEventListener('click',e=>{ if(e.target===el) el.classList.remove('open'); }); });
   document.addEventListener('keydown',e=>{ if(e.key!=='Escape') return; ['luCard','luSaveM','luList','luWho'].forEach(id=>document.getElementById(id).classList.remove('open')); });
-  $('#prevWeek').onclick=()=>{weekStart=addDays(weekStart,-7);watchWeek();renderWeek();};
-  $('#nextWeek').onclick=()=>{weekStart=addDays(weekStart,7);watchWeek();renderWeek();};
-  $('#thisWeek').onclick=()=>{weekStart=mondayOf(todayStr());watchWeek();renderWeek();};
+  const shiftMonth=(m,n)=>{ const d=parseLocal(m); return fmtDate(new Date(d.getFullYear(), d.getMonth()+n, 1)); };
+  $('#prevWeek').onclick=()=>{ if(atMode==='month'){ monthStart=shiftMonth(monthStart,-1); return renderWeek(); } weekStart=addDays(weekStart,-7);watchWeek();renderWeek();};
+  $('#nextWeek').onclick=()=>{ if(atMode==='month'){ monthStart=shiftMonth(monthStart,1); return renderWeek(); } weekStart=addDays(weekStart,7);watchWeek();renderWeek();};
+  $('#thisWeek').onclick=()=>{ if(atMode==='month'){ monthStart=todayStr().slice(0,8)+'01'; return renderWeek(); } weekStart=mondayOf(todayStr());watchWeek();renderWeek();};
+  document.querySelectorAll('#atRange [data-at]').forEach(b=>b.onclick=()=>{ atMode=b.dataset.at; renderWeek(); });
+  document.querySelectorAll('#atLayout [data-al]').forEach(b=>b.onclick=()=>{ atLayout=b.dataset.al; renderWeek(); });
+  $('#atSort').onchange=()=>{ atSort=$('#atSort').value; renderWeek(); };
+  $('#atRefresh').onclick=()=>{ atTok++; atCache={}; atHave=new Set(); atLoading=false; renderWeek(); };
   $('#exportDay').onclick=exportDayCSV; $('#exportWeek').onclick=exportWeekCSV;
   const scrim=$('#scrim');
   $('#addBtn').onclick=()=>{ if(!canEdit){banner('Sign in as a coach to add wrestlers.');return;} scrim.classList.add('open'); $('#fName').value='';$('#fClass').value=''; setTimeout(()=>$('#fName').focus(),50); };
