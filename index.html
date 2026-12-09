@@ -2534,9 +2534,8 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
       c.innerHTML=`${LOCK_SVG}<h2>Not authorized</h2><p>You’re signed in as <span class="who">${escapeHtml(user.email)}</span>, which isn’t on the coach list${WRESTLER_LOGINS_ENABLED?' or linked to a wrestler':''}. ${WRESTLER_LOGINS_ENABLED?'Wrestlers: ask your coach to link this email to your profile.':'Ask a coach to add this email,'} Or sign in with a different account.</p><button class="gate-btn alt" id="gateOut">Sign out</button>`;
       $('#gateOut').onclick=()=>fb.signOut(auth);
     } else {
-      c.innerHTML=`${LOCK_SVG}<h2>Sign in</h2><p>${WRESTLER_LOGINS_ENABLED?'Coaches and wrestlers: sign in with your Google account. Wrestlers see their own profile.':'Sign in with your coach Google account to view attendance and weigh-ins.'}</p><button class="gate-btn" id="gateIn">Sign in with Google</button><div class="gate-foot">Mat Room v${APP_VERSION}${IS_BETA?' beta':''} · <button class="linkbtn" id="gateHelp">How to install &amp; use</button></div>`;
+      c.innerHTML=`${LOCK_SVG}<h2>Sign in</h2><p>${WRESTLER_LOGINS_ENABLED?'Coaches and wrestlers: sign in with your Google account. Wrestlers see their own profile.':'Sign in with your coach Google account to view attendance and weigh-ins.'}</p><button class="gate-btn" id="gateIn">Sign in with Google</button><div class="gate-foot">Mat Room v${APP_VERSION}${IS_BETA?' beta':''}</div>`;
       $('#gateIn').onclick=openLogin;
-      $('#gateHelp').onclick=()=>openHelp('install');
     }
   }
   // Tear down every listener and wipe data from memory and the page.
@@ -2640,6 +2639,8 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
 
   async function openLogin(){
     const provider = new fb.GoogleAuthProvider();
+    // Always show Google's account picker, so a device that last used another account can switch.
+    try{ provider.setCustomParameters({prompt:'select_account'}); }catch(e){}
     try{ await fb.signInWithPopup(auth, provider); }
     catch(e){
       if(e.code==='auth/popup-closed-by-user'||e.code==='auth/cancelled-popup-request') return;
