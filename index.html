@@ -360,6 +360,60 @@
   .help-toc button { border:1px solid var(--line); background:var(--canvas); color:var(--ink); border-radius:999px; padding:5px 11px; font-size:12px; cursor:pointer; }
   .changelog li b { font-family:'Oswald',sans-serif; letter-spacing:.3px; }
 
+  /* ---- v1.12 dashboard ---- */
+  .db-top { display:flex; align-items:center; gap:10px 14px; flex-wrap:wrap; margin-bottom:14px; }
+  .db-seg { display:inline-flex; border:1px solid var(--line); border-radius:9px; overflow:hidden; background:var(--card); }
+  .db-seg button { background:transparent; border:none; padding:8px 14px; font-family:'Oswald',sans-serif; font-size:13.5px; letter-spacing:.4px; text-transform:uppercase; cursor:pointer; color:var(--ink-soft); }
+  .db-seg button.on { background:var(--mat); color:#f5f2ec; }
+  :root[data-theme="dark"] .db-seg button.on { background:var(--singlet); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .db-seg button.on { background:var(--singlet); } }
+  .db-top .db-right { margin-left:auto; display:flex; gap:8px; align-items:center; }
+  .db-changes { background:var(--card); border:1px solid var(--line); border-radius:12px; box-shadow:var(--shadow); padding:14px 18px; margin-bottom:16px; }
+  .db-changes h3 { font-family:'Oswald',sans-serif; font-size:15px; letter-spacing:.4px; text-transform:uppercase; margin:0 0 8px; }
+  .db-changes ul { margin:0; padding-left:18px; } .db-changes li { font-size:13.5px; line-height:1.55; margin:2px 0; }
+  .db-changes .up { color:var(--present); font-weight:600; } .db-changes .down { color:var(--absent); font-weight:600; }
+  .db-filters { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+  .db-filters button { border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:999px; padding:5px 12px; font-size:12.5px; cursor:pointer; font-family:'Inter',sans-serif; }
+  .db-filters button.on { background:var(--mat); border-color:var(--mat); color:#f5f2ec; }
+  .db-filters button .n { font-weight:700; margin-left:4px; }
+  .db-board { width:100%; border-collapse:collapse; background:var(--card); }
+  .db-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; border:1px solid var(--line); border-radius:12px; box-shadow:var(--shadow); background:var(--card); }
+  .db-board th { text-align:left; font-family:'Oswald',sans-serif; font-weight:500; font-size:11px; letter-spacing:.5px; text-transform:uppercase; color:var(--ink-soft); padding:9px 12px; border-bottom:1px solid var(--line); background:color-mix(in srgb,var(--mat) 5%,var(--card)); white-space:nowrap; cursor:pointer; user-select:none; }
+  .db-board th.sorted { color:var(--ink); } .db-board th .ar { font-size:10px; margin-left:3px; }
+  .db-board td { padding:9px 12px; border-bottom:1px solid var(--line); font-size:13px; vertical-align:middle; white-space:nowrap; }
+  .db-board tr:last-child td { border-bottom:none; }
+  .db-board tr:hover td { background:color-mix(in srgb,var(--mat) 3%,var(--card)); }
+  .db-board td.who { cursor:pointer; position:sticky; left:0; background:var(--card); z-index:1; }
+  .db-who { display:flex; align-items:center; gap:9px; }
+  .db-who .avatar { width:30px; height:30px; font-size:12px; flex:none; }
+  .db-who b { font-size:13.5px; } .db-who small { display:block; font-size:11px; color:var(--ink-soft); }
+  .db-chip { display:inline-block; font-weight:600; font-size:12px; padding:2px 8px; border-radius:6px; }
+  .db-chip.ok { background:color-mix(in srgb,var(--present) 14%,var(--card)); color:var(--present); }
+  .db-chip.near { background:var(--flag-bg); color:var(--flag); }
+  .db-chip.over, .db-chip.bad { background:color-mix(in srgb,var(--absent) 13%,var(--card)); color:var(--absent); }
+  .db-chip.none { background:var(--line); color:var(--ink-soft); font-weight:500; }
+  .db-w { font-family:'Oswald',sans-serif; font-size:15px; margin-right:6px; }
+  .db-dots { display:inline-flex; gap:3px; margin-left:8px; vertical-align:middle; }
+  .db-dots i { width:9px; height:9px; border-radius:50%; display:inline-block; }
+  .db-pct { font-family:'Oswald',sans-serif; font-size:15px; display:inline-block; min-width:38px; }
+  .db-rec { font-family:'Oswald',sans-serif; font-size:15px; } .db-rec small { font-family:'Inter',sans-serif; font-size:11px; color:var(--ink-soft); margin-left:5px; }
+  .db-ago { color:var(--ink-soft); } .db-ago.stale { color:var(--flag); font-weight:600; }
+  .db-empty { padding:28px; text-align:center; color:var(--ink-soft); }
+  .db-cap { font-size:11.5px; color:var(--ink-soft); margin-top:9px; }
+  .hm-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; background:var(--card); border:1px solid var(--line); border-radius:12px; box-shadow:var(--shadow); padding:12px 14px; }
+  .hm { border-collapse:separate; border-spacing:0; }
+  .hm td, .hm th { padding:0; }
+  .hm th.hd { font-size:9.5px; color:var(--ink-soft); font-weight:500; padding:0 0 6px; text-align:left; white-space:nowrap; height:44px; vertical-align:bottom; }
+  .hm th.hd span { display:inline-block; transform:rotate(-55deg); transform-origin:left bottom; width:14px; }
+  .hm td.nm { position:sticky; left:0; background:var(--card); z-index:1; padding-right:12px; font-size:12.5px; font-weight:600; white-space:nowrap; cursor:pointer; }
+  .hm td.sq { width:16px; height:20px; text-align:center; }
+  .hm td.sq i { display:block; width:13px; height:13px; border-radius:3px; margin:0 auto; }
+  .hm td.wk, .hm th.wk { padding-left:7px; }
+  .hm td.pc { padding-left:12px; font-family:'Oswald',sans-serif; font-size:13px; white-space:nowrap; }
+  .hm-legend { display:flex; flex-wrap:wrap; gap:8px 16px; font-size:12px; color:var(--ink-soft); margin-top:10px; }
+  .hm-legend i { display:inline-block; width:11px; height:11px; border-radius:3px; margin-right:6px; vertical-align:-1px; }
+  @media (max-width:720px){ .db-top .db-right { margin-left:0; } .db-board td, .db-board th { padding:8px 9px; } }
+
   /* ---- v1.11 wrestler logins ---- */
   body.me-mode #app, body.me-mode #gate, body.me-mode #dateNav { display:none !important; }
   body.me-mode #profileScrim.open { position:static; display:block; background:none; padding:22px 16px 60px; z-index:auto; }
@@ -707,6 +761,7 @@
     <button class="tab" id="tabWeek">Weekly Summary</button>
     <button class="tab" id="tabLineup">Lineup</button>
     <button class="tab" id="tabRes">Results</button>
+    <button class="tab" id="tabDash">Dashboard</button>
     <div class="viewbadge hidden" id="viewBadge">
       <svg class="lockico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
       View only — sign in to edit
@@ -755,6 +810,14 @@
   </div>
 
   <div id="resView" class="hidden"><div id="resBody"></div></div>
+
+  <div id="dashView" class="hidden">
+    <div class="db-top">
+      <span class="db-seg"><button data-dv="board" class="on">Status board</button><button data-dv="heat">Attendance heatmap</button></span>
+      <span class="db-right"><span class="db-seg hidden" id="hmRangeSeg"><button data-hr="28" class="on">4 weeks</button><button data-hr="season">Season</button></span><button class="ghost-btn" id="dbRefresh">Refresh</button></span>
+    </div>
+    <div id="dashBody"></div>
+  </div>
 
   <div id="lineupView" class="hidden">
     <div class="toolbar">
@@ -974,10 +1037,12 @@ const app = initializeApp(firebaseConfig);
    Shown in the footer; open copies compare against it to offer
    "New version available".
    ============================================================ */
-const APP_VERSION = '1.11';
+const APP_VERSION = '1.12';
 /* Wrestler logins: a wrestler signs in with Google and sees only their own profile, read-only.
    Coaches link an email under Edit profile. Set to false to turn off. */
 const WRESTLER_LOGINS_ENABLED = true;
+/* Dashboard tab (status board, what changed, attendance heatmap). Set to false to hide it. */
+const DASHBOARD_ENABLED = true;
 
 /* Dual results: set to false to hide the Results tab, the "Start a dual"
    button, and the Record section in profiles. Saved results are kept. */
@@ -2318,6 +2383,10 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
       <li><b>Start a tournament</b> on the Lineup tab fills the entry list from lineup roles (Varsity, JV, Extras) so you can enter matches live: tap <b>Matches</b> on a wrestler, then <b>+ Add match</b>. Importing the results file later fills these same entrants.</li>
       <li>Placement is filled in when the file has placement matches (like “3rd Place Match”). Round-robin pools show records only. You can always set a place by hand.</li>
       <li>Varsity matches count toward a wrestler’s varsity record; JV and Extras toward JV. Profiles show one season record with a duals/tournaments breakdown.</li></ul>`],
+    ['dash','Dashboard', `<ul><li><b>What changed this week</b> sums up attendance vs. last week, who missed practices, the biggest weight changes, recent results, and missing hydration tests.</li>
+      <li><b>Status board:</b> one row per wrestler with latest weight vs. class, a 4-week weight trend, season attendance plus the last 5 practices as dots, record, hydration, and days since the last weigh-in. Tap a column to sort; use the filter chips (Varsity, Over weight, Needs hydration test…) to make a to-do list.</li>
+      <li><b>Attendance heatmap:</b> every wrestler × every practice, colored by status, for the last 4 weeks or the season. Hover or long-press a square for the date and reason.</li>
+      <li>Season data loads once when you open the tab; tap <b>Refresh</b> after fixing past attendance.</li></ul>`],
     ['logins','Wrestler logins', `<ul><li>Open a wrestler’s profile, tap <b>Edit profile</b>, and enter their Google email (school account or Gmail) under <b>Wrestler login</b>. Save.</li>
       <li>The wrestler opens the site, taps <b>Sign in with Google</b>, and sees only their own profile: attendance, weigh-ins, weight trend, hydration and minimum weight, and their record. They can’t change anything or see other wrestlers.</li>
       <li>To remove access, clear the email and save. Removing a wrestler from the roster removes their login too.</li>
@@ -2547,7 +2616,7 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
     hydNew={}; hydLegacy={}; hydLoaded=false; notesLoaded=false; pinCoach=''; pinLegacy=''; accounts={}; duals={}; resOpen=null;
     if(unsubTourns) unsubTourns(); unsubTourns=null; tourns={}; tOpen=null; Object.values(tTimers).forEach(clearTimeout); tTimers={}; tExpand={}; Object.values(resTimers).forEach(clearTimeout); resTimers={};
     if(unsubWeek){ unsubWeek.forEach(u=>u()); unsubWeek=null; }
-    roster=[]; attendance={}; weekData={}; prevWeights={}; notes={}; hydro={}; luHist={}; luDays={}; luLoaded=false; luLoading=false; luToken++;
+    roster=[]; attendance={}; weekData={}; prevWeights={}; notes={}; hydro={}; luHist={}; luDays={}; luLoaded=false; luLoading=false; luToken++; dbDays={}; dbLoaded=false; dbLoading=false; dbTok++;
     if(profileOpenId) closeProfile();
     hideKioskUI();
     $('#schedScrim').classList.remove('open'); $('#scrim').classList.remove('open');
@@ -2565,6 +2634,133 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
       box.innerHTML = '';
     }
   }
+  // ---- Dashboard (v1.12) ----
+  // Loads the season's attendance once per session (reused until Refresh); today's Daily entries are overlaid live.
+  let dbDays={}, dbHave=new Set(), dbLoaded=false, dbLoading=false, dbTok=0, dbProg='', dbView='board', dbFilter='all', dbSort='name', dbDir=1, hmRange='28';
+  const dbStart=()=>{ const st=`${seasonKey()}-07-01`; return schedule.seasonStart && schedule.seasonStart>st ? schedule.seasonStart : st; };
+  const dbList=(a,b)=>{ const o=[]; for(let d=a; d<=b; d=addDays(d,1)) o.push(d); return o; };
+  async function dbLoad(){
+    const tok=++dbTok; dbLoading=true; dbProg='0%'; if(view==='dash') renderDash();
+    const need=dbList(dbStart(), todayStr()), days={};
+    for(let i=0;i<need.length;i+=15){
+      const chunk=need.slice(i,i+15);
+      await Promise.all(chunk.map(d=>fb.getDocs(attCol(d)).then(sn=>{ if(sn.docs.length){ const day={}; sn.docs.forEach(x=>day[x.id]=x.data()); days[d]=day; } }).catch(()=>{})));
+      if(tok!==dbTok) return;
+      dbProg=Math.round(Math.min(i+15,need.length)/need.length*100)+'%';
+      if(view==='dash' && !dbLoaded) renderDash();
+    }
+    dbDays=days; dbLoaded=true; dbLoading=false;
+    if(view==='dash') renderDash();
+  }
+  function dbData(){ const D={...dbDays}; if(selDate) D[selDate]=attendance; return D; }
+  const dbTaken=(D,d)=>Object.values(D[d]||{}).some(x=>x&&x.status);
+  function dbRow(w, D, all){
+    const t=todayStr(), cs=createdStr(w), tg=targetOf(w);
+    const wins=[]; all.forEach(d=>{ const r=(D[d]||{})[w.id]; if(r && validW(r.weight)) wins.push({date:d, weight:r.weight}); });
+    const lw=wins[wins.length-1]||null, diff=(lw&&tg!=null)?r1(lw.weight-tg):null;
+    const near=Math.max(schedule.lineupAllowance||0, 3);
+    const wst = diff==null ? 'none' : diff<=0 ? 'ok' : diff<=near ? 'near' : 'over';
+    const rt=rateFor(w, all, D);
+    const counted=all.filter(d=>d<=t && isPractice(d) && dbTaken(D,d) && !(cs&&d<cs) && !(schedule.seasonStart&&d<schedule.seasonStart));
+    // Leave today out of the dots until this wrestler is marked (attendance may still be in progress).
+    const last5=counted.filter(d=>d<t || ((D[d]||{})[w.id]||{}).status).slice(-5).map(d=>((D[d]||{})[w.id]||{}).status||'');
+    const wk=counted.filter(d=>d>=addDays(t,-6)); const missedWk=wk.filter(d=>{ const st=((D[d]||{})[w.id]||{}).status; return st!=='present' && st!=='excused'; }).length;
+    const rec=recordFor(w.id, seasonKey()), V=rec.V, J=rec.JV, W=V.w+J.w, L=V.l+J.l;
+    const h=hydro[w.id], hs=hydroSummary(h);
+    const hyd = !h ? 'need' : hs&&hs.passed===false ? 'fail' : 'ok';
+    const ago = lw ? daysBetween(lw.date, t) : null;
+    const trend=wins.filter(x=>x.date>=addDays(t,-27));
+    return {w, tg, lw, diff, wst, pct:rt.pct, att:rt, last5, missedWk, V, J, W, L, by:V.by, hyd, hs, ago, trend};
+  }
+  function miniSpark(pts, tg){
+    if(pts.length<2) return '<span class="db-ago">—</span>';
+    const W=86, H=24, ws=pts.map(p=>p.weight); let lo=Math.min(...ws), hi=Math.max(...ws);
+    if(tg!=null && tg>=lo-6 && tg<=hi+6){ lo=Math.min(lo,tg); hi=Math.max(hi,tg); } if(hi===lo){ hi+=1; lo-=1; }
+    const x=i=>2+i*(W-4)/(pts.length-1), y=v=>2+(H-4)*(1-(v-lo)/(hi-lo));
+    const line=pts.map((p,i)=>`${x(i).toFixed(1)},${y(p.weight).toFixed(1)}`).join(' ');
+    const d=pts[pts.length-1].weight-pts[0].weight, col=d<0?'var(--present)':d>0?'var(--absent)':'var(--ink-soft)';
+    const tl=(tg!=null && tg>=lo && tg<=hi)?`<line x1="2" x2="${W-2}" y1="${y(tg).toFixed(1)}" y2="${y(tg).toFixed(1)}" stroke="var(--ink-soft)" stroke-width="1" stroke-dasharray="2 2"/>`:'';
+    return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Weight trend">${tl}<polyline points="${line}" fill="none" stroke="${col}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+  }
+  const DOT={present:'var(--present)', absent:'var(--absent)', excused:'var(--excused)', '':'#8a96a3'};
+  const DB_FILTERS=[['all','All',()=>true],['V','Varsity',r=>r.w.lineupRole==='V'],['over','Over weight',r=>r.wst==='over'],['hyd','Needs hydration test',r=>r.hyd!=='ok'],['low','Under 75%',r=>r.pct!=null&&r.pct<75],['missed','Missed 2+ this week',r=>r.missedWk>=2],['stale','No weigh-in 7+ days',r=>r.ago==null||r.ago>=7]];
+  function changesHtml(rows, D){
+    const t=todayStr(), m=mondayOf(t), tr=(a,b)=>{ let A=0,C=0; roster.forEach(w=>{ const r=rateFor(w, dbList(a,b), D); A+=r.attended; C+=r.counted; }); return C?Math.round(A/C*100):null; };
+    // This week counts through yesterday, so a practice still being entered today doesn't drag it down.
+    const y=addDays(t,-1), tw = y>=m ? tr(m,y) : null, lw=tr(addDays(m,-7),addDays(m,-1)), out=[];
+    if(tw!=null||lw!=null){ const df=(tw!=null&&lw!=null)?tw-lw:null; out.push(`Team attendance this week: <b>${tw==null?'no full practice days yet':tw+'%'}</b>${lw!=null?`, last week ${lw}%`:''}${df?` <span class="${df>0?'up':'down'}">(${df>0?'↑':'↓'}${Math.abs(df)})</span>`:''}.`); }
+    const miss=rows.filter(r=>r.missedWk>=2).sort((a,b)=>b.missedWk-a.missedWk);
+    if(miss.length) out.push(`<b>${miss.length}</b> missed 2+ practices in the last 7 days: ${miss.slice(0,5).map(r=>escapeHtml(r.w.name)+' ('+r.missedWk+')').join(', ')}${miss.length>5?', …':''}.`);
+    const mv=rows.map(r=>{ const pts=r.trend.filter(x=>x.date>=addDays(t,-7)); return pts.length>=2?{r, d:r1(pts[pts.length-1].weight-pts[0].weight)}:null; }).filter(x=>x&&x.d).sort((a,b)=>Math.abs(b.d)-Math.abs(a.d)).slice(0,3);
+    if(mv.length) out.push(`Biggest weight changes this week: ${mv.map(x=>`${escapeHtml(x.r.w.name)} <span class="${x.d<0?'up':'down'}">${x.d>0?'+':''}${x.d} lb</span>`).join(', ')}.`);
+    const ev=[]; Object.values(duals).forEach(d=>{ if(d.date>=addDays(t,-7) && d.date<=t){ const sc=dualScore(d); if(sc.entered) ev.push(`${sc.out||'—'} ${sc.us}–${sc.them} vs ${escapeHtml(d.opponent||'?')}`); } });
+    Object.values(tourns).forEach(x=>{ if((x.endDate||x.date)>=addDays(t,-7) && x.date<=t){ const tt=tournTotals(x); ev.push(`${escapeHtml(x.name||'Tournament')} (${tt.w}–${tt.l}${x.teamPlace?', '+ordinal(x.teamPlace)+' place':''})`); } });
+    if(ev.length) out.push(`Results this week: ${ev.join('; ')}.`);
+    const vh=rows.filter(r=>r.w.lineupRole==='V' && r.hyd!=='ok');
+    if(vh.length) out.push(`<b>${vh.length}</b> varsity still need${vh.length===1?'s':''} a hydration test${vh.some(r=>r.hyd==='fail')?' or retest':''}: ${vh.slice(0,5).map(r=>escapeHtml(r.w.name)).join(', ')}${vh.length>5?', …':''}.`);
+    const st=rows.filter(r=>r.ago!=null && r.ago>=7).length; if(st) out.push(`<b>${st}</b> wrestler${st===1?' hasn’t':'s haven’t'} weighed in for 7+ days.`);
+    if(!out.length) out.push('Nothing new this week yet.');
+    return `<div class="db-changes"><h3>What changed this week</h3><ul>${out.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+  }
+  function renderDash(){
+    document.querySelectorAll('#dashView [data-dv]').forEach(b=>b.classList.toggle('on', b.dataset.dv===dbView));
+    document.querySelectorAll('#dashView [data-hr]').forEach(b=>b.classList.toggle('on', b.dataset.hr===hmRange));
+    $('#hmRangeSeg').classList.toggle('hidden', dbView!=='heat');
+    const body=$('#dashBody');
+    if(!dbLoaded){ body.innerHTML=`<div class="db-wrap"><div class="db-empty">Loading season data… ${dbProg}</div></div>`; if(!dbLoading) dbLoad(); return; }
+    if(!roster.length){ body.innerHTML='<div class="db-wrap"><div class="db-empty">No wrestlers on the roster yet.</div></div>'; return; }
+    const D=dbData(), all=dbList(dbStart(), todayStr());
+    if(dbView==='heat') return renderHeat(D, all);
+    const rows=roster.map(w=>dbRow(w,D,all));
+    let h=changesHtml(rows, D);
+    h+=`<div class="db-filters">${DB_FILTERS.map(([k,l,f])=>{ const n=rows.filter(f).length; return `<button data-df="${k}" class="${dbFilter===k?'on':''}">${l}${k==='all'?'':`<span class="n">${n}</span>`}</button>`; }).join('')}</div>`;
+    const fl=(DB_FILTERS.find(x=>x[0]===dbFilter)||DB_FILTERS[0])[2];
+    let list=rows.filter(fl);
+    const key={name:r=>r.w.name||'', cls:r=>r.tg??9999, wt:r=>r.diff??-999, att:r=>r.pct??-1, rec:r=>(r.W+r.L)?r.W/(r.W+r.L)+r.W/1000:-1, hyd:r=>({need:0,fail:1,ok:2})[r.hyd], ago:r=>r.ago??9999}[dbSort];
+    list.sort((a,b)=>{ const A=key(a), B=key(b); return (typeof A==='string'?A.localeCompare(B):A-B)*dbDir || (a.w.name||'').localeCompare(b.w.name||''); });
+    const th=(k,l)=>`<th data-ds="${k}" class="${dbSort===k?'sorted':''}">${l}${dbSort===k?`<span class="ar">${dbDir>0?'▲':'▼'}</span>`:''}</th>`;
+    h+=`<div class="db-wrap"><table class="db-board"><tr>${th('name','Wrestler')}${th('wt','Weight vs class')}<th>4-week trend</th>${th('att','Attendance')}${th('rec','Record')}${th('hyd','Hydration')}${th('ago','Last weigh-in')}</tr>`;
+    if(!list.length) h+=`<tr><td colspan="7"><div class="db-empty">Nobody matches this filter. 👍</div></td></tr>`;
+    list.forEach(r=>{
+      const w=r.w, role=w.lineupRole||'';
+      const wt = r.lw ? `<span class="db-w">${r.lw.weight}</span>${r.diff==null?'<span class="db-chip none">no class</span>':`<span class="db-chip ${r.wst}">${r.diff>0?'+'+r.diff+' over':r.diff<0?Math.abs(r.diff)+' under':'on weight'}</span>`}` : '<span class="db-chip none">no weigh-in</span>';
+      const dots=`<span class="db-dots" title="Last ${r.last5.length} practices, oldest to newest">${r.last5.map(st=>`<i style="background:${DOT[st]||DOT['']}"></i>`).join('')}</span>`;
+      const att = r.pct==null ? '<span class="db-ago">—</span>' : `<span class="db-pct" style="color:${r.pct>=90?'var(--present)':r.pct>=75?'var(--flag)':'var(--absent)'}">${r.pct}%</span>${dots}`;
+      const bk=[['F','F'],['TF','TF'],['MD','MD']].filter(([k])=>r.by[k]).map(([k,l])=>r.by[k]+' '+l).join(' · ');
+      const rec = (r.W+r.L) ? `<span class="db-rec">${r.V.w}–${r.V.l}${(r.J.w+r.J.l)?`<small>JV ${r.J.w}–${r.J.l}</small>`:''}${bk?`<small>${bk}</small>`:''}</span>` : '<span class="db-ago">—</span>';
+      const hyd = r.hyd==='need' ? '<span class="db-chip near">Needed</span>' : r.hyd==='fail' ? '<span class="db-chip bad">Retest</span>' : `<span class="db-chip ok">✓${r.hs&&r.hs.min!=null?' min '+r.hs.min:''}</span>`;
+      const ago = r.ago==null ? '<span class="db-ago stale">never</span>' : `<span class="db-ago ${r.ago>=7?'stale':''}">${r.ago===0?'today':r.ago===1?'yesterday':r.ago+' days ago'}</span>`;
+      h+=`<tr><td class="who" data-dp="${w.id}"><div class="db-who"><div class="avatar" style="background:${colorFor(w.id)}">${initials(w.name)}</div><div><b>${escapeHtml(w.name)}</b><small>${w.wclass?escapeHtml(String(w.wclass))+' lb':'No class'}${role?` · <span class="lu-role ${role==='V'?'V':role==='JV'?'JV':''}" style="font-size:10px;padding:1px 5px">${roleShort(role)}</span>`:''}</small></div></div></td><td>${wt}</td><td>${miniSpark(r.trend, r.tg)}</td><td>${att}</td><td>${rec}</td><td>${hyd}</td><td>${ago}</td></tr>`;
+    });
+    h+=`</table></div><div class="db-cap">Attendance is the season rate (same as profiles) with the last 5 practices as dots: <span style="color:var(--present)">●</span> present <span style="color:var(--absent)">●</span> absent <span style="color:var(--excused)">●</span> excused <span style="color:#8a96a3">●</span> unmarked. Weight is the latest weigh-in vs. the assigned class. Tap a column to sort, a name to open the profile.</div>`;
+    body.innerHTML=h;
+    body.querySelectorAll('[data-df]').forEach(b=>b.onclick=()=>{ dbFilter=b.dataset.df; renderDash(); });
+    body.querySelectorAll('[data-ds]').forEach(b=>b.onclick=()=>{ const k=b.dataset.ds; if(dbSort===k) dbDir=-dbDir; else { dbSort=k; dbDir=(k==='name'||k==='cls'||k==='ago')?1:(k==='wt'?-1:1); } renderDash(); });
+    body.querySelectorAll('[data-dp]').forEach(el=>el.onclick=()=>openProfile(el.dataset.dp));
+  }
+  function renderHeat(D, all){
+    const t=todayStr(), from = hmRange==='season' ? all[0] : addDays(t,-27);
+    const days=all.filter(d=>d>=from && (dbTaken(D,d) || (isPractice(d) && d<=t)));
+    const body=$('#dashBody');
+    if(!days.length){ body.innerHTML='<div class="hm-wrap"><div class="db-empty">No practices in this range yet.</div></div>'; return; }
+    const isWk=(d,i)=>i>0 && mondayOf(d)!==mondayOf(days[i-1]);
+    let h=`<div class="hm-wrap"><table class="hm"><tr><th></th>${days.map((d,i)=>`<th class="hd ${isWk(d,i)?'wk':''}"><span>${parseLocal(d).toLocaleDateString(undefined,{month:'numeric',day:'numeric'})}</span></th>`).join('')}<th></th></tr>`;
+    roster.slice().sort((a,b)=>(a.name||'').localeCompare(b.name||'')).forEach(w=>{
+      const cs=createdStr(w), rt=rateFor(w, days, D);
+      h+=`<tr><td class="nm" data-dp="${w.id}">${escapeHtml(w.name)}</td>${days.map((d,i)=>{
+        const taken=dbTaken(D,d), st=((D[d]||{})[w.id]||{}).status||'', before=cs&&d<cs;
+        let col='transparent', lab='';
+        if(before){ col='transparent'; lab='Not on the roster yet'; }
+        else if(!taken){ col='var(--line)'; lab='Attendance not taken'; }
+        else { col=DOT[st]||DOT['']; lab=st?st[0].toUpperCase()+st.slice(1):'Unmarked'; }
+        const why=canEdit && (st==='absent'||st==='excused') ? (notes[w.id]||{})[d] : '';
+        return `<td class="sq ${isWk(d,i)?'wk':''}" title="${escapeHtml(shortDate(d)+': '+lab+(why?' ('+why+')':''))}"><i style="background:${col}${before?';border:1px dashed var(--line)':''}"></i></td>`; }).join('')}<td class="pc" style="color:${rt.pct==null?'var(--ink-soft)':rt.pct>=90?'var(--present)':rt.pct>=75?'var(--flag)':'var(--absent)'}">${rt.pct==null?'—':rt.pct+'%'}</td></tr>`;
+    });
+    h+=`</table></div><div class="hm-legend"><span><i style="background:var(--present)"></i>Present</span><span><i style="background:var(--absent)"></i>Absent</span><span><i style="background:var(--excused)"></i>Excused</span><span><i style="background:#8a96a3"></i>Unmarked</span><span><i style="background:var(--line)"></i>Attendance not taken</span><span>Hover or long-press a square for the date${canEdit?' and absence reason':''}. % is for the range shown.</span></div>`;
+    body.innerHTML=h;
+    body.querySelectorAll('[data-dp]').forEach(el=>el.onclick=()=>openProfile(el.dataset.dp));
+  }
+
   // ---- Wrestler view (v1.11) ----
   // Reads only what the Firestore rules allow a linked wrestler: their link, their roster entry,
   // their labeled attendance records, the day markers, the schedule, their hydration test, and results.
@@ -2660,7 +2856,7 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
     }, ()=>{});
     unsubRoster = fb.onSnapshot(rosterCol(), snap=>{
       roster = snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.name||'').localeCompare(b.name||''));
-      if(view==='day') renderDaily(); else if(view==='week') renderWeek(); else if(view==='results') renderResultsSafe(); else renderLineup();
+      if(view==='day') renderDaily(); else if(view==='week') renderWeek(); else if(view==='results') renderResultsSafe(); else if(view==='dash') renderDash(); else renderLineup();
       if(kioskOn) renderKiosk();
       if(profileOpenId){ const w=roster.find(r=>r.id===profileOpenId); if(w) updateProfileHeader(w); }
     }, err=>{ $('#syncDot').className='dot off'; $('#syncText').textContent='Sync error: '+err.code; });
@@ -2694,7 +2890,7 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
       notes={}; hydLegacy={}; notesLoaded=true;
       snap.docs.forEach(d=>{ const x=d.data(); notes[d.id]=x.notes||{}; if(x.hydration) hydLegacy[d.id]=x.hydration; });
       rebuildHydro();
-      patchNotes(); updateDeltas(); if(view==='week') renderWeek(); if(view==='lineup') renderLineup();
+      patchNotes(); updateDeltas(); if(view==='week') renderWeek(); if(view==='lineup') renderLineup(); if(view==='dash' && dbLoaded) renderDash();
     }, err=>{ banner('Absence reasons can\u2019t load yet. Publish the updated Firestore rules (privateNotes) in the Firebase console.', true); });
   }
   function watchDate(){
@@ -3453,12 +3649,13 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
   function shiftDate(n){ changeDate(addDays(selDate,n)); }
   function setView(v){
     view=v;
-    $('#tabDay').classList.toggle('active',v==='day'); $('#tabWeek').classList.toggle('active',v==='week'); $('#tabLineup').classList.toggle('active',v==='lineup'); $('#tabRes').classList.toggle('active',v==='results');
-    $('#dailyView').classList.toggle('hidden',v!=='day'); $('#weekView').classList.toggle('hidden',v!=='week'); $('#lineupView').classList.toggle('hidden',v!=='lineup'); $('#resView').classList.toggle('hidden',v!=='results');
+    $('#tabDay').classList.toggle('active',v==='day'); $('#tabWeek').classList.toggle('active',v==='week'); $('#tabLineup').classList.toggle('active',v==='lineup'); $('#tabRes').classList.toggle('active',v==='results'); $('#tabDash').classList.toggle('active',v==='dash');
+    $('#dailyView').classList.toggle('hidden',v!=='day'); $('#weekView').classList.toggle('hidden',v!=='week'); $('#lineupView').classList.toggle('hidden',v!=='lineup'); $('#resView').classList.toggle('hidden',v!=='results'); $('#dashView').classList.toggle('hidden',v!=='dash');
     $('#dateNav').style.visibility=v==='day'?'visible':'hidden';
     if(v==='week'){ watchWeek(); renderWeek(); }
     else if(v==='lineup'){ renderLineup(); if(!luLoaded && !luLoading) loadLineupWeights(); }
     else if(v==='results'){ renderResults(); }
+    else if(v==='dash'){ renderDash(); }
     else renderDaily();
   }
 
@@ -3467,6 +3664,11 @@ function startApp(auth, fdb, fb, coachEmails, weightClasses){
   $('#todayBtn').onclick=()=>changeDate(todayStr()); $('#dateInput').onchange=e=>changeDate(e.target.value);
   $('#tabDay').onclick=()=>setView('day'); $('#tabWeek').onclick=()=>setView('week'); $('#tabLineup').onclick=()=>setView('lineup');
   $('#tabRes').onclick=()=>{ resOpen=null; tOpen=null; setView('results'); };
+  $('#tabDash').classList.toggle('hidden', !DASHBOARD_ENABLED);
+  $('#tabDash').onclick=()=>setView('dash');
+  document.querySelectorAll('#dashView [data-dv]').forEach(b=>b.onclick=()=>{ dbView=b.dataset.dv; renderDash(); });
+  document.querySelectorAll('#dashView [data-hr]').forEach(b=>b.onclick=()=>{ hmRange=b.dataset.hr; renderDash(); });
+  $('#dbRefresh').onclick=()=>{ dbLoaded=false; dbTok++; dbLoading=false; renderDash(); };
   $('#impFile').onchange=e=>onImportFile(e.target.files&&e.target.files[0]);
   $('#impScrim').onclick=e=>{ if(e.target.id==='impScrim') closeImport(); };
   document.addEventListener('keydown',e=>{ if(e.key==='Escape' && $('#impScrim').classList.contains('open')) closeImport(); });
